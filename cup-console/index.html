@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cup Mechanisms Console: dispensing and self-orienting</title>
+<meta name="claude:search" content="Engineering console listing every cup mechanism designed so far, grouped by application in lists and sublists: 11 cup-dispensing mechanisms (one cup released per actuation from a 10-cup nested stack) and 10 passive self-orienting mechanisms that return a falling cup to the same orientation whatever way it arrives, with no actuator. Each opens to a detail page with animation, orientation matrix, design rules, pros and cons, risks and patent references.">
+<style>
+  :root{--bg:#f4f6f8;--card:#fff;--ink:#1f2933;--muted:#616e7c;--line:#d9dee4;--blue:#2b6cb0;--orange:#dd6b20;--green:#2f855a;--red:#c53030}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--blue)}
+  button{font:inherit;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  button.on{background:#1f2933;color:#fff;border-color:#1f2933}
+  button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #90cdf4;outline-offset:2px}
+  .app{display:grid;grid-template-columns:340px minmax(0,1fr);min-height:100vh}
+  @media(max-width:900px){.app{grid-template-columns:1fr}}
+  /* sidebar */
+  nav.side{background:#fff;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow:auto;padding:14px 12px 30px}
+  @media(max-width:900px){nav.side{position:static;height:auto;max-height:60vh;border-right:0;border-bottom:1px solid var(--line)}}
+  .brand{display:flex;gap:10px;align-items:center;margin:2px 4px 10px;text-decoration:none;color:var(--ink)}
+  .brand .logo{width:34px;height:34px;border-radius:9px;background:#1f2933;display:grid;place-items:center}
+  .brand b{display:block;font-size:15px;line-height:1.2}.brand span{font-size:12px;color:var(--muted)}
+  #q{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-bottom:10px}
+  details.grp{margin:6px 0}
+  details.grp>summary{cursor:pointer;font-weight:700;list-style:none;padding:7px 8px;border-radius:8px;background:#f1f4f7;display:flex;gap:8px;align-items:center}
+  details.grp>summary::-webkit-details-marker{display:none}
+  details.grp>summary::before{content:"▸";font-size:12px;color:var(--muted);transition:transform .15s}
+  details.grp[open]>summary::before{transform:rotate(90deg)}
+  .cnt{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:99px;padding:0 8px}
+  .sub{margin:6px 0 2px 10px;padding-left:8px;border-left:2px solid #e4e8ec}
+  .subh{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:4px 6px 2px}
+  .sub a{display:flex;gap:8px;align-items:baseline;padding:5px 8px;border-radius:7px;text-decoration:none;color:var(--ink);font-size:13.5px;line-height:1.35}
+  .sub a:hover{background:#f1f4f7}
+  .sub a.act{background:#1f2933;color:#fff}
+  .sub a .n{flex:none;min-width:24px;font-size:11.5px;font-weight:700;color:var(--muted)}
+  .sub a.act .n{color:#cbd5e0}
+  .dot{flex:none;width:8px;height:8px;border-radius:50%;margin-top:5px;background:#a0aec0}
+  .dot.hi{background:#2f855a}.dot.mid{background:#d69e2e}.dot.lo{background:#dd6b20}
+  /* main */
+  main{padding:22px 26px 60px;min-width:0}
+  @media(max-width:600px){main{padding:16px 12px 50px}}
+  .crumb{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+  h1{margin:0 0 4px;font-size:26px;letter-spacing:-.01em}
+  .lead{color:var(--muted);max-width:860px;margin:0 0 14px}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+  .badge{font-size:12.5px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:#fff}
+  .badge.hi{background:#e6f6ec;border-color:#9ae6b4;color:#22543d}
+  .badge.mid{background:#fefcbf;border-color:#f6e05e;color:#744210}
+  .badge.lo{background:#feebc8;border-color:#fbd38d;color:#7b341e}
+  .grid2{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:22px;align-items:start}
+  @media(max-width:1100px){.grid2{grid-template-columns:1fr}}
+  .stagebox{position:sticky;top:12px}
+  @media(max-width:1100px){.stagebox{position:static}}
+  .stage{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}
+  .stage svg{display:block;width:100%;height:auto}
+  .ctl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+  .ctl2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .ctl2 input[type=range]{accent-color:#1f2933}
+  .cap{margin-top:8px;padding:8px 10px;border-radius:8px;background:#fffaf0;border:1px solid #f6d6a8;font-size:13.5px;min-height:56px}
+  .state{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12.5px}
+  .state span{border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 8px}
+  .state .ok{background:#e6f6ec;border-color:#9ae6b4;color:#22543d;font-weight:700}
+  .key{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+  .key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  section.sec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+  section.sec h2{margin:0 0 8px;font-size:16px}
+  section.sec h3{margin:12px 0 4px;font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+  ol.steps{margin:4px 0;padding-left:22px}ol.steps li{margin:4px 0}
+  ul{margin:4px 0;padding-left:20px}li{margin:3px 0}
+  .pro li::marker{color:var(--green)}.con li::marker{color:var(--red)}
+  .pc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:700px){.pc{grid-template-columns:1fr}}
+  .rule{background:#f0f7ff;border:1px solid #bcd7f1;border-radius:8px;padding:8px 10px;font-size:13.5px;margin:6px 0}
+  .warn{background:#fff5f5;border:1px solid #feb2b2;border-radius:8px;padding:8px 10px;font-size:13.5px;margin:6px 0}
+  .tw{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#eef1f4}
+  .note{font-size:13px;color:var(--muted)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:10px 0 18px}
+  .card{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .card:hover{border-color:#90cdf4;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .card b{display:block}.card span{font-size:13px;color:var(--muted)}
+  .card .row{display:flex;gap:6px;align-items:center;margin-bottom:4px;font-size:12px;color:var(--muted)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+  .pager a{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;text-decoration:none;color:var(--ink);font-size:13.5px}
+  .pager a small{display:block;color:var(--muted)}
+  .pager a.r{text-align:right}
+  .hide{display:none!important}
+  .lbl{font:10px system-ui,sans-serif;fill:#475569}
+  .rail{stroke:#475569;stroke-width:5;stroke-linecap:round;fill:none}
+  .wall{stroke:#64748b;stroke-width:3;fill:none;stroke-linecap:round}
+  .thin{stroke:#64748b;stroke-width:1.5;fill:none}
+  .lane{stroke:#94a3b8;stroke-width:2;stroke-dasharray:4 3;fill:none}
+  .plate{fill:#b7791f;stroke:#7b5314}
+  .hk{fill:none;stroke:#b7791f;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" aria-label="Mechanisms">
+    <a class="brand" href="#home"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 4h14l-2 13H5z" fill="#cbd5e0"/><rect x="2" y="3" width="16" height="2.5" rx="1" fill="#fff"/></svg></span><span><b>Cup Mechanisms Console</b><span>21 concepts in 2 applications</span></span></a>
+    <input id="q" type="search" placeholder="Filter mechanisms…" aria-label="Filter mechanisms">
+    <div id="tree"></div>
+  </nav>
+  <main id="main"></main>
+</div>
+
+<script>
+(function(){
+/* =====================================================================
+   DATA
+   ===================================================================== */
+const PAGES={
+  p1:{url:'https://claude.ai/artifact/JXS4gt6r943caWzcvrcb4u',label:'Open the animated page: primary cam-ring design'},
+  p2:{url:'https://claude.ai/artifact/7oG1VDGJPtheaJ8tjQ7L4Z',label:'Open the animated page: five dispensing concepts (set A)'},
+  p3:{url:'https://claude.ai/artifact/F8TWWG7HVoSrJFweCibLFv',label:'Open the animated page: five purely mechanical concepts (set B)'}
+};
+const PAT=n=>'<a href="https://patents.google.com/patent/'+n+'" target="_blank" rel="noopener">'+n+'</a>';
+const PATS=l=>l.map(PAT).join(', ');
+
+/* ---------- Application 1: dispensing ---------- */
+const DISP=[
+{id:'d0',grp:'Primary design',n:'0',title:'Twin-tier cam-ring escapement',power:'hand knob or small gearmotor',
+ sub:'One rotating scroll-cam ring drives three wedge pawls and three shelf pawls in the right order.',
+ how:['A shelf of three pawls carries the rim bead of cup ①; three wedge pawls sit in the gap above and can carry rim ②.','Turning the ring 120°: wedge pawls go in under rim ②, then shelf pawls retract and cup ① falls out.','Shelf pawls come back in under rim ②, then wedge pawls retract and the stack drops exactly one pitch.','Overlap rule: at every moment at least one tier holds the stack, so two cups can never drop together.'],
+ pros:['One part (the ring) does all the sequencing','Overlap is built into the cam profile','Scales to any number of cups in the stack'],
+ cons:['Cam ring needs accurate machining or printing','Friction of six pawls on one ring','Pitch and bead size must be measured, not assumed'],
+ rule:'Cam dwell between wedge-in and shelf-out must exceed the pawl travel time so both tiers hold for a short overlap.',
+ pat:PATS(['US4572404','US4426017','US3279652','US5172828','US4618073','US4054212','US3057515','US1660247']),
+ page:'p1'},
+{id:'d1',grp:'Set A: five concepts (some powered or electronic)',n:'1',title:'Twin variable-pitch screws',power:'hand crank or motor',
+ sub:'Two vertical screws whose thread pitch grows toward the bottom pick off one cup per revolution.',
+ how:['The rim beads ride in the thread grooves of two parallel screws.','Near the bottom the thread pitch opens up, so the bottom cup\'s rim is released while the next cup is still held in the tighter thread.','One revolution of both screws (synchronised by a belt or gears) releases exactly one cup.'],
+ pros:['Positive, geometric separation','Handles dents and slightly out-of-round cups well'],
+ cons:['Needs two synchronised screws and a drive','Machined threads are costly','Slower than a pawl escapement'],
+ rule:'The thread pitch at the exit must equal the cup nesting pitch plus the bead thickness plus clearance.',
+ pat:PATS(['US4418837','NZ200991A','US5064093']),page:'p2'},
+{id:'d2',grp:'Set A: five concepts (some powered or electronic)',n:'2',title:'Spring fingers plus pinch-roller pull-down',power:'motor (rollers) or hand pull',
+ sub:'Spring fingers hold the stack by the rim; rollers pinch the bottom cup and drag it past them.',
+ how:['Spring fingers flex over the rim and hold the stack.','Two rollers pinch the wall of the bottom cup and pull it down.','The fingers flex out as the bead passes, then snap back under rim ②.'],
+ pros:['Simple, few parts','Gentle on the cup finish'],
+ cons:['Needs a drive for the rollers','Roller pinch can slip on wet cups'],
+ rule:'Finger tip stiffness must hold the 12 N stack yet release under the roller pull force.',
+ pat:PATS(['US2487736','US3163323','US1623353','US1742371','US1907713','US1571705','US2624647']),page:'p2'},
+{id:'d3',grp:'Set A: five concepts (some powered or electronic)',n:'3',title:'Solenoid pins plus light-beam sensor',power:'electric (solenoids)',
+ sub:'Two pin pairs alternate under electronic control; a light beam confirms each drop.',
+ how:['Upper pins extend under rim ②; lower pins retract and cup ① falls.','A light beam across the exit confirms the cup left, then the lower pins return and the upper pins retract.','The controller counts the drops.'],
+ pros:['Programmable timing and a cup counter','No cams or linkages'],
+ cons:['Needs power and a controller','Solenoid force and heat'],
+ rule:'The controller must never retract both pin pairs at once; an interlock is required.',
+ pat:PATS(['US4989753','US4244671','US2834511','US5199601','EP0705552B1']),page:'p2'},
+{id:'d4',grp:'Set A: five concepts (some powered or electronic)',n:'4',title:'Clamp pads plus stripper carriage',power:'motor or hand lever',
+ sub:'Pads clamp the second cup while a carriage strips the bottom cup free.',
+ how:['Clamp pads grip the wall of cup ②.','A carriage pulls cup ① down and away.','Pads release and the stack settles one pitch.'],
+ pros:['Works with cups without a pronounced bead','Strong separation of stuck cups'],
+ cons:['Pad pressure can mark the finish','More moving parts'],
+ rule:'Pad clamp force must exceed the stack weight plus the stripping drag.',
+ pat:'See the patent list on the set A page.',page:'p2'},
+{id:'d5',grp:'Set A: five concepts (some powered or electronic)',n:'5',title:'Vacuum pick plus spring fingers',power:'vacuum pump',
+ sub:'A suction cup pulls the bottom cup free. Replaced by the purely mechanical set B on request.',
+ how:['Spring fingers hold the stack.','A suction pad grips the base of cup ① and draws it down against the fingers.','Vacuum is released and the cup drops.'],
+ pros:['Contact only on the base','Quiet'],
+ cons:['Needs a pump and seals; you asked to avoid vacuum','Fails with dents or leaks'],
+ rule:'Suction force must exceed the finger hold force but not lift the next cup.',
+ pat:PATS(['US3344952','US6623236','US5529210','US3090523']),page:'p2'},
+{id:'d6',grp:'Set B: five purely mechanical concepts',n:'6',title:'Hand lever with lost-motion links',power:'hand lever',
+ sub:'One push on a lever; slot play in the linkage makes the wedge go in before the shelf comes out.',
+ how:['The lever pushes the wedge slider in under rim ②.','The shelf slider\'s slot takes up its play, so it only starts to retract after the wedge is fully in.','Return springs reverse the sequence when the lever is released.'],
+ pros:['No electronics, easy to repair','Overlap margin adjustable by slot length'],
+ cons:['Slot play wears','Needs a defined hand stroke'],
+ rule:'Lost-motion play must exceed the lever angle needed for the wedge to get fully in.',
+ pat:PATS(['US4436222','US3057515','US1217109']),page:'p3',anchor:'#m6'},
+{id:'d7',grp:'Set B: five purely mechanical concepts',n:'7',title:'Pull-to-dispense rocker interlock',power:'hand pulls the cup itself',
+ sub:'No handle: pulling the cup runs the sequence through a 4.6:1 rocker.',
+ how:['The bead pushes a chamfered tongue out.','A rocker multiplies that motion so the wedge latch is under rim ② before the bead has cleared.','Springs return the tongue and the wedge; the stack drops onto the tongue.'],
+ pros:['Nothing to operate but the cup','Self-sequencing'],
+ cons:['Lever ratio and chamfer need tuning','Pull force must beat latch springs'],
+ rule:'Arm ratio about 64:14; the wedge must be fully under rim ② after 3 px of tongue travel but the bead needs 3.5 px.',
+ pat:PATS(['US2543746','US3057515','US1157645'])+' (the rocker ratio is my own adaptation).',page:'p3',anchor:'#m7'},
+{id:'d8',grp:'Set B: five purely mechanical concepts',n:'8',title:'Squeeze-trigger ratchet rack',power:'hand squeeze',
+ sub:'Caulking-gun principle: each squeeze pushes the stack down exactly one tooth.',
+ how:['The drive pawl hooks a rack tooth and pushes the rack and follower plate down one tooth.','Rim ① wedges the spring tongues apart and rim ② snaps in behind them.','The trigger returns; the hold pawl keeps the rack in place.'],
+ pros:['One tooth = one cup','Built-in cup counter'],
+ cons:['Rack must be reset for reloading','Stuck cups do not separate'],
+ rule:'Rack tooth pitch equals nesting pitch p.',
+ pat:PATS(['US1716753','US494346','US1907713']),page:'p3',anchor:'#m8'},
+{id:'d9',grp:'Set B: five purely mechanical concepts',n:'9',title:'Push-button cam sleeve',power:'thumb push',
+ sub:'A collar with slanted slots moves all pawls in sequence as it slides.',
+ how:['Pushing the collar slides slanted slots past pins on the pawls.','The wedge slot finishes its slant before the shelf slot starts; a flat dwell between them is the overlap.','A spring returns the collar and the sequence reverses.'],
+ pros:['Single push, compact','Sequence is cut into the slots'],
+ cons:['Slots need precision','Sleeve friction'],
+ rule:'Wedge slot finishes (16 mm of travel) before the shelf slot starts (20 mm).',
+ pat:PATS(['US4854479','US1660247','US3279652']),page:'p3',anchor:'#m9'},
+{id:'d10',grp:'Set B: five purely mechanical concepts',n:'10',title:'Pendulum swing yoke',power:'hand tug, gravity return',
+ sub:'A hanging frame: swing it sideways and one side grips while the other lets go.',
+ how:['A rigid U-frame hangs from a pivot above the stack.','Swinging it moves the wedge plunger in on one side and retracts the shelf plunger on the other, with a dead-play slot on the shelf side.','Gravity swings the yoke back.'],
+ pros:['Gravity return, no spring','Very few parts'],
+ cons:['Pivot needs headroom','Swing is sensitive to how you pull'],
+ rule:'Wedge in by 12 px of swing; shelf starts to retract at 12.5 px: that band is the overlap.',
+ pat:'No direct patent found; nearest are '+PATS(['US4436222','US1742371'])+'.',page:'p3',anchor:'#m10'}
+];
+
+/* ---------- Application 2: orientation ---------- */
+const CASES=[['up','Mouth up'],['inv','Mouth down'],['L','Mouth left'],['R','Mouth right']];
+const CASEFULL={up:'mouth-up (base down)',inv:'mouth-down (base up)',L:'lying, mouth left',R:'lying, mouth right'};
+const R1=x=>100+0.2*(x-30);
+const R2=x=>110+(x-30)*0.1818;
+
+function helixKF(kind){
+  const N=15,P=[];
+  for(let i=0;i<=N;i++){const f=i/N;P.push([180+75*Math.sin(f*3*Math.PI),80+f*190]);}
+  const k=[];
+  if(kind==='up'){k.push([0,180,14,0],[.5,180,113,0,'f']);for(let i=1;i<=N;i++)k.push([.22,P[i][0],P[i][1]+33,0,'s']);k.push([.45,180,348,0,'f']);}
+  if(kind==='L'||kind==='R'){const a=kind==='L'?-90:90;k.push([0,180,14,a],[.5,180,58,a,'f'],[.5,180,113,0,'o']);for(let i=1;i<=N;i++)k.push([.22,P[i][0],P[i][1]+33,0,'s']);k.push([.45,180,348,0,'f']);}
+  if(kind==='inv'){k.push([0,180,14,180],[.5,180,47,180,'f']);for(let i=1;i<=N;i++){const u=Math.min(1,i/5);k.push([.22,P[i][0],P[i][1]-33+66*u,180,'s',1-2*u]);}k.push([.45,180,348,180,'f',-1]);}
+  return k;
+}
+function helixScene(){
+  let d='';for(let i=0;i<=60;i++){const f=i/60;d+=(i?'L':'M')+(180+75*Math.sin(f*3*Math.PI)).toFixed(1)+','+(80+f*190).toFixed(1);}
+  return '<rect x="177" y="60" width="6" height="230" fill="#cbd5e0"/><path class="rail" d="'+d+'"/><path d="M180,80 L255,100 L180,126" fill="none"/>';
+}
+function towerKF(a){
+  const X=[170,170,205,215,190,160,150,175,205,180,180],Y=[14,77,95,130,155,176,215,235,250,300,348];
+  const dts=[0,.45,.4,.35,.45,.35,.3,.4,.3,.35,.45],ez=['s','f','o','f','o','s','f','o','s','f','f'];
+  return X.map((x,i)=>[dts[i],x,Y[i],a[i],ez[i]]);
+}
+
+const ORI=[
+{id:'o1',grp:'Rim-hang rail family (deterministic: wide rim vs narrow base)',n:'1',title:'Rim-hang rails + helical twist flipper',conf:'High',cl:'hi',target:'up',outX:244,
+ sub:'Two rails with a gap between base and rim diameter let mouth-up cups hang by the rim; cups that arrive mouth-down ride on top and are turned over by a 180° twist.',
+ scene:`<rect x="24" y="94" width="8" height="46" fill="#cbd5e0"/><line class="rail" x1="30" y1="100" x2="232" y2="140"/><rect class="plate" x="118" y="28" width="8" height="40"/><path class="lane" d="M128,92 C150,58 170,196 194,166"/><path d="M136,120 q9,-14 18,0 t18,0 t18,0" fill="none" stroke="#94a3b8" stroke-dasharray="3 3"/>`,
+ labels:[[34,86,'rim-hang rails','start'],[122,22,'diverter plate','middle'],[196,212,'back lane: rails twist 180°','start'],[34,226,'rail gap sits between base Ø and rim Ø','start']],
+ cases:{
+  up:[[0,70,14,0],[.6,70,R1(70)+33,0,'f'],[1.4,230,R1(230)+33,0,'s'],[.5,244,348,0,'f']],
+  inv:[[0,70,14,180],[.6,70,R1(70)-33,180,'f'],[.6,112,R1(112)-33,180,'s'],[.35,128,R1(128)-33,180,'s',1,.3],[.9,168,R1(168)+33,180,'s',-1,.3],[.3,192,R1(192)+33,180,'s',-1,1],[.45,230,R1(230)+33,180,'s',-1,1],[.5,244,348,180,'f',-1]],
+  L:[[0,60,14,-90],[.55,60,R1(60)-20,-90,'f'],[.5,52,R1(52)+33,0,'o'],[1.3,230,R1(230)+33,0,'s'],[.5,244,348,0,'f']],
+  R:[[0,80,14,90],[.55,80,R1(80)-20,90,'f'],[.5,72,R1(72)+33,0,'o'],[1.2,230,R1(230)+33,0,'s'],[.5,244,348,0,'f']]},
+ notes:{
+  up:[[0,'Falls base-first. The base is narrower than the gap, so it passes through.'],[.6,'The wider rim catches on the rails: the cup hangs mouth-up.'],[2,'Slides down the rails and drops into the tray.']],
+  inv:[[0,'Lands rim-down. The rim is wider than the gap, so the cup rides on top of the rails.'],[1.2,'Its tall body meets the diverter plate and is shunted into the back lane.'],[1.55,'Back lane: the rails twist 180° and turn the cup over; it now hangs mouth-up.'],[2.75,'Rejoins the main rails and drops into the tray.']],
+  L:[[0,'Lands lying on the rails with the base end over the gap.'],[.55,'The narrow base end sags into the gap and the cup pivots about its rim: it hangs mouth-up.'],[1.2,'Slides to the end and drops into the tray.']],
+  R:[[0,'Lands lying with the base end over the gap.'],[.55,'Base sags through the gap, rim stays on the rails: mouth-up.'],[1.2,'Slides to the end and drops into the tray.']]},
+ matrix:{up:'Passes through the gap base-first; rim catches; hangs mouth-up.',inv:'Rides on the rim above the rails; diverter sends it through a 180° twist; leaves hanging mouth-up.',L:'Base end sags into the gap; pivots to hang mouth-up.',R:'Same as left: the narrow end always sags first.'},
+ steps:['A funnel feeds cups onto the top of a pair of parallel inclined rails. Gap G satisfies base Ø + clearance < G < rim Ø − clearance.','Mouth-up cups drop base-first through the gap and hang by the rim bead. Lying cups tilt until the base end sags through: also mouth-up.','Mouth-down cups cannot fall through (rim wider than the gap) and stand on the rails. Their tall body meets a fixed diverter plate set above the height of a hanging cup.','The plate guides them into a lane where the two rails twist 180° about the travel axis, so the cup ends up below the rails, hanging by the rim, mouth-up.','The lane merges back; all cups leave the rails in the same orientation.'],
+ dims:['Gap G ≈ midway between base Ø and rim Ø (for a typical pint cup with 60 mm base and 88 mm rim, about 70 mm); measure yours.','Diverter plate height above the rails: between the top of a hanging cup (zero) and the height of a standing cup (about 150 mm); roughly one third of the cup height.','Twist length at least three cup heights (about 450 mm) for a smooth 180° turn.','Rail slope must exceed the friction angle: above 25° for stainless-on-stainless, above 10° with UHMW polyethylene rails (also protects the finish).'],
+
+ pros:['Orientation by geometry only: rim wider than gap','Twist inverters are standard in packaging lines','Handles all four start orientations'],
+ cons:['Long footprint (twist length)','Needs a fixed slope, so tall','Cups must be free of dents on the rim'],
+ risks:['Cups with a deformed rim may fall through the gap or jam in it','Wet cups may stick to the diverter plate','Twist rails scratch the finish if hard metal is used'],
+ prior:[['US3460593','guide rails hold a conical cup by the upper rim while it moves'],['US4685553','container inverter with stationary twisted rails'],['US11905127','helical rails guide a container from upright to inverted']]},
+
+{id:'o2',grp:'Rim-hang rail family (deterministic: wide rim vs narrow base)',n:'2',title:'Diverging-gap rails + knock-down bar',conf:'Medium-high',cl:'hi',target:'up',outX:262,
+ sub:'A fixed bar knocks every standing cup onto its side; the rail gap then widens until the narrow base end falls through and the cup hangs by the rim.',
+ scene:`<rect x="24" y="104" width="8" height="46" fill="#cbd5e0"/><line class="rail" x1="30" y1="110" x2="254" y2="150"/><rect class="plate" x="128" y="30" width="8" height="46"/><rect x="14" y="236" width="150" height="86" rx="6" fill="#f8fafc" stroke="#cbd5e0"/><line class="rail" x1="24" y1="268" x2="154" y2="258" style="stroke-width:4"/><line class="rail" x1="24" y1="284" x2="154" y2="306" style="stroke-width:4"/><text class="lbl" x="22" y="250">top view</text><text class="lbl" x="22" y="318">gap narrow → wide</text>`,
+ labels:[[34,102,'diverging rails','start'],[132,24,'knock-down bar','middle'],[164,198,'gap passes base here','start']],
+ cases:{
+  up:[[0,60,14,0],[.55,60,R2(60)-33,0,'f'],[.6,124,R2(124)-33,0,'s'],[.45,142,R2(142)-20,-90,'o'],[.4,160,R2(160)-20,-90,'s'],[.45,168,R2(168)+33,0,'o'],[.55,250,R2(250)+33,0,'s'],[.5,262,348,0,'f']],
+  inv:[[0,60,14,180],[.55,60,R2(60)-33,180,'f'],[.6,124,R2(124)-33,180,'s'],[.45,142,R2(142)-20,90,'o'],[.4,160,R2(160)-20,90,'s'],[.45,168,R2(168)+33,0,'o'],[.55,250,R2(250)+33,0,'s'],[.5,262,348,0,'f']],
+  L:[[0,60,14,-90],[.55,60,R2(60)-20,-90,'f'],[.8,160,R2(160)-20,-90,'s'],[.45,168,R2(168)+33,0,'o'],[.55,250,R2(250)+33,0,'s'],[.5,262,348,0,'f']],
+  R:[[0,60,14,90],[.55,60,R2(60)-20,90,'f'],[.8,160,R2(160)-20,90,'s'],[.45,168,R2(168)+33,0,'o'],[.55,250,R2(250)+33,0,'s'],[.5,262,348,0,'f']]},
+ notes:{
+  up:[[0,'Lands standing on its base: the gap is still too narrow to let it through.'],[1.15,'The fixed bar is lower than a standing cup but higher than a lying one: it tips the cup over.'],[2.05,'Lying, the cup rides on until the gap is wider than the base end, then the base end falls through.'],[2.5,'Hangs mouth-up and slides to the tray.']],
+  inv:[[0,'Lands standing on its rim.'],[1.15,'The bar tips it over; it is now lying.'],[2.05,'The gap has widened past the base diameter: the base end falls through, mouth-up.'],[2.5,'Slides to the tray.']],
+  L:[[0,'Lands lying: low enough to pass under the bar.'],[1.35,'Gap exceeds base Ø: base end drops through.'],[1.8,'Hangs mouth-up and slides to the tray.']],
+  R:[[0,'Lands lying: passes under the bar.'],[1.35,'Base end drops through the widening gap.'],[1.8,'Hangs mouth-up and slides to the tray.']]},
+ matrix:{up:'Standing: knocked over by the bar, then drops base-first through the widening gap.',inv:'Standing on the rim: knocked over, same result.',L:'Already lying: passes under the bar, base sags through the gap.',R:'Same as left.'},
+ steps:['Cups arrive on two rails whose gap starts narrower than the base and widens along the track.','Any cup standing upright or inverted is taller than the bar clearance and is tipped onto its side by the fixed bar.','Side guides keep the lying cup\'s axis along the track.','When the gap passes the base diameter, the base end drops through; the rim catches and the cup hangs mouth-up.','The cup slides off the end of the rails.'],
+ dims:['Bar clearance: between the lying height (rim Ø) and the standing height (about 150 mm): for 88 mm rim, set about 110 mm.','Gap range: from about 0.8 × base Ø at entry to rim Ø × 0.85 at exit.','Side guide width slightly less than the cup length so the cup cannot lie across the track.'],
+
+ pros:['No twist section, so shorter than #1','Single deterministic rule: height then diameter','Cheap: bent rod and one bar'],
+ cons:['The knock-down impact may dent or mark thin cups','Tipped cups can bounce across the rails','Tall bar position is sensitive to cup height variation'],
+ risks:['A cup toppling toward the wrong side could wedge against the side guide','Hard stops can scratch polished stainless: pad the bar with silicone'],
+ prior:[['US3460593','rim-guided cups on parallel rails'],['US8474597','slot sized to pass only part of the article (slot and flange)']]},
+
+{id:'o3',grp:'Shape-keyed catch and pivot',n:'3',title:'Pivoting hook flipper in a funnel tube',conf:'Medium',cl:'mid',target:'up',outX:180,
+ sub:'A funnel lays every cup vertical in a narrow tube; a hanging hook catches only a cup that arrives mouth-first and swings it over. Base-first cups push the hook aside.',
+ scene:`<path class="wall" d="M100,30 L157,95 L157,215"/><path class="wall" d="M260,30 L203,95 L203,215"/><circle cx="207" cy="200" r="3.5" fill="#1a202c"/>`,
+ parts:[{pivot:[207,200],svg:`<path class="hk" d="M207,200 L190,206 L186,196"/>`,kf:{up:[[0,0],[.65,0],[.8,-35],[1.15,-35],[1.4,0]],inv:[[0,0],[.65,0],[.85,-20],[1.1,0]],L:[[0,0],[1.7,0],[1.85,-35],[2.2,-35],[2.45,0]],R:[[0,0],[1.75,0],[1.95,-20],[2.2,0]]}}],
+ labels:[[104,22,'funnel lays the cup into the tube','start'],[212,174,'pivoting hook','start'],[212,188,'(catches an open mouth only)','start'],[212,120,'tube Ø < cup length','start']],
+ cases:{
+  up:[[0,180,14,0],[.8,180,210,0,'f'],[.55,180,348,0,'f']],
+  inv:[[0,180,14,180],[.65,180,167,180,'f'],[.35,198,195,270,'o'],[.3,188,238,360,'f'],[.55,180,348,360,'f']],
+  L:[[0,140,14,-90],[.5,138,66,-90,'f'],[.5,168,100,-25,'o'],[.3,180,130,0,'o'],[.55,180,210,0,'f'],[.55,180,348,0,'f']],
+  R:[[0,220,14,90],[.5,222,66,90,'f'],[.5,192,100,155,'o'],[.3,180,130,180,'o'],[.45,180,167,180,'f'],[.35,198,195,270,'o'],[.3,188,238,360,'f'],[.55,180,348,360,'f']]},
+ notes:{
+  up:[[0,'Falls base-first down the tube.'],[.8,'The tapered base and wall push the hook out of the way.'],[1.4,'Falls out mouth-up.']],
+  inv:[[0,'Falls mouth-first (rim down).'],[.65,'The hook enters the open mouth and catches the inner edge.'],[1,'The cup swings 180° about the hook.'],[1.3,'Released base-first: falls out mouth-up.']],
+  L:[[0,'Lands lying on the funnel wall.'],[.5,'Slides down; the base end leads into the tube.'],[1,'Falls base-first and pushes the hook aside.'],[1.9,'Exits mouth-up.']],
+  R:[[0,'Lands lying on the funnel wall.'],[.5,'Slides down; the rim end leads into the tube.'],[1.3,'Falls mouth-first: the hook catches the open mouth.'],[1.8,'Swung over; falls out mouth-up.']]},
+ matrix:{up:'Base-first: hook is pushed aside; mouth-up exit.',inv:'Mouth-first: hook catches the open mouth and flips the cup.',L:'Funnel feeds it base-first: passes.',R:'Funnel feeds it mouth-first: hook flips it.'},
+ steps:['A funnel narrows into a vertical tube whose inner diameter is slightly above the rim Ø but below the cup length, so a cup cannot tumble inside it.','Cups fall vertically, either base-first or mouth-first.','A pivoting hook hangs just inside the tube at the exit. Base-first cups have a closed, tapered leading end and push the hook aside.','A mouth-first cup lets the hook tip enter the open mouth and catch the inner edge. The cup pivots about the hook and is released base-first.'],
+ dims:['Tube Ø: rim Ø + 3 mm.','Hook length: a little less than the mouth radius (so the tip enters the mouth but not the wall).','Hook pivot axis 15 to 20 mm above the point where the cup centre of gravity passes, to tune the swing.'],
+
+ pros:['Compact: vertical, small footprint','Entirely shape-keyed: open mouth versus closed base','Principle found in a bottle unscrambler patent'],
+ cons:['Hook timing and CG offset must be tuned','Heavy steel cups hit hard when released','Swing may carry the cup off-centre'],
+ risks:['A cup tilting in the tube may jam against the hook','Pint cups with a deep mouth may swing past 180° and fall mouth-first again; test with a cushioning catch plate'],
+ prior:[['US3392815','pivoting hook between chute and vertical funnel reverses only bottles that arrive open-end first'],['US3608687','gravity orienter for tapered articles dropping wide end first']]},
+
+{id:'o4',grp:'Shape-keyed catch and pivot',n:'4',title:'Swinging trapeze pivot drop',conf:'Medium-low',cl:'mid',target:'up',outX:214,
+ sub:'Cups slide lying along a covered trough and meet two free-hanging bars at its end. The bars act as a pivot: the cup swings about them and falls base-first.',
+ scene:`<line class="rail" x1="30" y1="130" x2="186" y2="134"/><path class="wall" d="M100,78 L192,82"/><path class="wall" d="M190,134 L190,300"/><path class="wall" d="M238,134 L238,300"/><line x1="196" y1="60" x2="196" y2="120" class="thin"/><line x1="232" y1="60" x2="232" y2="120" class="thin"/>`,
+ parts:[{pivot:[214,60],svg:`<line x1="196" y1="60" x2="196" y2="126" stroke="#b7791f" stroke-width="3.5" stroke-linecap="round"/><line x1="232" y1="60" x2="232" y2="126" stroke="#b7791f" stroke-width="3.5" stroke-linecap="round"/><line x1="196" y1="60" x2="232" y2="60" stroke="#b7791f" stroke-width="2"/>`,kf:{up:[[0,0],[2.3,0],[2.5,-6],[3.2,0]],inv:[[0,0],[2.8,0],[3.0,8],[3.8,0]],L:[[0,0],[1.1,0],[1.3,-6],[2,0]],R:[[0,0],[1.6,0],[1.8,8],[2.6,0]]}}],
+ labels:[[34,122,'covered trough','start'],[100,72,'low roof','start'],[198,52,'trapeze (two free bars)','start'],[244,200,'chute','start']],
+ cases:{
+  up:[[0,60,14,0],[.5,60,97,0,'f'],[.5,92,97,0,'s'],[.5,112,110,-90,'o'],[.6,168,110,-90,'s'],[.45,206,150,-30,'o'],[.3,214,205,0,'o'],[.6,214,348,0,'f']],
+  inv:[[0,60,14,180],[.5,60,97,180,'f'],[.5,92,97,180,'s'],[.5,112,110,90,'o'],[.7,176,110,90,'s'],[.4,206,125,45,'o'],[.35,214,170,0,'o'],[.6,214,348,0,'f']],
+  L:[[0,60,14,-90],[.5,60,110,-90,'f'],[.8,168,110,-90,'s'],[.45,206,150,-30,'o'],[.3,214,205,0,'o'],[.6,214,348,0,'f']],
+  R:[[0,60,14,90],[.5,60,110,90,'f'],[.8,176,110,90,'s'],[.4,206,125,45,'o'],[.35,214,170,0,'o'],[.6,214,348,0,'f']]},
+ notes:{
+  up:[[0,'Lands standing in the entry gap.'],[.5,'The low roof tips it over; it enters the trough lying, base first.'],[1.6,'At the end the base end leads over the chute and the cup tips in base-first.'],[2.3,'Falls out mouth-up.']],
+  inv:[[0,'Lands standing on its rim.'],[.5,'The roof tips it over; now it leads with the rim.'],[1.7,'The rim end meets the trapeze bars, which hold it while the heavier base end swings down.'],[2.3,'Falls base-first: mouth-up.']],
+  L:[[0,'Lands lying, base leading.'],[1.3,'Tips over the chute edge base-first.'],[1.8,'Falls out mouth-up.']],
+  R:[[0,'Lands lying, rim leading.'],[1.3,'The rim end meets the trapeze; the cup pivots about it so the base end swings down.'],[2,'Falls out mouth-up.']]},
+ matrix:{up:'Roof tips it over base-first; tips into the chute base-first.',inv:'Roof tips it rim-first; trapeze bars flip it so the base goes down first.',L:'Already base-leading: tips in.',R:'Rim-leading: trapeze pivots it.'},
+ steps:['A low roof (lower than a standing cup) lets only lying cups into the trough.','The trough slopes gently so cups slide to the end.','At the end the floor opens into a vertical chute.','Two parallel bars hang freely above the chute opening on a pivot. A rim-leading cup meets them and rotates about them; because the cup\'s centre of gravity is nearer the base, the base end swings down into the chute.'],
+ dims:['Roof height about 0.75 × standing height, about 110 mm for a 150 mm cup.','Bar spacing between base Ø and rim Ø.','Chute Ø at least rim Ø + 5 mm.'],
+
+ cons:['Relies on the centre of gravity being nearer the base: measure it','Hard to predict; trapeze position needs trial and error','Steel pint cups are heavy; impact forces are high'],
+ pros:['No springs or linkages','Closest match to published bottle orienters (trapeze)'],
+ risks:['If the centre of gravity is mid-height the cup may hang up on the bars','Swinging bars wear'],
+ prior:[['US2981394','trapeze of two bars acts as the axis of rotation so the bottle falls base-first through a vertical chute'],['US3831738','bottle orientation between two inclined walls']]},
+
+{id:'o5',grp:'Rim-hang rail family (deterministic: wide rim vs narrow base)',n:'5',title:'Helical rim-hang spiral',conf:'Medium',cl:'mid',target:'up',outX:180,
+ sub:'The rim-hang rails wound into a spiral around a central post, with a half-turn twist built into the first turn. Same physics as #1, but tall and compact instead of long.',
+ scene:helixScene(),
+ labels:[[40,100,'rim-hang spiral rails','start'],[40,114,'(first half-turn twists)','start'],[190,60,'central post','start']],
+ cases:{up:helixKF('up'),inv:helixKF('inv'),L:helixKF('L'),R:helixKF('R')},
+ notes:{
+  up:[[0,'Falls base-first through the rail gap and hangs by the rim.'],[1.5,'Spirals down the helix, hanging mouth-up.'],[3.6,'Drops off the end into the tray.']],
+  inv:[[0,'Lands rim-down on top of the rails.'],[.5,'During the first half turn the rails twist over: the cup ends up hanging under the rails, mouth-up.'],[2.2,'Continues down the spiral hanging.'],[3.8,'Drops into the tray.']],
+  L:[[0,'Lands lying; the base end sags through the gap.'],[1,'Hangs mouth-up and spirals down.'],[4,'Drops into the tray.']],
+  R:[[0,'Lands lying; the base end sags through the gap.'],[1,'Hangs mouth-up and spirals down.'],[4,'Drops into the tray.']]},
+ matrix:{up:'Hangs and spirals down.',inv:'Rides on top for the first half-turn, which twists the rails under it.',L:'Base end sags and cup hangs.',R:'Same as left.'},
+ steps:['Two rods form a spiral around a vertical post, spaced by the rim-hang gap G.','The first half-turn rotates the rod pair 180° about its own track, which flips a riding cup under the rails.','The cup hangs by its rim for the remaining turns, which only serve to lose height and speed.','The spiral ends above the tray: the cup falls out mouth-up.'],
+ dims:['Spiral pitch at least cup height + 20 mm per turn.','Spiral diameter about 3 × cup rim Ø to keep centrifugal sliding forces small.','Slope 12 to 20° with UHMW rails.'],
+
+ pros:['Small footprint compared with #1','Speed-limiting: the spiral slows the cup','Same proven rim-hang geometry'],
+ cons:['Spiral rods must be formed accurately','Needs height: about 1 m for 2.5 turns','Harder to clean'],
+ risks:['Cup swing outward on a tight spiral may slap the guard','Twist transition may jam a cup; make the first twist gentle'],
+ prior:[['US3460593','rim-guided cup rails'],['US11905127','helical rail set that guides a container from upright to inverted']]},
+
+{id:'o6',grp:'Centre-of-gravity and rolling',n:'6',title:'Weighted see-saw ramp',conf:'Low-medium',cl:'lo',target:'up',outX:180,
+ sub:'A free-pivoting plank tips toward the heavier (base) end of a lying cup, so the cup always slides off base-first into twin chutes that merge.',
+ scene:`<polygon points="170,178 190,178 180,170" fill="#64748b"/><rect x="176" y="178" width="8" height="30" fill="#94a3b8"/><rect class="plate" x="168" y="30" width="8" height="90"/><path class="wall" d="M300,300 L218,330"/><path class="wall" d="M60,300 L142,330"/><path class="wall" d="M290,200 L290,300"/><path class="wall" d="M70,200 L70,300"/>`,
+ parts:[{pivot:[180,170],svg:`<line x1="100" y1="170" x2="260" y2="170" stroke="#475569" stroke-width="5" stroke-linecap="round"/><circle cx="180" cy="170" r="4" fill="#1a202c"/>`,kf:{up:[[0,4],[1.3,4],[1.8,12],[2.6,12],[3.2,4]],inv:[[0,4],[1.3,4],[1.8,-12],[2.6,-12],[3.2,4]],L:[[0,4],[.5,4],[1,12],[2,12],[2.6,4]],R:[[0,4],[.5,4],[1,-12],[2,-12],[2.6,4]]}}],
+ labels:[[104,162,'balance plank','start'],[170,22,'knock-down bar','start'],[210,226,'twin chutes merge','start'],[40,196,'exit','start'],[296,196,'exit','start']],
+ cases:{
+  up:[[0,130,14,0],[.45,130,133,0,'f'],[.4,160,136,0,'s'],[.45,170,146,-90,'o'],[.9,240,160,-78,'s'],[.35,268,196,-40,'o'],[.3,278,245,0,'f'],[.5,270,300,0,'f'],[.5,180,348,0,'s']],
+  inv:[[0,130,14,180],[.45,130,133,180,'f'],[.4,160,136,180,'s'],[.45,170,146,90,'o'],[.9,120,160,78,'s'],[.35,92,196,40,'o'],[.3,82,245,0,'f'],[.5,100,300,0,'f'],[.5,180,348,0,'s']],
+  L:[[0,130,14,-90],[.45,130,144,-90,'f'],[.9,240,160,-78,'s'],[.35,268,196,-40,'o'],[.3,278,245,0,'f'],[.5,270,300,0,'f'],[.5,180,348,0,'s']],
+  R:[[0,150,14,90],[.45,150,146,90,'f'],[.9,120,160,78,'s'],[.35,92,196,40,'o'],[.3,82,245,0,'f'],[.5,100,300,0,'f'],[.5,180,348,0,'s']]},
+ notes:{
+  up:[[0,'Lands standing on the plank.'],[.85,'The bar knocks it over: now lying with the base end to the right.'],[1.3,'The base is the heavier end: the plank tips that way and the cup slides base-first.'],[2.6,'Leaves the right chute base-first and slides into the merged tray, mouth-up.']],
+  inv:[[0,'Lands standing on its rim.'],[.85,'The bar knocks it over: lying with the base end to the left.'],[1.3,'The plank tips left (heavy end) and the cup slides base-first to the left chute.'],[2.6,'Exits mouth-up via the merged tray.']],
+  L:[[0,'Lands lying with the base end right.'],[.5,'The plank tips right (base is heavier).'],[1.5,'Base-first down the right chute into the tray, mouth-up.']],
+  R:[[0,'Lands lying with the base end left.'],[.5,'The plank tips left.'],[1.5,'Base-first down the left chute into the tray, mouth-up.']]},
+ matrix:{up:'Knocked over, plank tips toward the base, base-first exit.',inv:'Knocked over, plank tips the other way, base-first exit.',L:'Plank tips right, base-first exit.',R:'Plank tips left, base-first exit.'},
+ steps:['A low bar tips standing cups onto their sides on a balanced plank.','A lying cup has its centre of gravity nearer the base, so the plank tips toward the base end.','The cup slides down the plank to that end and drops base-first into a short chute.','The two chutes merge into a single tray.'],
+ dims:['Plank pivot: slightly below the plank surface so it self-centres.','Centre-of-gravity offset from cup mid-height should be at least 8 mm toward the base for a reliable tip.'],
+
+ pros:['Uses only gravity and balance','No dependence on rim size'],
+ cons:['The cup must have an enough off-centre mass: pint cups with a thin base may not','Friction on the plank can hold the cup in place','Two-chute geometry is wide'],
+ risks:['If the CG is nearly central, the plank may not tip, so the cup slides off at random','Fast arrivals can slam the plank'],
+ prior:[['US2981394','heavier end leads, from the bottle trapeze orienter (principle only)']]},
+
+{id:'o7',grp:'Centre-of-gravity and rolling',n:'7',title:'Curved cone-roll trough',conf:'Medium-low',cl:'lo',target:'up',outX:206,
+ sub:'A tapered lying cup rolls like a cone: on a curved trough it always turns its narrow (base) end to the inside of the curve and leaves base-first.',
+ scene:`<path class="wall" d="M100,72 L192,72"/><line class="rail" x1="30" y1="126" x2="190" y2="126"/><path class="wall" d="M190,126 L190,300"/><path class="wall" d="M238,126 L238,300"/><rect x="14" y="236" width="150" height="86" rx="6" fill="#f8fafc" stroke="#cbd5e0"/><path d="M28,300 Q120,300 150,250" fill="none" stroke="#475569" stroke-width="3"/><path d="M28,278 Q100,278 128,246" fill="none" stroke="#475569" stroke-width="3"/><polygon points="64,292 64,284 92,286 92,296" fill="#cbd5e0" stroke="#475569"/><text class="lbl" x="22" y="250">top view: curved trough</text><text class="lbl" x="22" y="318">base end turns to the inside</text>`,
+ labels:[[34,118,'trough','start'],[100,66,'low roof','start'],[244,200,'chute','start']],
+ cases:{
+  up:[[0,60,14,0],[.5,60,93,0,'f'],[.5,92,93,0,'s'],[.45,110,106,-90,'o'],[.7,170,106,-90,'s'],[.45,200,125,-45,'o'],[.3,206,175,0,'o'],[.6,206,348,0,'f']],
+  inv:[[0,60,14,180],[.5,60,93,180,'f'],[.5,92,93,180,'s'],[.45,110,106,90,'o'],[.5,134,106,90,'s'],[.8,164,106,90,'s',1,1,-1],[.3,176,106,90,'s',1,1,-1],[.45,200,125,45,'o',1,1,-1],[.3,206,175,0,'o',1,1,-1],[.6,206,348,0,'f',1,1,-1]],
+  L:[[0,60,14,-90],[.5,60,106,-90,'f'],[1.4,170,106,-90,'s'],[.45,200,125,-45,'o'],[.3,206,175,0,'o'],[.6,206,348,0,'f']],
+  R:[[0,80,14,90],[.5,80,106,90,'f'],[.6,134,106,90,'s'],[.8,164,106,90,'s',1,1,-1],[.3,176,106,90,'s',1,1,-1],[.45,200,125,45,'o',1,1,-1],[.3,206,175,0,'o',1,1,-1],[.6,206,348,0,'f',1,1,-1]]},
+ notes:{
+  up:[[0,'Lands standing; the roof tips it over, base end leading.'],[1.5,'The base end is already on the inside of the curve.'],[2.2,'Tips into the chute base-first.']],
+  inv:[[0,'Lands standing on its rim; the roof tips it, rim end leading.'],[1.5,'On the curve it rolls like a cone and swings its narrow end to the inside, turning around.'],[2.5,'Now base-first: tips into the chute.']],
+  L:[[0,'Lands lying, base end leading.'],[1.4,'Rolls round the curve on the inside; tips into the chute base-first.']],
+  R:[[0,'Lands lying, rim end leading.'],[1.1,'Rolls on the curve as a cone: the narrow end swings to the inside, so the cup turns around.'],[2.1,'Base-first: tips into the chute.']]},
+ matrix:{up:'Tipped by roof; already base-first.',inv:'Tipped by roof; the curve turns it round.',L:'Base-first already: passes.',R:'Turned round on the curve.'},
+ steps:['The roof forces every cup to enter lying.','A truncated cone rolling on a plane traces a circle about its apex. In a curved trough, the narrow end therefore sits on the inside of the curve.','At the end of the curve the inner wall has a drop slot sized for the base end only.','The cup leaves base-first into the vertical chute: mouth-up.'],
+ dims:['Curve radius about 3 × cup length.','Trough width about 1.1 × the length of the cup so it cannot turn across the track.','Roll surface friction high enough for pure rolling (rubber lining).'],
+
+ pros:['Uses the cup\'s own conical shape','No moving parts','Handles lying cups from both ends'],
+ cons:['Pint cups are only mildly tapered: steering may be weak','Needs a long curved track','Cups tend to slide instead of roll on smooth steel'],
+ risks:['If the cups slide rather than roll, the heading is not corrected','Only a prototype can show whether the taper is enough'],
+ prior:[['US3811550','apparatus that orients tapered articles so they leave smaller-end-first'],['US3608687','gravity orienter for tapered bobbins']]},
+
+{id:'o8',grp:'Rim-hang rail family (deterministic: wide rim vs narrow base)',n:'8',title:'Slotted keel trough (enclosed rim-hang)',conf:'Medium-high',cl:'hi',target:'up',outX:216,
+ sub:'A half-pipe trough with a bottom slot: a lying cup\'s narrow base end sags through the slot like a keel while the rim rides the slot edges. Enclosed, so cups can only enter lying.',
+ scene:`<path class="wall" d="M26,118 L26,128"/><line class="rail" x1="30" y1="110" x2="210" y2="146" style="stroke-width:6"/><path class="wall" d="M100,70 L212,92"/><path class="wall" d="M214,148 L214,300"/><path class="wall" d="M262,148 L262,300"/>`,
+ labels:[[34,102,'slotted trough','start'],[100,64,'roof (cups enter lying)','start'],[220,200,'exit chute','start'],[36,224,'slot narrower than rim, wider than base','start']],
+ cases:{
+  up:[[0,60,14,0],[.5,60,R1(60)*0+113-33+16,0,'f'],[.45,100,95,0,'s'],[.5,112,108,-90,'o'],[.4,124,R2(124)*0+160,0,'o'],[.9,200,178,0,'s'],[.5,216,348,0,'f']],
+  inv:[[0,60,14,180],[.5,60,96,180,'f'],[.45,100,96,180,'s'],[.5,112,108,90,'o'],[.4,124,160,0,'o'],[.9,200,178,0,'s'],[.5,216,348,0,'f']],
+  L:[[0,70,14,-90],[.5,70,100,-90,'f'],[.45,112,108,-90,'s'],[.4,124,160,0,'o'],[.9,200,178,0,'s'],[.5,216,348,0,'f']],
+  R:[[0,70,14,90],[.5,70,100,90,'f'],[.45,112,108,90,'s'],[.4,124,160,0,'o'],[.9,200,178,0,'s'],[.5,216,348,0,'f']]},
+ notes:{
+  up:[[0,'Lands standing at the entry; the roof edge tips it over onto its side.'],[1,'Lying cup: the base end sags through the slot and the cup hangs mouth-up.'],[2.3,'Slides down the trough with the base end in the slot, then drops into the tray.']],
+  inv:[[0,'Lands standing on its rim; the roof tips it.'],[1,'Lying: the narrow base end sags through the slot; mouth-up.'],[2.3,'Slides on and drops into the tray.']],
+  L:[[0,'Lands lying in the trough.'],[.95,'Base end sags through the slot: mouth-up.'],[2,'Slides to the end and drops.']],
+  R:[[0,'Lands lying in the trough.'],[.95,'Base end sags through the slot: mouth-up.'],[2,'Slides to the end and drops.']]},
+ matrix:{up:'Roof tips it; base end sags through the slot.',inv:'Same.',L:'Base sags through the slot.',R:'Same.'},
+ steps:['A trough with a roof lower than a standing cup lets cups in only lying down.','A bottom slot is wider than the base end but narrower than the rim.','The narrow base end sags through the slot at once whatever end leads; the rim rides the slot edges and the cup hangs mouth-up.','The cup travels with its base end in the slot (a "keel") so it cannot turn, then leaves the open end of the trough.'],
+ dims:['Slot width G: between base Ø and rim Ø.','Trough width less than the cup length so cups cannot lie across.','Roof height 0.75 × standing height.'],
+
+ pros:['Enclosed: guard-safe and hygienic','Same proven rim-hang physics as #1, with no twist','Short and cheap'],
+ cons:['Cups must be able to enter lying; a feed funnel is needed','Roof knock may mark cups','Needs cups with a clear rim bead'],
+ risks:['A cup tipped over across the slot at an angle may jam; add a lead-in chamfer','Slot edges scratch the cup; use UHMW'],
+ prior:[['US3460593','guide rails hold a conical cup by its upper rim'],['US8474597','slot dimensioned to accept only part of each item']]},
+
+{id:'o9',grp:'Mouth-down output (alternative orientation)',n:'9',title:'Cone-post catcher (mouth-down output)',conf:'Low',cl:'lo',target:'down',outX:180,
+ sub:'If mouth-down is acceptable, a tapered post captures any cup that arrives mouth-first and seats it. Cups that miss are shed to a second post (statistical).',
+ scene:`<polygon points="180,128 160,226 200,226" fill="#cbd5e0" stroke="#475569"/><line class="rail" x1="110" y1="226" x2="252" y2="226"/><path class="wall" d="M252,226 L300,262 L300,300"/><polygon points="280,311 260,381 300,381" fill="#cbd5e0" stroke="#475569"/><line class="rail" x1="230" y1="381" x2="330" y2="381"/>`,
+ labels:[[116,244,'stage A post','start'],[230,300,'shed ramp','start'],[236,398,'stage B post','start']],
+ cases:{
+  up:[[0,180,14,0],[.5,180,96,0,'f'],[.4,196,108,40,'o'],[.4,226,150,110,'f'],[.35,262,205,160,'o'],[.35,278,260,180,'f'],[.45,280,348,180,'f']],
+  inv:[[0,180,14,180],[.9,180,193,180,'f']],
+  L:[[0,180,14,-90],[.55,180,96,-90,'f'],[.4,196,110,-50,'o'],[.4,226,160,0,'f'],[.35,262,205,110,'o'],[.35,278,260,180,'f'],[.45,280,348,180,'f']],
+  R:[[0,180,14,90],[.55,180,96,90,'f'],[.45,180,193,180,'o']]},
+ notes:{
+  up:[[0,'Falls base-first onto the tip of the cone: balanced on its base, unstable.'],[.5,'It tips off the cone and is shed onto the ramp.'],[1.3,'Tumbles to stage B and (this time) lands mouth-down over the second post.'],[1.7,'Seated mouth-down.']],
+  inv:[[0,'Falls mouth-first: the post enters the mouth.'],[.9,'Slides over the post and seats mouth-down on the plate.']],
+  L:[[0,'Lands lying on the cone.'],[.55,'Slides off the post and is shed.'],[1.5,'Second chance on stage B: lands mouth-down.']],
+  R:[[0,'Lands lying on the cone with the mouth toward the post.'],[.55,'The mouth drops over the post: seated mouth-down.']]},
+ matrix:{up:'Shed to stage B (statistical).',inv:'Captured first time.',L:'Shed to stage B (statistical).',R:'Captured first time (mouth drops over the post).'},
+ steps:['A conical post, with a cross-section like the cup interior, stands on a flat plate.','A cup arriving mouth-first slides down over the post and seats mouth-down on the plate.','A cup arriving base-first lands on the apex, which is unstable, and is shed down a ramp to a second post.','Each stage has a probability of capturing the cup. With several stages the failure rate falls but is not zero.'],
+ dims:['Post half-angle matches the inner wall taper of the cup.','Post tip diameter ≤ 12 mm so base-first cups cannot balance.'],
+
+ pros:['Very simple for mouth-down handling (e.g., a washer or sleeve)','No moving parts'],
+ cons:['Not deterministic: depends on retries','Outputs mouth-down, which may not suit your product','Tall in multi-stage form'],
+ risks:['Cups can tumble repeatedly without capture','Post tip can dent a base-first cup'],
+ prior:[]},
+
+{id:'o10',grp:'Statistical backup stage',n:'10',title:'Baffle tumble tower with rim-ring seat',conf:'Low',cl:'lo',target:'up',outX:180,
+ sub:'Zig-zag baffles in a vertical shaft tumble the cup until it falls base-first through a rim-hang ring at the bottom. Statistical: use as a backup after another stage.',
+ scene:`<path class="wall" d="M118,30 L118,300"/><path class="wall" d="M242,30 L242,300"/><line class="rail" x1="120" y1="90" x2="215" y2="112"/><line class="rail" x1="240" y1="168" x2="145" y2="190"/><line class="rail" x1="120" y1="246" x2="215" y2="268"/><line class="rail" x1="120" y1="300" x2="163" y2="300"/><line class="rail" x1="197" y1="300" x2="240" y2="300"/>`,
+ labels:[[124,26,'baffles','start'],[248,170,'rim-hang ring at the bottom','start'],[248,186,'(gap between base and rim)','start']],
+ cases:{up:towerKF([0,30,-20,20,0,-30,20,-10,0,0,0]),inv:towerKF([180,230,290,340,380,330,370,350,360,360,360]),L:towerKF([-90,-40,10,40,-20,10,-30,10,0,0,0]),R:towerKF([90,160,230,300,350,320,350,340,360,360,360])},
+ notes:{
+  up:[[0,'Falls into the baffle tower.'],[.45,'Bounces from baffle to baffle; each hit tumbles it a little.'],[2.4,'Falls base-first through the ring and hangs by the rim.']],
+  inv:[[0,'Falls into the baffle tower mouth-down.'],[.45,'Tumbles over the baffles.'],[2.4,'This run lands base-first in the ring: seated mouth-up. Other runs may stand on the ring rim-down.']],
+  L:[[0,'Falls into the tower lying.'],[.45,'Tumbles over the baffles.'],[2.4,'Falls base-first through the ring: mouth-up.']],
+  R:[[0,'Falls into the tower lying.'],[.45,'Tumbles over the baffles.'],[2.4,'Falls base-first through the ring: mouth-up.']]},
+ matrix:{up:'Tumbles; ring accepts base-first only.',inv:'Tumbles; may need several baffles.',L:'Tumbles.',R:'Tumbles.'},
+ steps:['A vertical shaft carries slanted baffles that deflect the cup alternately left and right.','Each deflection adds a random rotation.','At the bottom a rim-hang ring accepts only a base-first cup, which hangs mouth-up.','A cup that arrives rim-first stands on the ring; the next cup or a rubbing bar must knock it off to retry.'],
+ dims:['Baffle spacing about 1.2 × cup height.','Ring gap as in #1.','Drop heights low enough to avoid denting.'],
+
+ pros:['No moving parts','Compact and cheap'],
+ cons:['Statistical: no guarantee','Impacts can dent steel cups','Jams are possible when two cups arrive close together'],
+ risks:['Cannot be recommended on its own for stainless pint cups; only as a last-resort stage','Needs a drop-test statistic of at least 100 drops per start orientation'],
+ prior:[['US4214656','caps tipped by gravity at a transition zone so they end open-side-up (related principle)']]}
+];
+
+const TREE=[
+ {title:'Cup dispensing',blurb:'Release exactly one cup from a nested stack of 10 per actuation.',items:DISP},
+ {title:'Cup orientation',blurb:'Return a falling cup to one orientation, whatever the arrival, with no actuator turning it.',items:ORI}
+];
+function byId(id){return DISP.find(x=>x.id===id)||ORI.find(x=>x.id===id);}
+
+/* =====================================================================
+   SIDEBAR
+   ===================================================================== */
+const tree=document.getElementById('tree');
+function buildTree(){
+  tree.innerHTML='';
+  TREE.forEach(function(g){
+    const d=document.createElement('details');d.className='grp';d.open=true;
+    const s=document.createElement('summary');s.innerHTML=g.title+'<span class="cnt">'+g.items.length+'</span>';d.appendChild(s);
+    const groups=[];g.items.forEach(function(it){let x=groups.find(y=>y.name===it.grp);if(!x){x={name:it.grp,items:[]};groups.push(x);}x.items.push(it);});
+    groups.forEach(function(gr){
+      const sub=document.createElement('div');sub.className='sub';
+      const h=document.createElement('div');h.className='subh';h.textContent=gr.name;sub.appendChild(h);
+      gr.items.forEach(function(it){
+        const a=document.createElement('a');a.href='#'+it.id;a.dataset.id=it.id;a.dataset.s=(it.title+' '+it.sub+' '+gr.name).toLowerCase();
+        a.innerHTML=(it.cl?'<span class="dot '+it.cl+'" title="'+it.conf+'"></span>':'<span class="dot"></span>')+'<span class="n">'+(it.id[0]==='o'?'O':'D')+it.n+'</span><span>'+it.title+'</span>';
+        sub.appendChild(a);
+      });
+      d.appendChild(sub);
+    });
+    tree.appendChild(d);
+  });
+}
+document.getElementById('q').addEventListener('input',function(e){
+  const q=e.target.value.trim().toLowerCase();
+  tree.querySelectorAll('.sub a').forEach(function(a){a.classList.toggle('hide',!!q&&a.dataset.s.indexOf(q)<0);});
+  tree.querySelectorAll('.sub').forEach(function(s){const any=s.querySelector('a:not(.hide)');s.classList.toggle('hide',!any);});
+  tree.querySelectorAll('details.grp').forEach(function(d){const any=d.querySelector('.sub:not(.hide)');d.classList.toggle('hide',!any);if(q)d.open=true;});
+});
+
+/* =====================================================================
+   ANIMATION ENGINE (orientation)
+   ===================================================================== */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,at,par){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e;}
+const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+function expand(kf){let t=0;return kf.map(function(k){t+=k[0];return {t:t,x:k[1],y:k[2],a:k[3],e:k[4]||'s',sy:k[5]===undefined?1:k[5],op:k[6]===undefined?1:k[6],sx:k[7]===undefined?1:k[7]};});}
+function ease(e,u){return e==='f'?u*u:e==='o'?sm(u):u;}
+function pose(P,t){
+  if(t<=0)return P[0];
+  for(let i=1;i<P.length;i++){
+    if(t<=P[i].t){const A=P[i-1],B=P[i],u=B.t===A.t?1:ease(B.e,(t-A.t)/(B.t-A.t));
+      const L=function(a,b){return a+(b-a)*u;};
+      return {x:L(A.x,B.x),y:L(A.y,B.y),a:L(A.a,B.a),sy:L(A.sy,B.sy),op:L(A.op,B.op),sx:L(A.sx,B.sx)};}
+  }
+  return P[P.length-1];
+}
+function interpDeg(kf,t){
+  if(!kf)return 0;
+  if(t<=kf[0][0])return kf[0][1];
+  for(let i=1;i<kf.length;i++){if(t<=kf[i][0]){const u=sm((t-kf[i-1][0])/(kf[i][0]-kf[i-1][0]||1));return kf[i-1][1]+(kf[i][1]-kf[i-1][1])*u;}}
+  return kf[kf.length-1][1];
+}
+function mouthDir(p){
+  const ang=(p.a+(p.sy<0?180:0))*Math.PI/180,vx=Math.sin(ang)*p.sx,vy=-Math.cos(ang);
+  if(Math.abs(vy)>=.7)return vy<0?'up':'down';
+  return vx>0?'right':'left';
+}
+
+const V={m:null,mode:'up',cur:'up',t:0,play:true,speed:1,raf:0,last:0};
+function buildStage(m){
+  const wrap=document.getElementById('stagebox');
+  wrap.innerHTML='';
+  const st=document.createElement('div');st.className='stage';
+  const svg=el('svg',{viewBox:'0 0 360 410',role:'img','aria-label':'Animated schematic of '+m.title});st.appendChild(svg);
+  wrap.appendChild(st);
+  V.svg=svg;
+  el('rect',{x:0,y:0,width:360,height:410,fill:'#fbfcfd'},svg);
+  // feed arrow + label
+    el('text',{x:354,y:12,'text-anchor':'end','font-size':9,fill:'#9b2c2c','font-weight':700},svg).textContent='any orientation falls in ↓';
+  const scene=el('g',{},svg);scene.innerHTML=m.scene;
+  // bin
+  el('path',{d:'M'+(m.outX-40)+',330 L'+(m.outX-40)+',392 L'+(m.outX+40)+',392 L'+(m.outX+40)+',330',fill:'none',stroke:'#2f855a','stroke-width':3,'stroke-linejoin':'round'},svg);
+  el('text',{x:m.outX,y:405,'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#22543d'},svg).textContent='OUT: '+(m.target==='down'?'mouth-down':'mouth-up');
+  // parts
+  V.parts=(m.parts||[]).filter(function(p){return p&&p.svg;}).map(function(p){const g=el('g',{},svg);g.innerHTML=p.svg;return {g:g,p:p};});
+  // labels
+  m.labels.forEach(function(l){
+    const t=el('text',{x:l[0],y:l[1],class:'lbl','text-anchor':l[3]||'start'},svg);t.textContent=l[2];
+  });
+  V.trail=el('polyline',{fill:'none',stroke:'#a0aec0','stroke-width':1.2,'stroke-dasharray':'3 3'},svg);
+  V.ghost=cupG(svg);V.ghost.setAttribute('opacity',.18);
+  V.cup=cupG(svg);
+}
+function cupG(par){
+  const g=el('g',{},par);
+  el('path',{d:'M-18.5,-30 L-14.5,33 L14.5,33 L18.5,-30 Z',fill:'#c9d3dc',stroke:'#475569','stroke-width':1},g);
+  el('rect',{x:-20,y:-33,width:40,height:3.5,rx:1.2,fill:'#eef2f5',stroke:'#475569','stroke-width':.8},g);
+  el('rect',{x:-16,y:-32.2,width:32,height:1.8,fill:'#3182ce'},g);
+  el('rect',{x:-14.5,y:30.4,width:29,height:2.6,fill:'#dd6b20'},g);
+  return g;
+}
+function setT(g,p){g.setAttribute('transform','translate('+p.x.toFixed(2)+','+p.y.toFixed(2)+') scale('+p.sx+',1) rotate('+p.a.toFixed(2)+') scale(1,'+p.sy.toFixed(3)+')');g.setAttribute('opacity',p.op.toFixed(2));}
+function startCase(c){
+  const m=V.m;V.cur=c;V.t=0;
+  V.P=expand(m.cases[c]);V.T=V.P[V.P.length-1].t;
+  const pts=[];for(let t=0;t<=V.T;t+=.05){const p=pose(V.P,t);pts.push(p.x.toFixed(1)+','+p.y.toFixed(1));}
+  V.trail.setAttribute('points',pts.join(' '));
+  setT(V.ghost,pose(V.P,0));
+  document.querySelectorAll('[data-case]').forEach(function(b){b.classList.toggle('on',b.dataset.case===V.mode);});
+}
+function nextCase(){
+  const order=['up','inv','L','R'];
+  if(V.mode==='all')return order[(order.indexOf(V.cur)+1)%4];
+  if(V.mode==='rand')return order[Math.floor(Math.random()*4)];
+  return V.mode;
+}
+function renderPose(){
+  const m=V.m,t=V.t,p=pose(V.P,t);
+  setT(V.cup,p);
+  V.parts.forEach(function(o){const kf=o.p.kf&&o.p.kf[V.cur];const d=interpDeg(kf,t);o.g.setAttribute('transform','rotate('+d.toFixed(2)+' '+o.p.pivot[0]+' '+o.p.pivot[1]+')');});
+  const notes=m.notes[V.cur];let txt=notes[0][1];notes.forEach(function(n){if(t>=n[0])txt=n[1];});
+  document.getElementById('cap').textContent=txt;
+  const md=mouthDir(p),done=t>=V.T-.01;
+  const want=m.target==='down'?'down':'up';
+  document.getElementById('st-start').textContent='Start: '+CASEFULL[V.cur];
+  const sm2=document.getElementById('st-now');sm2.textContent='Now: mouth '+md;
+  const so=document.getElementById('st-res');
+  so.textContent=done?(md===want?'✓ exits mouth-'+want:'✗ wrong orientation'):'in transit';
+  so.className=done&&md===want?'ok':'';
+  const sc=document.getElementById('scrub');if(document.activeElement!==sc)sc.value=Math.round(t/(V.T+1.6)*1000);
+}
+function tick(ts){
+  if(!V.m)return;
+  const dt=Math.min(.05,(ts-V.last)/1000);V.last=ts;
+  if(V.play){
+    V.t+=dt*V.speed;
+    if(V.t>V.T+1.6){startCase(nextCase());}
+  }
+  renderPose();
+  V.raf=requestAnimationFrame(tick);
+}
+function stopAnim(){cancelAnimationFrame(V.raf);V.m=null;}
+
+/* =====================================================================
+   VIEWS
+   ===================================================================== */
+const main=document.getElementById('main');
+function li(a){return a.map(x=>'<li>'+x+'</li>').join('');}
+
+function viewHome(){
+  stopAnim();
+  const nD=DISP.length,nO=ORI.length;
+  let h='<div class="crumb">Console</div><h1>Cup mechanisms console</h1><p class="lead">Every mechanism designed so far, grouped by the application it serves. Pick one from the list on the left, or from the cards below. All dimensions are assumed or typical; the 10-cup nested stainless pint-cup stack needs real measurements (rim Ø, base Ø, height, nesting pitch, weight) before any of this is built.</p>';
+  TREE.forEach(function(g){
+    h+='<h2 style="margin:16px 0 2px;font-size:18px">'+g.title+' <span class="cnt" style="font-size:12px">'+g.items.length+'</span></h2><p class="note" style="margin:0 0 8px">'+g.blurb+'</p>';
+    const seen=[];g.items.forEach(function(it){if(seen.indexOf(it.grp)<0)seen.push(it.grp);});
+    seen.forEach(function(name){
+      h+='<div class="subh" style="padding-left:0">'+name+'</div><div class="cards">';
+      g.items.filter(x=>x.grp===name).forEach(function(it){
+        h+='<a class="card" href="#'+it.id+'"><div class="row"><b style="display:inline">'+(it.id[0]==='o'?'O':'D')+it.n+'</b>'+(it.conf?'<span class="badge '+it.cl+'">'+it.conf+'</span>':'<span class="badge">'+(it.power||'')+'</span>')+'</div><b>'+it.title+'</b><span>'+it.sub+'</span></a>';
+      });
+      h+='</div>';
+    });
+  });
+  h+='<section class="sec"><h2>How the orientation mechanisms were assessed</h2><p>Confidence is my engineering judgement of how deterministically the mechanism fixes <i>every</i> arrival orientation from the cup\'s geometry alone:</p><ul><li><span class="badge hi">High / Medium-high</span> relies on rim Ø being larger than base Ø (rim-hang), a fact of the cup\'s shape.</li><li><span class="badge mid">Medium</span> shape-keyed, but needs tuning (timing, swing).</li><li><span class="badge lo">Low / Low-medium</span> depends on centre of gravity, rolling or probability. Treat as research concepts.</li></ul><div class="warn"><b>Be clear about what this is:</b> every orientation animation is a schematic of the intended path, not a physics simulation. None of these mechanisms has been built or drop-tested. Patent notes come from search-result summaries, not full claims, and are not a freedom-to-operate opinion.</div><h3>Drop-test protocol (for any of them)</h3><ol class="steps"><li>Print or machine the part in a cheap material.</li><li>Drop 25 cups per start orientation (mouth-up, mouth-down, lying left, lying right): 100 drops.</li><li>Record the output orientation of each. Target: 100/100 for the deterministic ones.</li><li>Repeat wet, and with a dented cup.</li></ol></section>';
+  main.innerHTML=h;
+}
+
+function viewDisp(it){
+  stopAnim();
+  const page=PAGES[it.page];
+  const i=DISP.indexOf(it);
+  let h='<div class="crumb">Console › Cup dispensing › '+it.grp+'</div><h1>D'+it.n+'. '+it.title+'</h1><p class="lead">'+it.sub+'</p><div class="badges"><span class="badge">Power: '+it.power+'</span><span class="badge">Application: single-cup release from a 10-cup nested stack</span></div>';
+  h+='<div class="grid2"><div><section class="sec"><h2>How it works</h2><ol class="steps">'+li(it.how)+'</ol><div class="rule"><b>Design rule:</b> '+it.rule+'</div></section><section class="sec"><div class="pc"><div class="pro"><h2>Pros</h2><ul>'+li(it.pros)+'</ul></div><div class="con"><h2>Cons</h2><ul>'+li(it.cons)+'</ul></div></div></section></div>';
+  h+='<div><section class="sec"><h2>Animated schematic</h2><p>The full animation, step list and comparison for this mechanism are on its own page:</p><p><a href="'+page.url+(it.anchor||'')+'" target="_blank" rel="noopener"><b>'+page.label+' ↗</b></a></p><p class="note">The animation page opens in a new tab.</p></section><section class="sec"><h2>Patent basis</h2><p class="note">'+it.pat+'</p><p class="note">Based on search-result summaries only, not full claims or legal status.</p></section></div></div>';
+  h+=pager(DISP,i);
+  main.innerHTML=h;
+}
+function pager(list,i){
+  const p=list[i-1],n=list[i+1];
+  return '<div class="pager">'+(p?'<a href="#'+p.id+'"><small>← Previous</small>'+p.title+'</a>':'<span style="flex:1"></span>')+(n?'<a class="r" href="#'+n.id+'"><small>Next →</small>'+n.title+'</a>':'<span style="flex:1"></span>')+'</div>';
+}
+
+function viewOri(m){
+  const i=ORI.indexOf(m);
+  let h='<div class="crumb">Console › Cup orientation › '+m.grp+'</div><h1>O'+m.n+'. '+m.title+'</h1><p class="lead">'+m.sub+'</p><div class="badges"><span class="badge '+m.cl+'">Confidence: '+m.conf+'</span><span class="badge">Powered by: gravity only, no actuator</span><span class="badge">Output: mouth-'+(m.target==='down'?'down':'up')+'</span></div>';
+  h+='<div class="grid2"><div><div id="stagebox" class="stagebox"></div>';
+  h+='<div class="ctl" id="ctl"></div><div class="ctl2"><button id="bPlay">Pause</button><label>Speed <input type="range" id="spd" min="0.25" max="2" step="0.05" value="1"></label><label>Scrub <input type="range" id="scrub" min="0" max="1000" value="0"></label></div>';
+  h+='<div class="cap" id="cap"></div><div class="state"><span id="st-start"></span><span id="st-now"></span><span id="st-res"></span></div><div class="key"><span><i style="background:#3182ce"></i>mouth (open end)</span><span><i style="background:#dd6b20"></i>base (closed end)</span><span>dotted line: path of this run</span></div></div>';
+  h+='<div><section class="sec"><h2>What happens for each starting orientation</h2><div class="tw"><table><tr><th>Arrives as</th><th>What the mechanism does</th></tr>'+CASES.map(c=>'<tr><td>'+CASEFULL[c[0]]+'</td><td>'+m.matrix[c[0]]+'</td></tr>').join('')+'</table></div></section>';
+  h+='<section class="sec"><h2>How it works</h2><ol class="steps">'+li(m.steps)+'</ol></section>';
+  h+='<section class="sec"><h2>Design rules and dimensions</h2><ul>'+li(m.dims)+'</ul><p class="note">Typical pint cup assumed: rim Ø about 88 mm, base Ø about 60 mm, height about 150 mm. Measure yours.</p><h3>Parts</h3><ul>'+li(m.parts_l||m.partsList||[])+'</ul></section>';
+  h+='<section class="sec"><div class="pc"><div class="pro"><h2>Pros</h2><ul>'+li(m.pros)+'</ul></div><div class="con"><h2>Cons</h2><ul>'+li(m.cons)+'</ul></div></div></section>';
+  h+='<section class="sec"><h2>Risks to test</h2><ul>'+li(m.risks)+'</ul></section>';
+  h+='<section class="sec"><h2>Prior art</h2><ul>'+(m.prior.length?m.prior.map(p=>'<li>'+PAT(p[0])+': '+p[1]+'</li>').join(''):'<li>No direct patent found in my searches: treat as an original concept to check.</li>')+'</ul><p class="note">From search-result summaries, not full claims; not a freedom-to-operate opinion. Where no patent is cited the idea is my own adaptation.</p></section></div></div>';
+  h+=pager(ORI,i);
+  main.innerHTML=h;
+  // fix parts list (stored under "parts" collides with animated parts)
+  const sec=main.querySelectorAll('section.sec')[2];
+  if(sec){const ul=sec.querySelectorAll('ul')[1];if(ul)ul.innerHTML=li(m.partNames||[]);}
+  // controls
+  const ctl=document.getElementById('ctl');
+  CASES.forEach(function(c){const b=document.createElement('button');b.textContent=c[1];b.dataset.case=c[0];b.onclick=function(){V.mode=c[0];startCase(c[0]);};ctl.appendChild(b);});
+  [['rand','Random'],['all','Cycle all 4']].forEach(function(c){const b=document.createElement('button');b.textContent=c[1];b.dataset.case=c[0];b.onclick=function(){V.mode=c[0];startCase(c[0]==='rand'?nextCase():'up');};ctl.appendChild(b);});
+  V.m=m;V.mode='all';V.play=true;V.speed=1;
+  buildStage(m);startCase('up');
+  document.getElementById('bPlay').onclick=function(){V.play=!V.play;this.textContent=V.play?'Pause':'Play';};
+  document.getElementById('spd').oninput=function(e){V.speed=+e.target.value;};
+  document.getElementById('scrub').oninput=function(e){V.play=false;document.getElementById('bPlay').textContent='Play';V.t=Math.min(V.T,e.target.value/1000*(V.T+1.6));};
+  V.last=performance.now();cancelAnimationFrame(V.raf);V.raf=requestAnimationFrame(tick);
+}
+
+/* part names were authored in "parts" for the animated hardware; the readable list is derived */
+const PARTNAMES={
+ o1:['2 rails (UHMW or polished stainless)','Feed funnel','Diverter plate','Twist lane (two helical rods)','Merge guide','Receiving tray'],
+ o2:['2 diverging rails','Knock-down bar','Side guides','Feed funnel','Tray'],
+ o3:['Funnel','Vertical tube (stainless or UHMW)','Pivoting hook with stop','Exit chute'],
+ o4:['Trough with roof','Free-hanging trapeze','Vertical chute','Receiving tray'],
+ o5:['Two spiral rods','Central post','Entry funnel','Tray'],
+ o6:['Balanced plank','Knock-down bar','Twin chutes','Merge funnel'],
+ o7:['Curved trough','Entry roof','Drop slot and chute','Tray'],
+ o8:['Half-pipe trough with slot','Roof','Exit chute'],
+ o9:['Cone post','Plate','Shed ramps','Second stage'],
+ o10:['Baffle plates','Rim-hang ring','Shaft']};
+ORI.forEach(function(m){m.partNames=PARTNAMES[m.id];});
+
+/* =====================================================================
+   ROUTER
+   ===================================================================== */
+function route(){
+  const id=(location.hash||'#home').slice(1);
+  tree.querySelectorAll('a').forEach(function(a){a.classList.toggle('act',a.dataset.id===id);});
+  const it=byId(id);
+  if(!it){viewHome();}
+  else if(it.id[0]==='d'){viewDisp(it);}
+  else{viewOri(it);}
+  window.scrollTo(0,0);
+  const act=tree.querySelector('a.act');if(act&&act.scrollIntoView)act.scrollIntoView({block:'nearest'});
+  document.title=(it?it.title+' | ':'')+'Cup Mechanisms Console';
+}
+buildTree();
+window.addEventListener('hashchange',route);
+document.addEventListener('keydown',function(e){
+  if(e.target.tagName==='INPUT'&&e.target.type==='search')return;
+  const all=DISP.concat(ORI),id=(location.hash||'').slice(1),i=all.findIndex(x=>x.id===id);
+  if(e.key==='ArrowRight'&&i>=0&&i<all.length-1)location.hash='#'+all[i+1].id;
+  if(e.key==='ArrowLeft'&&i>0)location.hash='#'+all[i-1].id;
+});
+window.__V=V;window.__ORI=ORI;
+route();
+})();
+</script>
+</body>
+</html>
