@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stainless Cup Dispenser: Twin-Tier Rim Escapement</title>
+<meta name="claude:search" content="An animated 2D engineering schematic of a mechanism that holds a stack of 10 nested stainless-steel cups and releases exactly one cup per actuation. It shows a side section, a top view of the cam ring, and a cam profile chart, with buttons to dispense one cup or all ten. Below are the patent lineage, dimensions to measure, and risks. Similar to a vending-machine cup dispenser or escapement diagram.">
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#1f2933; --muted:#616e7c; --line:#d9dee4;
+    --shelf:#2b6cb0; --wedge:#dd6b20; --steel:#9aa5b1; --ok:#2f855a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:22px 24px 6px;max-width:1240px;margin:0 auto}
+  h1{margin:0 0 4px;font-size:24px;letter-spacing:-.01em}
+  header p{margin:0;color:var(--muted);max-width:900px}
+  main{max-width:1240px;margin:0 auto;padding:14px 24px 40px}
+  .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+  @media(max-width:960px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .card h2{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+  svg{display:block;width:100%;height:auto}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  button{font:inherit;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  button.primary{background:#1f2933;color:#fff;border-color:#1f2933}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button:focus-visible,input:focus-visible{outline:3px solid #90cdf4;outline-offset:2px}
+  .speed{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+  .speed input{width:110px}
+  .count{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+  .count b{font-size:22px}
+  .mini{display:flex;gap:4px}
+  .mini i{display:block;width:14px;height:20px;clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);background:#e4e8ec}
+  .mini i.on{background:var(--ok)}
+  ol.steps{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+  ol.steps li{display:flex;gap:10px;padding:8px 10px;border-radius:8px;border:1px solid transparent;color:var(--muted);font-size:13.5px}
+  ol.steps li b{flex:none;width:22px;height:22px;border-radius:50%;background:#e4e8ec;color:#52606d;display:grid;place-items:center;font-size:12px}
+  ol.steps li.active{background:#fffaf0;border-color:#f6ad55;color:var(--ink)}
+  ol.steps li.active b{background:var(--wedge);color:#fff}
+  .readout{font:12.5px ui-monospace,Menlo,Consolas,monospace;color:var(--muted);margin-top:8px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:6px}
+  .legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+  section{margin-top:22px}
+  section h2.big{font-size:19px;margin:0 0 8px;text-transform:none;letter-spacing:0;color:var(--ink)}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#eef1f4;font-weight:600}
+  tr.pick td{background:#fffaf0}
+  .tablewrap{overflow-x:auto}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:960px){.two{grid-template-columns:1fr}}
+  ul.tight{margin:6px 0;padding-left:20px}
+  ul.tight li{margin:4px 0}
+  a{color:#2b6cb0}
+  code{background:#eef1f4;padding:1px 5px;border-radius:4px;font-size:13px}
+  .note{font-size:13px;color:var(--muted)}
+  .tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:99px;background:#e6fffa;color:#276749;border:1px solid #9ae6b4;margin-left:6px;vertical-align:1px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Stainless cup dispenser: twin-tier rim escapement</h1>
+  <p>One actuation of a single cam ring releases exactly one cup from a magazine of 10 nested cups. Press <b>Dispense 1 cup</b> or <b>Run all 10</b>. The schematic is not to scale. The nesting pitch is assumed and must be measured on your actual cups.</p>
+</header>
+
+<main>
+  <div class="grid">
+    <div class="card">
+      <h2>Side section: what the cups and pawls do</h2>
+      <svg id="side" viewBox="0 100 640 670" role="img" aria-label="Animated side section of a stack of nested cups held by shelf pawls and wedge pawls, releasing one cup per cycle">
+        <defs>
+          <linearGradient id="steel" x1="0" x2="1">
+            <stop offset="0" stop-color="#b8c1ca"/><stop offset=".45" stop-color="#f1f4f6"/><stop offset="1" stop-color="#a9b3bd"/>
+          </linearGradient>
+        </defs>
+        <g id="static"></g>
+        <g id="cups"></g>
+        <g id="hardware"></g>
+        <text id="emptyMsg" x="320" y="420" text-anchor="middle" font-size="22" font-weight="700" fill="#9b2c2c" style="display:none">Magazine empty: reload 10 cups</text>
+      </svg>
+    </div>
+
+    <div style="display:grid;gap:18px">
+      <div class="card">
+        <div class="controls">
+          <button class="primary" id="btnOne">Dispense 1 cup</button>
+          <button id="btnAll">Run all 10</button>
+          <button id="btnPause">Pause</button>
+          <button id="btnReset">Reload 10 cups</button>
+          <label class="speed">Speed <input type="range" id="speed" min="0.25" max="2" step="0.05" value="1"><span id="speedVal">1.0×</span></label>
+        </div>
+        <div class="count">
+          <div>Dispensed <b id="cnt">0</b> / 10</div>
+          <div class="mini" id="mini"></div>
+        </div>
+        <ol class="steps" id="steps">
+          <li data-s="1"><b>1</b><span>Ring starts turning: <span style="color:var(--wedge);font-weight:600">wedge pawls</span> slide into the gap between rim ① and rim ②.</span></li>
+          <li data-s="2"><b>2</b><span>Ring keeps turning: <span style="color:var(--shelf);font-weight:600">shelf pawls</span> retract, so cup ① is free and drops. Wedges carry the rest of the stack by rim ②.</span></li>
+          <li data-s="3"><b>3</b><span>End of stroke (dwell): cup lands and is taken away. The stack hangs on the wedges.</span></li>
+          <li data-s="4"><b>4</b><span>Return stroke: shelf pawls slide back in first, one pitch <i>p</i> below the hanging rim ②.</span></li>
+          <li data-s="5"><b>5</b><span>Wedge pawls retract: the stack drops exactly one pitch onto the shelf. Ready for the next actuation.</span></li>
+        </ol>
+        <div class="readout" id="readout"></div>
+      </div>
+
+      <div class="card">
+        <h2>Top view: single cam ring drives all 6 pawls</h2>
+        <svg id="top" viewBox="-150 -150 300 300" role="img" aria-label="Top view of the rotating cam ring with six radial pawls"></svg>
+        <div class="legend">
+          <span style="--c:var(--shelf)">3 shelf pawls (0°, 120°, 240°)</span>
+          <span style="--c:var(--wedge)">3 wedge pawls (60°, 180°, 300°)</span>
+          <span style="--c:#cbd5e0">cam ring with spiral slots</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Cam profile: the sequencing is built into the slots</h2>
+        <svg id="chart" viewBox="0 0 320 170" role="img" aria-label="Cam displacement diagram for shelf and wedge pawls versus ring angle"></svg>
+        <p class="note" style="margin:6px 0 0">One monotonic ring rotation, there and back. No sensors or timers are needed. The geometry itself guarantees that a wedge always grips before the shelf lets go, and the shelf is always back before the wedge lets go.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2 class="big">Why this mechanism</h2>
+    <p>A stainless pint cup is rigid with a <b>rolled rim bead</b>, and nested cups sit a fixed pitch <i>p</i> apart. That gives a hard mechanical "handle" at a known spacing, so one cup can be separated from the next by pure geometry. I compared four families from the patent literature.</p>
+    <div class="tablewrap">
+    <table>
+      <tr><th>Concept</th><th>How it separates one cup</th><th>Fit for 10× stainless, one cup per actuation</th></tr>
+      <tr class="pick"><td><b>A. Twin-tier rim escapement on a cam ring</b> (chosen)</td><td>Two pawl sets at levels one pitch apart. A wedge grips rim ②, the shelf lets go of rim ①, then they swap back. Combines the rim-escapement ideas of US4426017 / US4572404 / US3279652 with a single scroll-cam ring.</td><td><b>Best.</b> Exactly one cup per stroke is guaranteed by geometry. Works by hand lever, solenoid or servo. Few parts, no electronics needed. Forgiving of small cup-to-cup variation.</td></tr>
+      <tr><td>B. Helical screw / grooved rolls (US4418837, NZ200991, US5064093)</td><td>A rotating screw thread catches the rim and lowers it one pitch per turn.</td><td>Good for motorised vending. It needs the thread pitch to match <i>p</i> precisely and a motor that stops at exactly 1 turn (encoder or Geneva stop). Heavy steel cups can wedge into the thread.</td></tr>
+      <tr><td>C. Oscillating cam ejectors (US4572404, US3279652, US5172828)</td><td>Helical-faced cams turn a small angle, push the bottom cup off, and return.</td><td>Very close cousin of A and a solid fallback. A single-tier cam relies on friction to hold cup ② while ① leaves, which is less certain with smooth stainless.</td></tr>
+      <tr><td>D. Pusher + holding fingers (US4054212), spring fingers (US2487736, US3163323)</td><td>Spring fingers flex apart, or a pusher grips the rim while fingers hold the next cup.</td><td>Spring fingers are designed for light paper and plastic cups. A 10-cup steel stack is far heavier, and fatigue and hold-force tuning get harder.</td></tr>
+    </table>
+    </div>
+    <p class="note">The patent notes are based on search-result summaries. I have not yet read the full claims of any patent. This is a design exploration, not a freedom-to-operate opinion.</p>
+  </section>
+
+  <div class="two">
+    <section class="card" style="margin-top:22px">
+      <h2 class="big">Patent lineage</h2>
+      <ul class="tight">
+        <li><a href="https://patents.google.com/patent/US4572404">US4572404</a>: Mechanism for cup dispenser. A handle turns helical cams ~10° to push off the bottom cup, then returns.</li>
+        <li><a href="https://patents.google.com/patent/US4426017">US4426017</a>: Escapement members support the lowest container's rim, rotate to strip it, and rotate back to hold the stack.</li>
+        <li><a href="https://patents.google.com/patent/US3279652">US3279652</a>: Several oscillating cam ejectors driven by one ring gear.</li>
+        <li><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5172828">US5172828</a>: Lever rotates escapement members to release the lowest cup.</li>
+        <li><a href="https://patents.google.com/patent/US4618073">US4618073</a>: Cam members release a single cup and support the remaining stack.</li>
+        <li><a href="https://patents.google.com/patent/US4054212">US4054212</a>: Pusher grips the leading cup's rim while fingers hold the next.</li>
+        <li><a href="https://patents.google.com/patent/US3057515">US3057515</a> and <a href="https://patents.google.com/patent/US1660247">US1660247</a>: opposed feeding heads / two series of slides.</li>
+        <li><a href="https://patents.google.com/patent/US4418837">US4418837</a>, <a href="https://patents.google.com/patent/NZ200991A/OSRAM">NZ200991A</a>, <a href="https://patents.google.com/patent/US5064093">US5064093</a>: helical rotor and screw denesting.</li>
+        <li>Older background: <a href="https://patents.google.com/patent/US1623353">US1623353</a>, <a href="https://patents.google.com/patent/US1742371">US1742371</a>, <a href="https://patents.google.com/patent/US1907713">US1907713</a>, <a href="https://patents.google.com/patent/US2487736">US2487736</a>, <a href="https://patents.google.com/patent/US3163323">US3163323</a>.</li>
+      </ul>
+      <p class="note">Most of these look old enough to have expired by age, but I haven't checked legal status. Have a patent attorney confirm before any commercial use. I have not verified that the single-ring sequencing in A is novel.</p>
+    </section>
+
+    <section class="card" style="margin-top:22px">
+      <h2 class="big">Dimensions to measure on your cups</h2>
+      <p class="note" style="margin-top:0">Values in the animation are assumptions (scale ≈ 1.6 px/mm).</p>
+      <ul class="tight">
+        <li><b>Nesting pitch <i>p</i></b>: distance between rim ① and rim ② when nested. Assumed ≈ 10 mm.</li>
+        <li><b>Rim bead thickness <i>b</i></b> and <b>overhang</b> beyond the wall. Assumed 3 mm thick and ~3.5 mm overhang.</li>
+        <li><b>Wedge thickness</b> must be less than <i>p − b</i> (here 4.5 mm in a 6.5 mm gap) and the lead-in chamfer ≥ 30°.</li>
+        <li><b>Shelf engagement</b> under the bead: ≥ 3 mm.</li>
+        <li><b>Stack weight</b>: 10 cups × weight of one. At about 120 g each that is ~12 N across 3 pawls, so a low load for acetal, PEEK or stainless pawls.</li>
+        <li><b>Pawl travel</b>: about 10 mm radial. The ring turns ~36°.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="two">
+    <section class="card" style="margin-top:22px">
+      <h2 class="big">Actuation options (same mechanism)</h2>
+      <ul class="tight">
+        <li><b>Hand lever</b>: push to rotate the ring, with a return spring. Fully mechanical. A pull-and-release gives one cup.</li>
+        <li><b>Rotary solenoid or servo</b>: one pulse goes out and back. Add a hall or limit sensor to confirm the stroke.</li>
+        <li><b>Stepper / geared motor</b>: ring angle is commanded out and back with a dwell at the end of stroke. A dwell of 0.4–0.5 s lets the cup clear.</li>
+      </ul>
+    </section>
+    <section class="card" style="margin-top:22px">
+      <h2 class="big">Risks and mitigations</h2>
+      <ul class="tight">
+        <li><b>Cups stick together</b> (wet or vacuum seal between nested steel cups): the wedge enters the gap, and a small vent notch or bead profile helps break the seal.</li>
+        <li><b>Rim variation / dented rims</b>: use a generous wedge lead-in and 3 pawls so a single dented spot is tolerated.</li>
+        <li><b>Double-drop</b>: prevented by the cam profile, because the wedge always engages before the shelf releases.</li>
+        <li><b>Cup tilt in the magazine</b>: tube clearance of ~3 mm per side and a flared lower guide.</li>
+        <li><b>Scratching</b>: use acetal or PEEK pawl tips to protect the cup finish.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2 class="big">Next step</h2>
+    <p style="margin:0">If this approach looks right, send me the nesting pitch, rim bead size, cup top diameter, height and weight, and I'll turn the schematic into a dimensioned 3D CAD model.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  // ---------- geometry (px, ~1.6 px/mm) ----------
+  const NS='http://www.w3.org/2000/svg';
+  const CX=320, Y0=290, H=240, P=16, B=5;
+  const RR=72, RW=67, RB=53;               // rim bead radius, wall radius under bead, base radius
+  const TIP_IN=66.5, TIP_OUT=84, TRAVEL=TIP_OUT-TIP_IN, PIN=24;
+  const N=10, THETA=36, DROP=170;
+  const SHELF_Y=Y0+B, WEDGE_Y=Y0-P+B;      // support surfaces: rim1 bottom, rim2 bottom
+  const sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+  const ease=sm;
+  const wedgeIn=c=>sm((c-0.05)/0.30);
+  const shelfIn=c=>1-sm((c-0.45)/0.30);
+  const tipW=c=>TIP_OUT-TRAVEL*wedgeIn(c);
+  const tipS=c=>TIP_OUT-TRAVEL*shelfIn(c);
+
+  // ---------- timeline ----------
+  const T_OUT=1.0, T_RET=1.9, T_END=2.9, CYCLE=3.1, FALL=0.45, DROPT=0.16;
+  const cAt=t=> t<T_OUT? ease(t/T_OUT) : t<T_RET? 1 : t<T_END? 1-ease((t-T_RET)/(T_END-T_RET)) : 0;
+  let tRel=0,tShelfBack=0,tDrop=0;
+  for(let t=0;t<T_OUT;t+=0.001){ if(tipS(cAt(t))>RR){tRel=t;break;} }
+  for(let t=T_RET;t<T_END;t+=0.001){ if(shelfIn(cAt(t))>0.98){tShelfBack=t;break;} }
+  for(let t=tShelfBack;t<T_END;t+=0.001){ if(tipW(cAt(t))>RR){tDrop=t;break;} }
+  const tLand=tRel+FALL;
+  let cRel=0,cDrop=0;
+  for(let c=0;c<=1;c+=0.001){ if(tipS(c)>RR){cRel=c;break;} }
+  for(let c=1;c>=0;c-=0.001){ if(tipW(c)>RR){cDrop=c;break;} }
+
+  const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
+
+  // ---------- SIDE VIEW: static ----------
+  const st=document.getElementById('static');
+  const topY=Y0-(N-1)*P;
+  // tube walls with pawl windows
+  [-1,1].forEach(s=>{
+    const x=s<0?CX-81:CX+77;
+    el('rect',{x:x,y:topY-30,width:4,height:(Y0-20)-(topY-30),fill:'#94a3b8'},st);
+    el('rect',{x:x,y:Y0+24,width:4,height:40,fill:'#94a3b8'},st);
+    // flared guide below
+    el('path',{d:`M${CX+s*79},${Y0+64} L${CX+s*100},${Y0+100}`,stroke:'#94a3b8','stroke-width':4,fill:'none'},st);
+  });
+  el('rect',{x:CX-92,y:topY-46,width:184,height:16,rx:3,fill:'#52606d'},st);
+  el('text',{x:CX,y:topY-34,'text-anchor':'middle','font-size':10,fill:'#fff'},st).textContent='top cap / load cups here';
+  // tray
+  el('rect',{x:CX-120,y:Y0+H+DROP,width:240,height:9,rx:3,fill:'#52606d'},st);
+  el('text',{x:CX,y:Y0+H+DROP+28,'text-anchor':'middle','font-size':11,fill:'#616e7c'},st).textContent='drop zone / chute';
+  // pitch dimension
+  const dx=CX+176;
+  [Y0,Y0-P].forEach(y=>el('line',{x1:CX+140,y1:y,x2:dx+10,y2:y,stroke:'#9aa5b1','stroke-dasharray':'3 3'},st));
+  el('line',{x1:dx,y1:Y0-P,x2:dx,y2:Y0,stroke:'#1f2933','stroke-width':1.5},st);
+  el('path',{d:`M${dx-3},${Y0-P+6} L${dx},${Y0-P} L${dx+3},${Y0-P+6} M${dx-3},${Y0-6} L${dx},${Y0} L${dx+3},${Y0-6}`,stroke:'#1f2933',fill:'none'},st);
+  el('text',{x:dx+8,y:Y0-4,'font-size':13,'font-style':'italic',fill:'#1f2933'},st).textContent='p';
+  // labels
+  const lab=(x,y,lines,anchor,color)=>{const t=el('text',{x:x,y:y,'font-size':12,fill:color||'#1f2933','text-anchor':anchor||'start','font-weight':600},st);
+    lines.forEach((ln,i)=>{const s=el('tspan',{x:x,dy:i?15:0,'font-weight':i?400:700},t);s.textContent=ln;});};
+  lab(8,Y0-86,['Wedge pawl ×3','sits in gap, carries','cup ② by its rim'],'start','#c05621');
+  el('path',{d:`M60,${Y0-50} L${CX-110},${Y0-9}`,stroke:'#c05621','stroke-width':1,fill:'none'},st);
+  lab(500,Y0+64,['Shelf pawl ×3','carries cup ① by','its rim bead'],'start','#2b6cb0');
+  el('path',{d:`M510,${Y0+52} L${CX+100},${Y0+12}`,stroke:'#2b6cb0','stroke-width':1,fill:'none'},st);
+  lab(500,topY+10,['Magazine tube','10 nested cups'],'start');
+  lab(520,Y0-26,['gap = p − b','(wedge must fit)'],'start','#616e7c');
+  el('text',{x:8,y:762,'font-size':10.5,fill:'#9aa5b1'},st).textContent='Section view, schematic. Pitch p ≈ 10 mm assumed.';
+
+  // ---------- SIDE VIEW: cups ----------
+  const cupsG=document.getElementById('cups');
+  const cups=[];
+  for(let j=1;j<=N;j++){
+    const g=el('g',{},cupsG);
+    const body=el('path',{d:`M${-RW},${B} L${-RB},${H} L${RB},${H} L${RW},${B} Z`,fill:'url(#steel)',stroke:'#6b7680','stroke-width':1.1},g);
+    const bead=el('rect',{x:-RR,y:0,width:2*RR,height:B,rx:2.5,fill:'#e8edf1',stroke:'#5a6670','stroke-width':1.1},g);
+    const t=el('text',{x:RR+22,y:B+4,'font-size':11,fill:'#9aa5b1','text-anchor':'middle'},g);t.textContent=j;
+    cups.push({g,body,bead,t,j});
+  }
+
+  // ---------- SIDE VIEW: hardware (housings + pawls) ----------
+  const hw=document.getElementById('hardware');
+  // right housing (shelf)
+  el('rect',{x:CX+77,y:Y0-22,width:70,height:46,fill:'#e2e8f0',stroke:'#94a3b8'},hw);
+  el('rect',{x:CX+77,y:SHELF_Y-1,width:70,height:11,fill:'#f8fafc'},hw);
+  // left housing (wedge)
+  el('rect',{x:CX-147,y:Y0-22,width:70,height:46,fill:'#e2e8f0',stroke:'#94a3b8'},hw);
+  el('rect',{x:CX-147,y:WEDGE_Y-2,width:70,height:11,fill:'#f8fafc'},hw);
+  const shelf=el('rect',{y:SHELF_Y,width:56,height:9,fill:'#2b6cb0',stroke:'#1e4e82'},hw);
+  const shelfPin=el('circle',{cy:SHELF_Y+4.5,r:3.5,fill:'#1a202c'},hw);
+  const wedge=el('path',{fill:'#dd6b20',stroke:'#9c4a14'},hw);
+  const wedgePin=el('circle',{cy:WEDGE_Y+3.5,r:3.5,fill:'#1a202c'},hw);
+  el('text',{x:CX+112,y:Y0+38,'text-anchor':'middle','font-size':10,fill:'#616e7c'},hw).textContent='housing';
+  el('text',{x:CX-112,y:Y0+38,'text-anchor':'middle','font-size':10,fill:'#616e7c'},hw).textContent='housing';
+  // contact markers (appear while a pawl carries a rim)
+  const mS=el('circle',{r:4,fill:'none',stroke:'#2b6cb0','stroke-width':2},hw);
+  const mW=el('circle',{r:4,fill:'none',stroke:'#dd6b20','stroke-width':2},hw);
+
+  // ---------- TOP VIEW ----------
+  const top=document.getElementById('top');
+  const ring=el('g',{},top);
+  el('path',{d:'M126,0 A126,126 0 1,0 -126,0 A126,126 0 1,0 126,0 Z M86,0 A86,86 0 1,1 -86,0 A86,86 0 1,1 86,0 Z','fill-rule':'evenodd',fill:'#e2e8f0',stroke:'#94a3b8'},ring);
+  const pawlDefs=[[0,'s'],[120,'s'],[240,'s'],[60,'w'],[180,'w'],[300,'w']];
+  const rad=d=>d*Math.PI/180;
+  pawlDefs.forEach(([a,k])=>{
+    let d='';
+    for(let i=0;i<=40;i++){
+      const cc=i/40, psi=a-THETA*cc, r=(k==='s'?tipS(cc):tipW(cc))+PIN;
+      d+=(i?'L':'M')+(r*Math.cos(rad(psi))).toFixed(2)+','+(r*Math.sin(rad(psi))).toFixed(2);
+    }
+    el('path',{d:d,fill:'none',stroke:k==='s'?'#2b6cb0':'#dd6b20','stroke-opacity':.45,'stroke-width':7,'stroke-linecap':'round'},ring);
+  });
+  // lug on ring
+  el('rect',{x:124,y:-6,width:20,height:12,rx:3,fill:'#52606d',transform:'rotate(90)'},ring);
+  el('circle',{cx:0,cy:144,r:4,fill:'#1f2933'},ring);
+  // static cup + tube
+  el('circle',{r:80,fill:'none',stroke:'#94a3b8','stroke-width':4},top);
+  const pawlEls=pawlDefs.map(([a,k])=>{
+    const g=el('g',{transform:`rotate(${a})`},top);
+    const r=el('rect',{y:-4,width:PIN+2,height:8,rx:2,fill:k==='s'?'#2b6cb0':'#dd6b20'},g);
+    const p=el('circle',{cy:0,r:3.5,fill:'#1a202c'},g);
+    return {r,p,k};
+  });
+  el('circle',{r:RR,fill:'rgba(255,255,255,.6)',stroke:'#5a6670','stroke-width':1.5},top);
+  el('circle',{r:RW,fill:'none',stroke:'#9aa5b1'},top);
+  el('circle',{r:RB,fill:'none',stroke:'#cbd5e0','stroke-dasharray':'3 3'},top);
+  el('text',{x:0,y:4,'text-anchor':'middle','font-size':10,fill:'#616e7c'},top).textContent='cup rim';
+  el('text',{x:-146,y:-136,'font-size':10,fill:'#616e7c'},top).textContent='ring turns 0 → 36° → 0';
+  el('text',{x:60,y:146,'font-size':10,fill:'#52606d'},top).textContent='actuator';
+
+  // ---------- CAM CHART ----------
+  const ch=document.getElementById('chart');
+  const X0=34,XW=270,Y_T=18,YH=100;
+  const cx=c=>X0+XW*c, cy=v=>Y_T+(1-v)*YH;
+  el('rect',{x:X0,y:Y_T,width:XW,height:YH,fill:'#f8fafc',stroke:'#d9dee4'},ch);
+  const poly=fn=>{let d='';for(let i=0;i<=60;i++){const c=i/60;d+=(i?'L':'M')+cx(c).toFixed(1)+','+cy(fn(c)).toFixed(1);}return d;};
+  el('path',{d:poly(shelfIn),fill:'none',stroke:'#2b6cb0','stroke-width':2.5},ch);
+  el('path',{d:poly(wedgeIn),fill:'none',stroke:'#dd6b20','stroke-width':2.5},ch);
+  const tx=(x,y,s,anc,col,fs)=>{const t=el('text',{x:x,y:y,'font-size':fs||10,fill:col||'#616e7c','text-anchor':anc||'start'},ch);t.textContent=s;return t;};
+  tx(X0-4,Y_T+4,'in','end');tx(X0-4,Y_T+YH,'out','end');
+  tx(X0,Y_T+YH+14,'0°');tx(X0+XW,Y_T+YH+14,'36°','end');tx(X0+XW/2,Y_T+YH+14,'ring angle','middle');
+  [[cRel,'cup ① free'],[cDrop,'stack drops']].forEach(([c,s],i)=>{
+    el('line',{x1:cx(c),y1:Y_T,x2:cx(c),y2:Y_T+YH,stroke:'#9aa5b1','stroke-dasharray':'3 3'},ch);
+    tx(cx(c)+(i?-3:3),Y_T-5,s,i?'end':'start','#52606d',9.5);
+  });
+  tx(X0+8,Y_T+YH+30,'shelf','start','#2b6cb0',10.5);tx(X0+50,Y_T+YH+30,'wedge','start','#dd6b20',10.5);
+  const cur=el('line',{y1:Y_T,y2:Y_T+YH,stroke:'#1f2933','stroke-width':1.5},ch);
+  const dotS=el('circle',{r:4.5,fill:'#2b6cb0',stroke:'#fff'},ch);
+  const dotW=el('circle',{r:4.5,fill:'#dd6b20',stroke:'#fff'},ch);
+
+  // ---------- UI ----------
+  const mini=document.getElementById('mini');
+  for(let i=0;i<N;i++){mini.appendChild(document.createElement('i'));}
+  const btnOne=document.getElementById('btnOne'),btnAll=document.getElementById('btnAll'),btnPause=document.getElementById('btnPause'),btnReset=document.getElementById('btnReset');
+  const speedEl=document.getElementById('speed'),speedVal=document.getElementById('speedVal');
+  const cntEl=document.getElementById('cnt'),readout=document.getElementById('readout'),emptyMsg=document.getElementById('emptyMsg');
+  const stepLis=[...document.querySelectorAll('#steps li')];
+
+  let dispensed=0, cycleT=null, runAll=false, paused=false, speed=1, last=performance.now();
+
+  function updateUI(){
+    cntEl.textContent=dispensed;
+    [...mini.children].forEach((e,i)=>e.classList.toggle('on',i<dispensed));
+    const busy=cycleT!==null, empty=dispensed>=N;
+    btnOne.disabled=busy||empty;
+    btnAll.disabled=empty||(busy&&runAll);
+    emptyMsg.style.display=empty&&!busy?'block':'none';
+  }
+  btnOne.onclick=()=>{ if(cycleT===null&&dispensed<N){runAll=false;cycleT=0;updateUI();} };
+  btnAll.onclick=()=>{ if(dispensed<N){runAll=true;if(cycleT===null)cycleT=0;updateUI();} };
+  btnPause.onclick=()=>{paused=!paused;btnPause.textContent=paused?'Resume':'Pause';};
+  btnReset.onclick=()=>{dispensed=0;cycleT=null;runAll=false;updateUI();};
+  speedEl.oninput=()=>{speed=+speedEl.value;speedVal.textContent=speed.toFixed(1)+'×';};
+  document.addEventListener('keydown',e=>{ if(e.code==='Space'&&!(e.target&&/BUTTON|INPUT/.test(e.target.tagName))){e.preventDefault();btnOne.click();} });
+
+  function stepFor(t){
+    if(t===null) return 0;
+    if(t<tRel) return 1;
+    if(t<tLand) return 2;
+    if(t<T_RET) return 3;
+    if(t<tShelfBack) return 4;
+    return 5;
+  }
+
+  function render(){
+    const t=cycleT===null?0:cycleT, c=cAt(t), a=dispensed+1;
+    const drop=t>tDrop?P*Math.pow(Math.min(1,(t-tDrop)/DROPT),2):0;
+    cups.forEach(o=>{
+      const j=o.j;
+      if(j<a){o.g.style.display='none';return;}
+      o.g.style.display='';
+      let x=CX,y,op=1;
+      if(j===a){
+        const tau=Math.min(1,Math.max(0,(t-tRel)/FALL));
+        y=Y0+DROP*tau*tau;
+        const sl=ease((t-tLand-0.15)/0.6);
+        x=CX+190*sl; op=1-sl*0.9;
+        if(cycleT===null){x=CX;y=Y0;op=1;}
+      } else {
+        y=Y0-(j-a)*P+drop;
+      }
+      o.g.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)})`);
+      o.g.setAttribute('opacity',op.toFixed(2));
+      o.body.setAttribute('fill', j===a?'#bcd7f1': j===a+1?'#f6d9bd':'url(#steel)');
+      o.t.style.display=(j===a&&t>=tRel)?'':'';
+    });
+    // pawls (side)
+    const ts=tipS(c), tw=tipW(c);
+    shelf.setAttribute('x',CX+ts); shelfPin.setAttribute('cx',CX+ts+56);
+    const wx=CX-tw; // tip x on left side
+    wedge.setAttribute('d',`M${wx},${WEDGE_Y+7} L${wx-9},${WEDGE_Y} L${wx-52},${WEDGE_Y} L${wx-52},${WEDGE_Y+7} Z`);
+    wedgePin.setAttribute('cx',wx-52);
+    // contact markers
+    const shelfCarries=ts<RR&&t<tRel+0.01 || (ts<RR&&t>=tShelfBack-0.2&&t>T_RET);
+    mS.setAttribute('cx',CX+RR-2);mS.setAttribute('cy',SHELF_Y);mS.style.display=(ts<RR&&cycleT!==null&&t<tRel+0.001)||(cycleT===null&&dispensed<N)?'':'none';
+    mW.setAttribute('cx',CX-RR+2);mW.setAttribute('cy',WEDGE_Y);mW.style.display=(tw<RR&&t<tDrop)&&cycleT!==null?'':'none';
+    // top view
+    ring.setAttribute('transform',`rotate(${(THETA*c).toFixed(2)})`);
+    pawlEls.forEach(o=>{
+      const tip=o.k==='s'?ts:tw;
+      o.r.setAttribute('x',tip.toFixed(2));
+      o.p.setAttribute('cx',(tip+PIN).toFixed(2));
+    });
+    // chart
+    cur.setAttribute('x1',cx(c));cur.setAttribute('x2',cx(c));
+    dotS.setAttribute('cx',cx(c));dotS.setAttribute('cy',cy(shelfIn(c)));
+    dotW.setAttribute('cx',cx(c));dotW.setAttribute('cy',cy(wedgeIn(c)));
+    // steps + readout
+    const s=stepFor(cycleT);
+    stepLis.forEach(li=>li.classList.toggle('active',+li.dataset.s===s));
+    const empty=dispensed>=N&&cycleT===null;
+    readout.textContent=empty?'magazine empty':`ring ${(THETA*c).toFixed(1)}°   shelf ${shelfIn(c)>0.5?'IN ':'out'}   wedge ${wedgeIn(c)>0.5?'IN ':'out'}   t=${t.toFixed(2)}s`;
+  }
+
+  function frame(ts){
+    const dt=Math.min(0.05,(ts-last)/1000); last=ts;
+    if(!paused&&cycleT!==null){
+      cycleT+=dt*speed;
+      if(cycleT>=CYCLE){
+        dispensed++;
+        cycleT=null;
+        if(runAll&&dispensed<N) cycleT=0; else runAll=false;
+        updateUI();
+      }
+    }
+    render();
+    requestAnimationFrame(frame);
+  }
+  updateUI();
+  render();
+  requestAnimationFrame(frame);
+  setTimeout(()=>{ if(cycleT===null&&dispensed===0) btnOne.click(); },700);
+})();
+</script>
+</body>
+</html>
