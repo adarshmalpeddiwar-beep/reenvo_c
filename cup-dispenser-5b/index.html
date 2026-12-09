@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five Purely Mechanical Cup Dispensers (no motors, no vacuum)</title>
+<meta name="claude:search" content="Five detailed animated 2D schematics of purely mechanical mechanisms that release exactly one cup from a stack of 10 nested stainless cups: a hand lever with lost-motion links, a pull-to-dispense rocker interlock, a squeeze-trigger ratchet rack, a push-button slotted cam sleeve, and a gravity-return pendulum yoke. Each shows a live zoom of the rim contact, an engagement timing chart, step tracking, parts labels, pros and cons, and patent references.">
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#1f2933;--muted:#616e7c;--line:#d9dee4;--blue:#2b6cb0;--orange:#dd6b20;--green:#2f855a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header,main{max-width:1240px;margin:0 auto;padding:0 22px}
+  header{padding-top:22px}
+  h1{margin:0 0 4px;font-size:25px;letter-spacing:-.01em}
+  header p{margin:0 0 10px;color:var(--muted);max-width:900px}
+  .bar{position:sticky;top:0;z-index:5;background:rgba(246,247,249,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:16px}
+  .bar .in{max-width:1240px;margin:0 auto;padding:0 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  button{font:inherit;font-weight:600;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #90cdf4;outline-offset:2px}
+  .speed{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+  .jump{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .jump a{font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 10px}
+  .mech{display:grid;grid-template-columns:minmax(300px,560px) minmax(0,1fr);gap:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:20px;scroll-margin-top:60px}
+  @media(max-width:1000px){.mech{grid-template-columns:1fr}}
+  .stage{background:#fbfcfd;border:1px solid var(--line);border-radius:10px;padding:4px}
+  .stage svg{display:block;width:100%;height:auto}
+  .phase{min-height:60px;font-size:13.5px;margin-top:8px;padding:8px 10px;border-radius:8px;background:#fffaf0;border:1px solid #f6d6a8}
+  .cnt{font-size:12.5px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .ro{font:12px ui-monospace,Menlo,Consolas,monospace;color:#475569;margin-top:4px;min-height:18px}
+  .info h2{margin:0;font-size:20px}
+  .info .tag{color:var(--muted);margin:2px 0 8px}
+  .info h3{margin:12px 0 4px;font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+  .chip{font-size:12.5px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:#f1f4f7}
+  .twoc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  @media(max-width:1200px){.twoc{grid-template-columns:1fr}}
+  .panel{border:1px solid var(--line);border-radius:10px;padding:6px;background:#fbfcfd}
+  .panel .cap{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:2px 4px 4px}
+  .panel svg{display:block;width:100%;height:auto}
+  ol.steps{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+  ol.steps li{display:flex;gap:8px;padding:5px 8px;border-radius:8px;border:1px solid transparent;color:var(--muted);font-size:13px}
+  ol.steps li>b{flex:none;width:20px;height:20px;border-radius:50%;background:#e4e8ec;color:#52606d;display:grid;place-items:center;font-size:11.5px}
+  ol.steps li.active{background:#fffaf0;border-color:#f6ad55;color:var(--ink)}
+  ol.steps li.active>b{background:var(--orange);color:#fff}
+  .proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:600px){.proscons{grid-template-columns:1fr}}
+  .info ul{margin:4px 0;padding-left:20px}.info li{margin:3px 0}
+  .pro li::marker{color:var(--green)}.con li::marker{color:#c53030}
+  .rule{background:#f0f7ff;border:1px solid #bcd7f1;border-radius:8px;padding:8px 10px;font-size:13.5px;margin-top:8px}
+  .note{font-size:13px;color:var(--muted)}
+  a{color:#2b6cb0}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#eef1f4}tr.pick td{background:#fffaf0}
+  .tw{overflow-x:auto}
+  section.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px}
+  section.box h2{margin:0 0 8px;font-size:19px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:2px 0 14px}
+  .legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Five purely mechanical cup dispensers</h1>
+  <p>No motors, no solenoids, no electronics, no vacuum. Power comes from a hand, a spring or gravity. Each card has a live zoom on the rim contact, an engagement timing chart, labelled parts and a step tracker. Dimensions are assumed and drawn out of scale; measure your real cups before cutting anything.</p>
+  <div class="legend">
+    <span style="--c:#bcd7f1">cup being dispensed</span>
+    <span style="--c:#f6d9bd">next cup (must stay held)</span>
+    <span style="--c:#dd6b20">wedge (holds rim ②)</span>
+    <span style="--c:#2b6cb0">shelf / tongue (holds rim ①)</span>
+    <span style="--c:#e53e3e">applied force</span>
+  </div>
+</header>
+
+<div class="bar"><div class="in">
+  <button id="bPause">Pause all</button>
+  <button id="bRestart">Restart all</button>
+  <label class="speed">Speed <input type="range" id="spd" min="0.25" max="2" step="0.05" value="1"><span id="spdv">1.0×</span></label>
+  <nav class="jump"><a href="#m6">6 Hand lever</a><a href="#m7">7 Pull-to-dispense</a><a href="#m8">8 Ratchet rack</a><a href="#m9">9 Cam sleeve</a><a href="#m10">10 Pendulum</a><a href="#cmp">Compare</a></nav>
+</div></div>
+
+<main id="mainRoot"></main>
+
+<main>
+<section class="box" id="cmp">
+  <h2>Side by side</h2>
+  <div class="tw"><table>
+    <tr><th>#</th><th>Mechanism</th><th>Powered by</th><th>Returns by</th><th>Sequencing comes from</th><th>Moving parts</th><th>Main risk</th></tr>
+    <tr><td>6</td><td>Hand lever, lost-motion links</td><td>hand push on lever</td><td>return springs</td><td>slot dead-zone + compliance spring</td><td>lever, 2 sliders</td><td>slot play wears</td></tr>
+    <tr class="pick"><td>7</td><td>Pull-to-dispense rocker interlock</td><td>hand pulls the cup itself</td><td>latch spring</td><td>4.6:1 lever ratio</td><td>rocker, 2 latches</td><td>lever ratio tolerance</td></tr>
+    <tr><td>8</td><td>Squeeze-trigger ratchet rack</td><td>hand squeeze</td><td>trigger spring</td><td>rack tooth pitch = p</td><td>rack, 2 pawls, trigger</td><td>cups stuck together won't separate</td></tr>
+    <tr><td>9</td><td>Push-button cam sleeve</td><td>thumb on collar</td><td>sleeve spring</td><td>slot shape (cam profile)</td><td>sleeve, 6 pawls</td><td>slot precision</td></tr>
+    <tr><td>10</td><td>Pendulum swing yoke</td><td>hand pull on a knob</td><td>gravity</td><td>pallet offsets</td><td>1 swinging yoke</td><td>needs headroom for the pivot</td></tr>
+  </table></div>
+  <p style="margin:12px 0 0"><b>My pick:</b> #7 for the simplest possible product (nothing to operate but the cup), and #8 if you want an exact cup counter built in. #9 is the most compact if you want a single push-button. The lever ratio, tooth pitch and slot dimensions all come straight from your measured pitch <i>p</i>, bead size and cup weight.</p>
+  <p class="note" style="margin-bottom:0">Patent notes come from search-result summaries, not full claims, and are not a freedom-to-operate opinion. These are untested concepts and every dimension is assumed. #10 has no direct patent match in my searches.</p>
+</section>
+</main>
+
+<script>
+(function(){
+/* ---------- text content for the five cards ---------- */
+const INFO=[
+{id:'m6',title:'6. Hand lever with lost-motion links',tag:'One push on a lever; the sequence comes from play in the linkage.',
+ chips:['Powered: hand','Return: springs','Electronics: none','Cost: low–medium'],
+ rule:'<b>Design rule:</b> the shelf slider\'s dead zone (slot play) must be longer than the lever angle the wedge needs to get fully in. Here the wedge is in by 15° and the shelf starts to move at 17°, so both hold rim ① and rim ② during a 2° overlap.',
+ pros:['No electronics, easy to repair','Overlap margin is visible and adjustable by slot length','One handle drives all pawls through a ring'],
+ cons:['Slot play wears and changes the overlap','Needs a defined hand stroke (about 42°)','Several linkage parts'],
+ pat:'<a href="https://patents.google.com/patent/US4436222">US4436222</a> (handle pulls a hook that pivots lever members; catch and lever members alternate in supporting the stack), <a href="https://patents.google.com/patent/US3057515">US3057515</a> (retainers on a toggle lever with lost-motion connections), <a href="https://patents.google.com/patent/US1217109">US1217109</a> (finger moved to release the bottom cup).'},
+{id:'m7',title:'7. Pull-to-dispense rocker interlock',tag:'No handle at all: pulling the cup itself runs the sequence.',
+ chips:['Powered: hand pulls the cup','Return: latch spring','Electronics: none','Cost: lowest'],
+ rule:'<b>Design rule:</b> the rocker arm ratio (64 : 14 ≈ 4.6 : 1) makes the wedge latch move 4.6× as far as the tongue. The wedge is fully under rim ② after only 3 px of tongue travel, but the bead needs 3.5 px to get past, so rim ② is always caught first.',
+ pros:['Nothing to operate: just pull the cup','Self-sequencing: no timer, no cam','Few parts, no sensors'],
+ cons:['Lever ratio and chamfer angle need careful tuning','Pull force must beat latch spring and stack friction','Stuck cups can drag the stack'],
+ pat:'<a href="https://patents.google.com/patent/US2543746">US2543746</a> (withdrawing a cup by pulling, without trigger or lever), <a href="https://patents.google.com/patent/US3057515">US3057515</a> (second retainer holds the next cup before the first releases), <a href="https://patents.google.com/patent/US1157645">US1157645</a> (spring-returned latch). The 4.6:1 rocker interlock is my own adaptation.'},
+{id:'m8',title:'8. Squeeze-trigger ratchet rack',tag:'Caulking-gun principle: each squeeze pushes the stack down exactly one tooth.',
+ chips:['Powered: hand squeeze','Return: trigger spring','Electronics: none','Cost: medium'],
+ rule:'<b>Design rule:</b> rack tooth pitch = nesting pitch <i>p</i>. One squeeze moves the rack one tooth, so the stack moves exactly one cup. The position of the rack is also a built-in counter of cups left.',
+ pros:['One tooth = one cup, guaranteed by geometry','Built-in cup counter','Holds the stack firmly even when the cup is removed'],
+ cons:['Needs a reset to lift the rack for reloading','Pushing force must break any sticking between cups','Rack stands taller than the stack'],
+ pat:'<a href="https://patents.google.com/patent/US1716753">US1716753</a> (lever operated as a cup is withdrawn feeds the stack down a set distance), <a href="https://patents.google.com/patent/US494346">US494346</a> (pull-rod pawl turns a ratchet wheel to advance cups), <a href="https://patents.google.com/patent/US1907713">US1907713</a> (rack and pinion drive for nested cups).'},
+{id:'m9',title:'9. Push-button cam sleeve',tag:'A collar with slanted slots; pushing it down moves all pawls in the right order.',
+ chips:['Powered: thumb','Return: sleeve spring','Electronics: none','Cost: medium'],
+ rule:'<b>Design rule:</b> the wedge slot finishes its slant (16 mm of sleeve travel) before the shelf slot starts (20 mm). The flat dwell between them is the overlap where both rim ① and rim ② are held.',
+ pros:['Smallest possible hand motion: one push','Sequence is cut into the slots, so it cannot go out of order','Compact, concentric with the tube'],
+ cons:['Slots need accurate machining or 3D printing','Sleeve friction with six pawls','Collar needs a clear path around the tube'],
+ pat:'<a href="https://patents.google.com/patent/US4854479">US4854479</a> (retaining fingers guided through slots and pins on an inner ring), <a href="https://patents.google.com/patent/US1660247">US1660247</a> (supporting slides positively advanced by cam faces of a ring, springs retract them), <a href="https://patents.google.com/patent/US3279652">US3279652</a> (oscillating cam ejectors on a common ring).'},
+{id:'m10',title:'10. Pendulum swing yoke',tag:'A hanging frame: swing it sideways and one side grips while the other lets go. Gravity resets it.',
+ chips:['Powered: hand tug','Return: gravity','Electronics: none','Cost: low'],
+ rule:'<b>Design rule:</b> the wedge latch is 50 px from the axis and the shelf latch is offset by 24 px. At 12 px of swing the wedge is already in; the shelf only starts to retract at 12.5 px and clears the rim at 16 px. That 4 px band is the overlap.',
+ pros:['Return needs no spring: gravity does it','Very few parts','Each side is a simple spring plunger'],
+ cons:['Pivot must sit above the stack, so loading needs access','Swing is sensitive to how hard you pull','Bumping the machine could swing it'],
+ pat:'No direct patent found in my searches for a swinging yoke. The nearest lever-and-latch designs are <a href="https://patents.google.com/patent/US4436222">US4436222</a> and <a href="https://patents.google.com/patent/US1742371">US1742371</a>; treat the yoke as an original concept to check.'}
+];
+const root=document.getElementById('mainRoot');
+INFO.forEach(function(m){
+  const a=document.createElement('article');a.className='mech';a.id=m.id;
+  a.innerHTML=
+  '<div><div class="stage"><svg id="svg-'+m.id+'" role="img" aria-label="Animated schematic: '+m.title+'"></svg></div>'+
+  '<div class="phase" id="ph-'+m.id+'"></div><div class="ro" id="ro-'+m.id+'"></div>'+
+  '<div class="cnt"><span id="ct-'+m.id+'"></span><span>one actuation = one cup</span></div></div>'+
+  '<div class="info"><h2>'+m.title+'</h2><p class="tag">'+m.tag+'</p>'+
+  '<div class="chips">'+m.chips.map(function(c){return '<span class="chip">'+c+'</span>';}).join('')+'</div>'+
+  '<div class="twoc"><div class="panel"><div class="cap">Live zoom on the rim contact</div><svg id="zoom-'+m.id+'" role="img" aria-label="Magnified live view of the pawls and rim beads"></svg></div>'+
+  '<div class="panel"><div class="cap">Who is holding which rim, over one cycle</div><svg id="chart-'+m.id+'" role="img" aria-label="Engagement timing chart"></svg></div></div>'+
+  '<h3>Step by step</h3><ol class="steps" id="sl-'+m.id+'"></ol>'+
+  '<div class="rule">'+m.rule+'</div>'+
+  '<div class="proscons"><div class="pro"><h3>Pros</h3><ul>'+m.pros.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>'+
+  '<div class="con"><h3>Cons</h3><ul>'+m.cons.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div></div>'+
+  '<h3>Patent basis</h3><p class="note">'+m.pat+'</p></div>';
+  root.appendChild(a);
+});
+
+/* ---------- engine ---------- */
+const NS='http://www.w3.org/2000/svg';
+const K={RR:40,RW:37,RB:29,H:132,P:9,B:3,N:10};
+const TIN=36.5,TOUT=50;
+const cl=(x,a,b)=>Math.min(b===undefined?1:b,Math.max(a===undefined?0:a,x));
+const sm=x=>{x=cl(x);return x*x*(3-2*x)};
+const lerp=(a,b,u)=>a+(b-a)*u;
+const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e;};
+const first=(f,a,b,st)=>{for(let t=a;t<b;t+=(st||0.002)){if(f(t))return t;}return b;};
+function zigD(x1,y1,x2,y2,n,amp){
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,nx=-uy,ny=ux,e=Math.min(4,L/6);
+  let d='M'+x1.toFixed(1)+','+y1.toFixed(1)+' L'+(x1+ux*e).toFixed(1)+','+(y1+uy*e).toFixed(1);
+  for(let i=0;i<n;i++){const s=e+(L-2*e)*(i+0.5)/n,sg=i%2?-1:1;d+=' L'+(x1+ux*s+nx*amp*sg).toFixed(1)+','+(y1+uy*s+ny*amp*sg).toFixed(1);}
+  return d+' L'+(x2-ux*e).toFixed(1)+','+(y2-uy*e).toFixed(1)+' L'+x2.toFixed(1)+','+y2.toFixed(1);
+}
+const DEG=Math.PI/180;
+
+function Card(cfg){
+  Object.assign(this,cfg);
+  const id=cfg.id;
+  this.svg=document.getElementById('svg-'+id);
+  this.svg.setAttribute('viewBox','0 0 '+cfg.W+' '+cfg.H);
+  const d=mk('defs',{},this.svg);this.defs=d;
+  const lg=mk('linearGradient',{id:'st-'+id,x1:0,x2:1},d);
+  mk('stop',{offset:0,'stop-color':'#b8c1ca'},lg);mk('stop',{offset:.45,'stop-color':'#f1f4f6'},lg);mk('stop',{offset:1,'stop-color':'#a9b3bd'},lg);
+  const mkr=mk('marker',{id:'ar-'+id,markerWidth:7,markerHeight:7,refX:6,refY:3.5,orient:'auto'},d);
+  mk('path',{d:'M0,0 L7,3.5 L0,7 z',fill:'#e53e3e'},mkr);
+  this.gd=mk('g',{id:'draw-'+id},this.svg);
+  this.gs=mk('g',{},this.gd);this.gc=mk('g',{},this.gd);this.gh=mk('g',{},this.gd);
+  this.gl=mk('g',{},this.svg);
+  this.cups=[];
+  for(let j=1;j<=K.N;j++){
+    const g=mk('g',{},this.gc);
+    const body=mk('path',{d:'M'+(-K.RW)+','+K.B+' L'+(-K.RB)+','+K.H+' L'+K.RB+','+K.H+' L'+K.RW+','+K.B+' Z',fill:'url(#st-'+id+')',stroke:'#6b7680','stroke-width':1},g);
+    mk('rect',{x:-K.RR,y:0,width:2*K.RR,height:K.B,rx:1.5,fill:'#e8edf1',stroke:'#5a6670','stroke-width':1},g);
+    this.cups.push({g:g,body:body});
+  }
+  this.emptyT=mk('text',{x:cfg.CX,y:cfg.Y0+70,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#9b2c2c'},this.gl);
+  this.emptyT.textContent='magazine empty: reloading';this.emptyT.style.display='none';
+  cfg.build(this);
+  // zoom (live <use> of the drawing)
+  this.zoomSvg=document.getElementById('zoom-'+id);
+  const z=cfg.zoom;this.zoomSvg.setAttribute('viewBox',z.join(' '));
+  const u=mk('use',{},this.zoomSvg);u.setAttributeNS('http://www.w3.org/1999/xlink','href','#draw-'+id);u.setAttribute('href','#draw-'+id);
+  mk('rect',{x:z[0],y:z[1],width:z[2],height:z[3],fill:'none',stroke:'#cbd5e0','stroke-width':.6},this.zoomSvg);
+  this.initChart();
+  // steps
+  const ol=document.getElementById('sl-'+id);this.stepLis=[];
+  cfg.steps.forEach(function(s,i){const li=document.createElement('li');li.innerHTML='<b>'+(i+1)+'</b><span>'+s+'</span>';ol.appendChild(li);this.stepLis.push(li);},this);
+  this.disp=0;this.t=0;this.hold=0;
+  this.phEl=document.getElementById('ph-'+id);this.ctEl=document.getElementById('ct-'+id);this.roEl=document.getElementById('ro-'+id);
+}
+Card.prototype.setCup=function(j,a,x,y,op){
+  const o=this.cups[j-1];
+  if(j<a){o.g.style.display='none';return;}
+  o.g.style.display='';
+  o.g.setAttribute('transform','translate('+x.toFixed(2)+','+y.toFixed(2)+')');
+  o.g.setAttribute('opacity',op.toFixed(2));
+  o.body.setAttribute('fill',j===a?'#bcd7f1':j===a+1?'#f6d9bd':'url(#st-'+this.id+')');
+};
+Card.prototype.place=function(a,ra,drop){
+  for(let j=1;j<=K.N;j++){
+    if(j===a)this.setCup(j,a,ra.x,ra.y,ra.op);
+    else this.setCup(j,a,this.CX,this.Y0-(j-a)*K.P+drop,1);
+  }
+};
+Card.prototype.slide=function(t,tLand,dx){const u=sm((t-tLand-0.15)/0.6);return {x:this.CX+(dx||110)*u,op:1-0.9*u};};
+Card.prototype.rails=function(y){
+  const c=this;
+  [-1,1].forEach(function(s){mk('rect',{x:s<0?c.CX-70:c.CX+18,y:y,width:52,height:6,rx:2,fill:'#52606d'},c.gs);});
+};
+Card.prototype.walls=function(yTop,yBot,cap,sides){
+  const c=this,h=44;sides=sides||[-1,1];
+  sides.forEach(function(s){mk('rect',{x:s<0?c.CX-h-3:c.CX+h,y:yTop,width:3,height:yBot-yTop,fill:'#94a3b8'},c.gs);});
+  if(cap!==false){
+    mk('rect',{x:c.CX-h-8,y:yTop-12,width:2*h+16,height:12,rx:3,fill:'#52606d'},c.gs);
+    const t=mk('text',{x:c.CX,y:yTop-3,'text-anchor':'middle','font-size':8.5,fill:'#fff'},c.gs);t.textContent='load cups here';
+  }
+};
+Card.prototype.lab=function(x,y,lines,col,tx,ty,anchor){
+  const t=mk('text',{x:x,y:y,'font-size':10,fill:col||'#334155','text-anchor':anchor||'start'},this.gl);
+  lines.forEach(function(ln,i){const s=mk('tspan',{x:x,dy:i?12:0,'font-weight':i?400:700},t);s.textContent=ln;});
+  if(tx!==undefined)mk('line',{x1:x+(anchor==='end'?4:-4),y1:y-3,x2:tx,y2:ty,stroke:col||'#334155','stroke-width':.8,'stroke-dasharray':'2 2'},this.gl);
+};
+Card.prototype.arrow=function(x1,y1,x2,y2){return mk('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:'#e53e3e','stroke-width':2.2,'marker-end':'url(#ar-'+this.id+')'},this.gh);};
+Card.prototype.hand=function(){
+  const g=mk('g',{},this.gh);
+  mk('rect',{x:-14,y:-6,width:28,height:12,rx:6,fill:'#f2c9a0',stroke:'#c08a5a'},g);
+  mk('circle',{cx:-10,cy:0,r:7,fill:'#f2c9a0',stroke:'#c08a5a'},g);
+  return g;
+};
+// generic escapement helpers
+Card.prototype.prep=function(tipW,tipS,tRet){
+  const c=this;c.twf=tipW;c.tsf=tipS;c.tRet=tRet;
+  c.tRel=first(function(t){return tipS(t)>40&&t<tRet;},0,tRet);
+  c.tLand=c.tRel+0.5;
+  c.tDrop=first(function(t){return t>tRet&&tipW(t)>38;},tRet,c.CYCLE);
+  c.tShIn=first(function(t){return t>tRet&&tipS(t)<=38;},tRet,c.CYCLE);
+  c.tWIn=first(function(t){return tipW(t)<38;},0,tRet);
+};
+Card.prototype.escPlace=function(t,a){
+  const c=this,tau=cl((t-c.tRel)/0.5),y=c.Y0+c.D*tau*tau,sl=c.slide(t,c.tLand);
+  const ra=t<c.tLand?{x:c.CX,y:y,op:1}:{x:sl.x,y:c.Y0+c.D,op:sl.op};
+  const drop=t>c.tDrop?K.P*Math.pow(cl((t-c.tDrop)/0.16),2):0;
+  c.place(a,ra,drop);
+};
+Card.prototype.ghostPair=function(){
+  const c=this;
+  c.gw=mk('rect',{y:c.Y0-6,height:4,fill:'#dd6b20',opacity:.45,stroke:'#9c4a14','stroke-width':.6},c.gh);
+  c.gsr=mk('rect',{y:c.Y0+3,height:5,fill:'#2b6cb0',opacity:.45,stroke:'#1e4e82','stroke-width':.6},c.gh);
+};
+Card.prototype.updGhost=function(tw,ts){
+  const c=this;
+  c.gw.setAttribute('x',c.CX-tw-26);c.gw.setAttribute('width',26);
+  c.gsr.setAttribute('x',c.CX-ts-26);c.gsr.setAttribute('width',26);
+};
+// engagement chart
+Card.prototype.initChart=function(){
+  const c=this,svg=document.getElementById('chart-'+c.id),rows=c.rows,X0=84,XW=262,RH=15,GAP=9,Y1=8;
+  const Hh=Y1+rows.length*(RH+GAP)+34;
+  svg.setAttribute('viewBox','0 0 360 '+Hh);c.chartSvg=svg;
+  c.tx=function(t){return X0+XW*t/c.CYCLE;};
+  const ns=Math.round(c.CYCLE/0.02);
+  const samples=[];
+  for(let i=0;i<=ns;i++){const t=i*0.02;samples.push(rows.map(function(r){return !!r.f(c,t);}));}
+  if(c.overlap){
+    let runStart=null;
+    for(let i=0;i<=ns+1;i++){
+      const both=i<=ns&&samples[i][c.overlap[0]]&&samples[i][c.overlap[1]];
+      if(both&&runStart===null)runStart=i;
+      if(!both&&runStart!==null){mk('rect',{x:c.tx(runStart*0.02),y:Y1-3,width:Math.max(2,c.tx((i-1)*0.02)-c.tx(runStart*0.02)),height:rows.length*(RH+GAP)-GAP+6,fill:'#c6f6d5',opacity:.8},svg);runStart=null;}
+    }
+  }
+  rows.forEach(function(r,ri){
+    const y=Y1+ri*(RH+GAP);
+    const lt=mk('text',{x:4,y:y+11,'font-size':9.5,fill:r.color,'font-weight':600},svg);lt.textContent=r.name;
+    mk('rect',{x:X0,y:y,width:XW,height:RH,fill:'#f1f5f9',stroke:'#e2e8f0'},svg);
+    let run=null;
+    for(let i=0;i<=ns+1;i++){
+      const on=i<=ns&&samples[i][ri];
+      if(on&&run===null)run=i;
+      if(!on&&run!==null){mk('rect',{x:c.tx(run*0.02),y:y,width:Math.max(1.5,c.tx((i)*0.02)-c.tx(run*0.02)),height:RH,fill:r.color,opacity:.9},svg);run=null;}
+    }
+  });
+  const yb=Y1+rows.length*(RH+GAP)-GAP;
+  const t0=mk('text',{x:X0,y:yb+14,'font-size':9,fill:'#64748b'},svg);t0.textContent='0 s';
+  const t1=mk('text',{x:X0+XW,y:yb+14,'font-size':9,fill:'#64748b','text-anchor':'end'},svg);t1.textContent=c.CYCLE.toFixed(1)+' s';
+  if(c.overlap){
+    mk('rect',{x:X0,y:yb+20,width:10,height:8,fill:'#c6f6d5',stroke:'#9ae6b4'},svg);
+    const lg=mk('text',{x:X0+14,y:yb+28,'font-size':9,fill:'#276749'},svg);lg.textContent='green band = both rims held (cup cannot slip)';
+  }
+  c.cursor=mk('line',{y1:0,y2:yb+4,stroke:'#1f2933','stroke-width':1.4},svg);
+};
+Card.prototype.stepHL=function(n){this.stepLis.forEach(function(li,i){li.classList.toggle('active',i===n);});};
+
+/* ================= 6. HAND LEVER + LOST-MOTION ================= */
+const M6={id:'m6',W:580,H:500,CX:250,Y0:210,D:70,CYCLE:3.4,zoom:[194,186,112,48],
+ HW:52,HS:36,G:10.5,
+ phi(t){return 42*(sm((t-0.2)/1.0)-sm((t-1.9)/0.8));},
+ dwOf(p){return this.HW*Math.sin(p*DEG);},
+ dsOf(p){return this.HS*Math.sin(p*DEG);},
+ tipW(t){return TOUT-cl(this.dwOf(this.phi(t)),0,13.5);},
+ tipS(t){return TIN+cl(this.dsOf(this.phi(t))-this.G,0,13.5);},
+ steps:['Hand pushes the lever. The upper link moves the <b>wedge slider</b> in under rim ②.','Wedge is fully in. Only now has the <b>lost-motion slot</b> taken up its play and the shelf slider starts to retract.','Shelf clear: <b>cup ① falls</b>. The wedge carries the rest of the stack.','Hand lets go. The <b>return springs</b> swing the lever back; the shelf slider re-enters first (play again).','Wedge retracts: the stack drops one pitch onto the shelf. Ready.'],
+ rows:[{name:'wedge holds ②',color:'#dd6b20',f:function(c,t){return c.tipW(t)<38;}},{name:'shelf holds ①',color:'#2b6cb0',f:function(c,t){return c.tipS(t)<38;}},{name:'lever pushed',color:'#e53e3e',f:function(c,t){return c.phi(t)>1;}}],overlap:[0,1],
+ build(c){
+  const CX=c.CX,Y0=c.Y0,O={x:CX+112,y:Y0+4};c.O=O;
+  c.prep(function(t){return c.tipW(t);},function(t){return c.tipS(t);},1.9);
+  c.walls(Y0-100,Y0-26);c.rails(Y0+K.H+c.D);
+  mk('rect',{x:CX+160,y:Y0-72,width:5,height:176,fill:'#cbd5e0',stroke:'#94a3b8'},c.gs);
+  mk('rect',{x:CX+44,y:Y0-9,width:12,height:12,fill:'#e2e8f0',stroke:'#94a3b8'},c.gs);
+  mk('rect',{x:CX+44,y:Y0+1,width:12,height:10,fill:'#e2e8f0',stroke:'#94a3b8'},c.gs);
+  c.ghostPair();
+  // wedge slider (right)
+  c.gW=mk('g',{},c.gh);
+  const wf={fill:'#dd6b20',stroke:'#9c4a14','stroke-width':.8};
+  mk('rect',Object.assign({x:CX+50,y:Y0-6,width:28,height:4},wf),c.gW);
+  mk('rect',Object.assign({x:CX+74,y:Y0-66,width:4,height:64},wf),c.gW);
+  mk('rect',Object.assign({x:CX+74,y:Y0-50,width:26,height:4},wf),c.gW);
+  // shelf slider
+  c.gS=mk('g',{},c.gh);
+  const sf={fill:'#2b6cb0',stroke:'#1e4e82','stroke-width':.8};
+  mk('rect',Object.assign({x:CX+36.5,y:Y0+3,width:28,height:5},sf),c.gS);
+  mk('rect',Object.assign({x:CX+60.5,y:Y0+3,width:4,height:40},sf),c.gS);
+  mk('rect',Object.assign({x:CX+60.5,y:Y0+26,width:76,height:20},sf),c.gS);
+  mk('rect',{x:CX+109,y:Y0+28.5,width:6+c.G,height:15,fill:'#f8fafc',stroke:'#1e4e82','stroke-width':.8},c.gS);
+  // springs
+  c.spL=mk('path',{fill:'none',stroke:'#2f855a','stroke-width':1.6},c.gh);
+  c.spR=mk('path',{fill:'none',stroke:'#2f855a','stroke-width':1.6},c.gh);
+  c.spW=mk('path',{fill:'none',stroke:'#2f855a','stroke-width':1.6},c.gh);
+  // lever
+  c.lev=mk('g',{},c.gh);
+  mk('rect',{x:O.x-5,y:O.y-58,width:10,height:164,rx:4,fill:'#64748b',stroke:'#334155'},c.lev);
+  mk('rect',{x:O.x-9,y:O.y+84,width:18,height:24,rx:6,fill:'#475569',stroke:'#1e293b'},c.lev);
+  mk('circle',{cx:O.x,cy:O.y-52,r:3.4,fill:'#1a202c'},c.lev);
+  mk('circle',{cx:O.x,cy:O.y+36,r:3.4,fill:'#1a202c'},c.lev);
+  mk('circle',{cx:O.x,cy:O.y,r:5,fill:'#e2e8f0',stroke:'#1e293b','stroke-width':1.5},c.gh);
+  c.hd=c.hand();c.ar=c.arrow(0,0,1,1);
+  c.angT=mk('text',{x:CX+176,y:Y0+170,'font-size':10,fill:'#334155'},c.gl);
+  // labels
+  c.lab(CX+176,Y0-70,['return spring (wedge)'],'#2f855a',CX+160,Y0-62);
+  c.lab(CX+176,Y0-42,['link spring','(compliance)'],'#2f855a',CX+96,Y0-46);
+  c.lab(CX+176,Y0-6,['pivot'],'#334155',O.x+5,O.y);
+  c.lab(CX+176,Y0+12,['lost-motion slot','(shelf play)'],'#1e4e82',CX+120,Y0+36);
+  c.lab(CX+176,Y0+56,['return spring (shelf)'],'#2f855a',CX+148,Y0+38);
+  c.lab(CX+176,Y0+100,['hand lever'],'#475569',O.x+10,Y0+90);
+  c.lab(CX+176,Y0+130,['Z-shaped sliders:','finger + riser + arm'],'#64748b');
+  c.lab(8,Y0-52,['wedge pawl','(3 around the stack)'],'#c05621',CX-70,Y0-4,'start');
+  c.lab(8,Y0+28,['shelf pawl','(3 around)'],'#1e4e82',CX-52,Y0+6,'start');
+  c.lab(8,Y0+78,['faded pair on the left','is slaved by a ring'],'#64748b');
+ },
+ update(c,t,a){
+  const CX=c.CX,Y0=c.Y0,O=c.O,ph=c.phi(t),sn=Math.sin(ph*DEG),cs=Math.cos(ph*DEG);
+  c.escPlace(t,a);
+  const tw=c.tipW(t),ts=c.tipS(t);
+  c.gW.setAttribute('transform','translate('+(tw-TOUT)+',0)');
+  c.gS.setAttribute('transform','translate('+(ts-TIN)+',0)');
+  c.lev.setAttribute('transform','rotate('+(-ph)+' '+O.x+' '+O.y+')');
+  const pwx=O.x-c.HW*sn,pwy=O.y-c.HW*cs;
+  c.spL.setAttribute('d',zigD(CX+100+(tw-TOUT),Y0-48,pwx,pwy,5,3));
+  c.spW.setAttribute('d',zigD(CX+76+(tw-TOUT),Y0-62,CX+160,Y0-62,9,3));
+  c.spR.setAttribute('d',zigD(CX+136.5+(ts-TIN),Y0+36,CX+160,Y0+36,4,3.5));
+  c.updGhost(tw,ts);
+  const hx=O.x+96*sn,hy=O.y+96*cs;
+  c.hd.setAttribute('transform','translate('+(hx-26)+','+hy+')');
+  c.ar.setAttribute('x1',hx-52);c.ar.setAttribute('x2',hx-34);c.ar.setAttribute('y1',hy+18);c.ar.setAttribute('y2',hy+18);
+  c.ar.style.display=(ph>1&&t<1.9)?'':'none';
+  c.angT.textContent='lever '+ph.toFixed(1)+'°';
+ },
+ stepAt(t,c){if(t<0.2)return -1;if(t<c.tWIn)return 0;if(t<c.tRel)return 1;if(t<c.tRet)return 2;if(t<c.tDrop)return 3;return 4;},
+ phase(t,c){return ['<b>Hand pushes the lever.</b> The upper link starts to move the wedge slider toward rim ②.','<b>Wedge is in; now the shelf slot takes up its play.</b> Both rims are held: a safe overlap.','<b>Shelf slider has cleared the bead:</b> cup ① falls. The wedge holds the stack.','<b>Springs return the lever.</b> The shelf slider is back under rim ② site first, then the wedge lets go.','<b>Wedge retracts:</b> the stack drops one pitch onto the shelf.'][Math.max(0,this.stepAt(t,c))];},
+ readout(t,c){const p=c.phi(t);return 'lever '+p.toFixed(1)+'°  wedge tip '+c.tipW(t).toFixed(1)+'  shelf tip '+c.tipS(t).toFixed(1);}
+};
+
+/* ================= 7. PULL-TO-DISPENSE ROCKER ================= */
+const M7={id:'m7',W:580,H:500,CX:250,Y0:210,D:70,CYCLE:3.6,zoom:[194,186,112,48],
+ sAt(t){return t<0.45?0:Math.min(this.D,this.D*sm((t-0.45)/1.25));},
+ outOf(s){return 4.5*sm(s/3.5)*(1-sm((s-8)/2));},
+ tipS(t){return TIN+this.outOf(this.sAt(t));},
+ tipW(t){return TOUT-cl(4.571*this.outOf(this.sAt(t)),0,13.5);},
+ dropAt(t){const s=this.sAt(t);return s<9?Math.min(5,s):5+4*sm((this.tipW(t)-38)/4);},
+ steps:['Hand pulls cup ①. Its bead presses the <b>chamfer</b> and pushes the latch tongue out a few px.','The <b>rocker</b> multiplies that motion 4.6×: the wedge latch is already under rim ② before the bead clears.','Rim ② <b>lands on the wedge</b> (stack caught 5 px lower). Cup ① keeps going.','Bead clears the tongue. The <b>latch spring</b> returns the tongue and the rocker pulls the wedge out.','Stack drops the last 4 px onto the tongue. Cup ① is delivered.'],
+ rows:[{name:'wedge holds ②',color:'#dd6b20',f:function(c,t){return c.tipW(t)<38;}},{name:'tongue holds ①',color:'#2b6cb0',f:function(c,t){return c.tipS(t)<38;}},{name:'hand pulling',color:'#e53e3e',f:function(c,t){return t>=0.45&&t<1.75;}}],overlap:[0,1],
+ build(c){
+  const CX=c.CX,Y0=c.Y0,O={x:CX+104,y:Y0+20};c.O=O;
+  c.tLand=first(function(t){return c.sAt(t)>=c.D-0.01;},0,c.CYCLE);
+  c.twf=function(t){return c.tipW(t);};c.tsf=function(t){return c.tipS(t);};
+  c.tWIn=first(function(t){return c.tipW(t)<38;},0,c.CYCLE);
+  c.tRelB=first(function(t){return c.tipS(t)>40;},0,c.CYCLE);
+  c.tDropB=first(function(t){return t>c.tRelB&&c.sAt(t)>=9&&c.tipW(t)>38;},0,c.CYCLE);
+  c.walls(Y0-100,Y0-26);c.rails(Y0+K.H+c.D);
+  mk('rect',{x:CX+150,y:Y0-66,width:5,height:130,fill:'#cbd5e0',stroke:'#94a3b8'},c.gs);
+  c.ghostPair();
+  c.gW=mk('g',{},c.gh);
+  const wf={fill:'#dd6b20',stroke:'#9c4a14','stroke-width':.8};
+  mk('rect',Object.assign({x:CX+50,y:Y0-1,width:28,height:3},wf),c.gW);
+  mk('rect',Object.assign({x:CX+74,y:Y0-60,width:4,height:61},wf),c.gW);
+  mk('rect',Object.assign({x:CX+74,y:Y0-46,width:18,height:4},wf),c.gW);
+  c.gS=mk('g',{},c.gh);
+  mk('polygon',{points:[CX+36.5,Y0+8,CX+36.5,Y0+5.2,CX+41,Y0+3,CX+66,Y0+3,CX+66,Y0+8].join(' '),fill:'#2b6cb0',stroke:'#1e4e82','stroke-width':.8},c.gS);
+  mk('rect',{x:CX+62,y:Y0+3,width:4,height:31,fill:'#2b6cb0',stroke:'#1e4e82','stroke-width':.8},c.gS);
+  mk('rect',{x:CX+62,y:Y0+32,width:48,height:4,fill:'#2b6cb0',stroke:'#1e4e82','stroke-width':.8},c.gS);
+  c.spL=mk('path',{fill:'none',stroke:'#2f855a','stroke-width':1.6},c.gh);
+  c.spR=mk('path',{fill:'none',stroke:'#2f855a','stroke-width':1.6},c.gh);
+  c.spW=mk('path',{fill:'none',stroke:'#2f855a','stroke-width':1.6},c.gh);
+  c.rk=mk('g',{},c.gh);
+  mk('rect',{x:O.x-4,y:O.y-70,width:8,height:98,rx:3,fill:'#64748b',stroke:'#334155'},c.rk);
+  mk('circle',{cx:O.x,cy:O.y-64,r:3.2,fill:'#1a202c'},c.rk);
+  mk('circle',{cx:O.x,cy:O.y+14,r:3.2,fill:'#1a202c'},c.rk);
+  mk('circle',{cx:O.x,cy:O.y,r:5,fill:'#e2e8f0',stroke:'#1e293b','stroke-width':1.5},c.gh);
+  c.hd=c.hand();c.ar=c.arrow(0,0,1,1);
+  c.ratioT=mk('text',{x:CX+168,y:Y0+110,'font-size':10,fill:'#334155'},c.gl);
+  // arm length marks
+  c.lab(CX+168,Y0-66,['return spring (wedge)'],'#2f855a',CX+150,Y0-58);
+  c.lab(CX+168,Y0-36,['link spring'],'#2f855a',CX+104,Y0-40);
+  c.lab(CX+168,Y0-6,['rocker arms','64 px up : 14 px down','≈ 4.6 : 1'],'#334155',O.x+5,O.y-30);
+  c.lab(CX+168,Y0+40,['latch spring'],'#2f855a',CX+140,Y0+34);
+  c.lab(8,Y0-52,['wedge latch','(catches rim ②)'],'#c05621',CX-70,Y0-3);
+  c.lab(8,Y0+22,['chamfered tongue','(holds rim ①)'],'#1e4e82',CX-52,Y0+6);
+  c.lab(8,Y0+70,['faded pair on left','is slaved by a ring'],'#64748b');
+ },
+ update(c,t,a){
+  const CX=c.CX,Y0=c.Y0,O=c.O,s=c.sAt(t),out=c.outOf(s),sinp=out/14,cosp=Math.sqrt(1-sinp*sinp),phd=Math.asin(sinp)/DEG;
+  const tw=c.tipW(t),ts=c.tipS(t);
+  const sl=c.slide(t,c.tLand+0.05);
+  const ra=t<c.tLand?{x:CX,y:Y0+s,op:1}:{x:sl.x,y:Y0+c.D,op:sl.op};
+  c.place(a,ra,c.dropAt(t));
+  c.gW.setAttribute('transform','translate('+(tw-TOUT)+',0)');
+  c.gS.setAttribute('transform','translate('+out+',0)');
+  c.rk.setAttribute('transform','rotate('+(-phd)+' '+O.x+' '+O.y+')');
+  const pwx=O.x-64*sinp,pwy=O.y-64*cosp;
+  c.spL.setAttribute('d',zigD(CX+92+(tw-TOUT),Y0-44,pwx,pwy,4,3));
+  c.spW.setAttribute('d',zigD(CX+76+(tw-TOUT),Y0-56,CX+150,Y0-56,9,3));
+  c.spR.setAttribute('d',zigD(CX+110+out,Y0+34,CX+150,Y0+34,5,3.5));
+  c.updGhost(tw,ts);
+  // hand: approaches, grips, pulls, lets go
+  const ap=sm(t/0.45),rel=sm((t-(c.tLand+0.05))/0.35);
+  const gy=(t<c.tLand+0.05?Y0+s:Y0+c.D)+100;
+  const hx=lerp(CX-100,CX-40,ap)-rel*60;
+  c.hd.setAttribute('transform','translate('+hx+','+gy+')');
+  c.hd.style.opacity=t>c.tLand+0.5?0:1;
+  c.ar.setAttribute('x1',hx-26);c.ar.setAttribute('x2',hx-26);c.ar.setAttribute('y1',gy-20);c.ar.setAttribute('y2',gy+4);
+  c.ar.style.display=(t>=0.45&&t<c.tLand)?'':'none';
+  c.ratioT.textContent='rocker '+phd.toFixed(1)+'°';
+ },
+ stepAt(t,c){if(t<0.45)return -1;if(c.tipW(t)>=38&&t<c.tWIn)return 0;if(t<c.tWIn)return 0;if(t<c.tRelB)return 1;if(t<c.tDropB-0.05)return 2;if(t<c.tDropB+0.2)return 3;return 4;},
+ phase(t,c){return ['<b>Hand approaches</b> and pulls cup ①. Its bead starts to push the tongue.','<b>Rocker working:</b> the wedge is already under rim ② while the bead still blocks the tongue.','<b>Stack caught by the wedge.</b> Cup ① keeps being pulled.','<b>Bead has cleared:</b> the latch spring returns the tongue and the rocker pulls the wedge out.','<b>Stack drops onto the tongue.</b> Cup ① is delivered.'][Math.max(0,this.stepAt(t,c))];},
+ readout(t,c){const s=c.sAt(t);return 'pull '+s.toFixed(1)+'  tongue out '+c.outOf(s).toFixed(1)+'  wedge in '+cl(4.571*c.outOf(s),0,13.5).toFixed(1);}
+};
+// chart rows use tipS/tipW directly via c.tipS(t)
+/* ================= 8. SQUEEZE-TRIGGER RATCHET RACK ================= */
+const M8={id:'m8',W:620,H:500,CX:230,Y0:210,D:70,CYCLE:3.4,zoom:[174,186,112,48],
+ sd(t){return K.P*sm((t-0.3)/0.7);},
+ dOff(t){return K.P*(sm((t-0.3)/0.7)-sm((t-1.7)/0.6));},
+ outAt(t){const s=this.sd(t);return this.outOf(s)*(t>1.0?1-sm((t-1.0)/0.12):1);},
+ outOf(s){return 4.5*sm(s/3.5)*(1-sm((s-8)/2));},
+ tipT(t){return TIN+this.outAt(t);},
+ steps:['Squeeze: the <b>drive pawl</b> hooks a rack tooth and pushes the rack down.','Rack and follower plate push the whole stack; rim ① wedges the <b>spring tongues</b> apart.','After exactly one tooth (= one pitch <i>p</i>) the stroke ends: rim ② rests on the tongues, which snap back.','Cup ① is now below the tongues, unsupported: it falls to the tray.','Release the trigger: the drive pawl <b>clicks back up one tooth</b>; the hold pawl keeps the rack in place.'],
+ rows:[{name:'tongues hold',color:'#2b6cb0',f:function(c,t){return c.tipT(t)<38;}},{name:'drive pawl pushes',color:'#dd6b20',f:function(c,t){return t>=0.3&&t<1.0;}},{name:'trigger squeezed',color:'#e53e3e',f:function(c,t){return t>=0.2&&t<1.75;}}],
+ build(c){
+  const CX=c.CX,Y0=c.Y0,Yd=Y0+3;
+  c.Yd=Yd;c.tRel=1.0;c.tLand=1.0+0.45;
+  c.plateY0=Y0-(K.N-1)*K.P;
+  c.walls(Y0-96,Y0-26,false,[-1]);
+  c.rails(Y0+K.H+c.D);
+  [-1,1].forEach(function(sg){mk('rect',{x:CX+sg*104-(sg<0?3:0),y:Y0-8,width:3,height:30,fill:'#cbd5e0',stroke:'#94a3b8','stroke-width':.6},c.gs);});
+  mk('rect',{x:CX+126,y:Y0-190,width:5,height:300,fill:'#e2e8f0',stroke:'#cbd5e0'},c.gs);
+  // tongues (both sides, chamfered top)
+  c.tg=[];
+  [-1,1].forEach(function(sg){
+    const g=mk('g',{},c.gh);
+    const p=[[36.5,8],[36.5,5.2],[41,3],[66,3],[66,8]].map(function(q){return (CX+sg*q[0])+','+(Y0+q[1]);}).join(' ');
+    mk('polygon',{points:p,fill:'#2b6cb0',stroke:'#1e4e82','stroke-width':.8},g);
+    c.tg.push({g:g,sp:mk('path',{fill:'none',stroke:'#2f855a','stroke-width':1.6},c.gh)});
+  });
+  // rack, plate, arm
+  c.plate=mk('rect',{x:CX-46,width:92,height:4,fill:'#dd6b20',stroke:'#9c4a14'},c.gh);
+  c.arm=mk('rect',{x:CX+46,height:4,fill:'#dd6b20',stroke:'#9c4a14'},c.gh);
+  c.rack=mk('rect',{x:CX+130,width:8,fill:'#cbd5e0',stroke:'#64748b'},c.gh);
+  c.teeth=mk('path',{fill:'#94a3b8',stroke:'#475569','stroke-width':.8},c.gh);
+  // driver
+  c.drv=mk('rect',{x:CX+148,width:9,height:60,fill:'#fbd38d',stroke:'#c05621'},c.gh);
+  c.hook=mk('polygon',{fill:'#dd6b20',stroke:'#9c4a14','stroke-width':.8},c.gh);
+  // hold pawl
+  c.holdP=mk('polygon',{fill:'#2f855a',stroke:'#1c4532','stroke-width':.8},c.gh);
+  c.holdSp=mk('path',{fill:'none',stroke:'#2f855a','stroke-width':1.4},c.gh);
+  // trigger
+  c.T={x:CX+112,y:Y0+98};
+  c.trig=mk('g',{},c.gh);
+  mk('polygon',{points:[c.T.x,c.T.y-4,c.T.x+36,c.T.y-4,c.T.x+36,c.T.y+3,c.T.x,c.T.y+3].join(' '),fill:'#64748b',stroke:'#334155'},c.trig);
+  mk('polygon',{points:[c.T.x-3,c.T.y,c.T.x+5,c.T.y,c.T.x-3,c.T.y+52,c.T.x-13,c.T.y+52].join(' '),fill:'#475569',stroke:'#1e293b'},c.trig);
+  mk('circle',{cx:c.T.x,cy:c.T.y,r:4,fill:'#e2e8f0',stroke:'#1e293b','stroke-width':1.4},c.gh);
+  c.link=mk('line',{stroke:'#64748b','stroke-width':3},c.gh);
+  c.trSp=mk('path',{fill:'none',stroke:'#2f855a','stroke-width':1.5},c.gh);
+  c.hd=c.hand();c.ar=c.arrow(0,0,1,1);
+  c.pushA=c.arrow(0,0,1,1);
+  // labels
+  c.lab(CX+160,Y0-175,['rack','tooth pitch = p'],'#475569',CX+138,Y0-165);
+  c.lab(CX+160,Y0-120,['hold pawl','(spring, blocks upward)'],'#2f855a',CX+142,Y0-37);
+  c.lab(CX+168,Y0+30,['drive pawl','(pushes tooth down)'],'#c05621',CX+146,Y0+5);
+  c.lab(CX+170,Y0+100,['trigger'],'#475569',CX+142,Y0+105);
+  c.lab(8,Y0-100,['follower plate','presses the top rim'],'#c05621',CX-46,Y0-86+4);
+  c.lab(8,Y0-8,['spring tongue','(chamfered)'],'#1e4e82',CX-50,Y0+6);
+ },
+ update(c,t,a){
+  const CX=c.CX,Y0=c.Y0,s=c.sd(t),dO=c.dOff(t),out=c.outAt(t);
+  // cup a pushed then falls
+  let ra;
+  if(t<c.tRel)ra={x:CX,y:Y0+s,op:1};
+  else{const tau=cl((t-c.tRel)/0.45),sl=c.slide(t,c.tLand);ra=t<c.tLand?{x:CX,y:Y0+K.P+(c.D-K.P)*tau*tau,op:1}:{x:sl.x,y:Y0+c.D,op:sl.op};}
+  c.place(a,ra,s);
+  const topY=(a<K.N?Y0-(K.N-a)*K.P:Y0)+s;
+  c.plate.setAttribute('y',topY-4);
+  c.arm.setAttribute('y',topY-4);c.arm.setAttribute('width',CX+130-(CX+46));
+  const rackTop=topY-112,rackBot=topY+100;
+  c.rack.setAttribute('y',rackTop);c.rack.setAttribute('height',rackBot-rackTop);
+  // teeth (sawtooth) aligned so one tooth flat sits at the drive pawl home when s=0 and (a-1) teeth have passed
+  let d='M'+(CX+138)+','+rackTop;
+  const ph=((topY-c.plateY0)%K.P+K.P)%K.P; // phase 0..P
+  const base=Y0+3-ph;
+  for(let y=base-Math.ceil((base-rackTop)/K.P)*K.P;y<rackBot;y+=K.P){
+    if(y<rackTop-1)continue;
+    d+=' L'+(CX+138)+','+y+' L'+(CX+144)+','+y+' L'+(CX+138)+','+(y+K.P);
+  }
+  d+=' L'+(CX+138)+','+rackBot+' Z';
+  c.teeth.setAttribute('d',d);
+  // driver + hook
+  const dy=c.Yd+dO;
+  c.drv.setAttribute('y',dy-6);
+  const ret=sm((t-1.7)/0.6)*(1-sm((t-2.3)/0.01)),bump=(t>1.7&&t<2.3?Math.sin(Math.PI*cl((t-1.7)/0.6))*7:0);
+  c.hook.setAttribute('points',[CX+144,dy,CX+150,dy-3-bump*0.3,CX+150,dy+3,CX+144,dy+2.5-bump*0.3].join(' ')+' ');
+  c.hook.setAttribute('points',[CX+144,dy-bump*0.4,CX+151,dy-4-bump*0.4,CX+151,dy+3,CX+144,dy+3-bump*0.4].join(' '));
+  // hold pawl clicks as teeth pass (during stroke)
+  const hb=(t>0.3&&t<1.0?Math.sin(Math.PI*cl((t-0.3)/0.7))*6:0);
+  const Yh=Y0-37;
+  c.holdP.setAttribute('points',[CX+144,Yh-hb*0.5,CX+175,Yh-6,CX+175,Yh+3,CX+144,Yh+4-hb*0.5].join(' '));
+  c.holdSp.setAttribute('d',zigD(CX+160,Yh-6,CX+160,Yh-26,4,3));
+  // tongues
+  c.tg.forEach(function(o,i){
+    const sg=i===0?-1:1;
+    o.g.setAttribute('transform','translate('+(sg*out)+',0)');
+    o.sp.setAttribute('d',zigD(CX+sg*(66+out),Y0+5.5,CX+sg*104,Y0+5.5,4,3));
+  });
+  // trigger
+  const th=Math.asin(cl(dO/30,0,1))/DEG;
+  c.trig.setAttribute('transform','rotate('+th+' '+c.T.x+' '+c.T.y+')');
+  const tipx=c.T.x+30*Math.cos(th*DEG),tipy=c.T.y+30*Math.sin(th*DEG);
+  c.link.setAttribute('x1',CX+152);c.link.setAttribute('y1',dy+54);c.link.setAttribute('x2',tipx);c.link.setAttribute('y2',tipy);
+  c.drv.setAttribute('height',60);
+  c.trSp.setAttribute('d',zigD(c.T.x+36,c.T.y+8,c.T.x+52,c.T.y+28,4,3));
+  const gx=c.T.x-8*Math.cos(th*DEG)-52*Math.sin(th*DEG),gy=c.T.y-8*Math.sin(th*DEG)+52*Math.cos(th*DEG);
+  c.hd.setAttribute('transform','translate('+(gx+30)+','+gy+')');
+  c.ar.setAttribute('x1',gx+30);c.ar.setAttribute('x2',gx+8);c.ar.setAttribute('y1',gy+16);c.ar.setAttribute('y2',gy+16);
+  c.ar.style.display=(t>0.3&&t<1.0)?'':'none';
+  c.pushA.setAttribute('x1',CX);c.pushA.setAttribute('x2',CX);c.pushA.setAttribute('y1',topY-34);c.pushA.setAttribute('y2',topY-8);
+  c.pushA.style.display=(t>0.3&&t<1.0)?'':'none';
+ },
+ stepAt(t){if(t<0.3)return -1;if(t<0.55)return 0;if(t<0.95)return 1;if(t<1.0)return 2;if(t<1.7)return 3;return 4;},
+ phase(t){return ['<b>Squeeze starts.</b> The drive pawl hooks a rack tooth.','<b>Rack pushes the stack down.</b> Rim ① opens the tongues; the follower plate presses the top rim.','<b>One tooth done:</b> rim ② lands on the tongues, which snap back under it.','<b>Cup ① is unsupported</b> and falls to the tray.','<b>Trigger released:</b> the drive pawl clicks up one tooth; the hold pawl keeps the rack.'][Math.max(0,this.stepAt(t))];},
+ readout(t,c){return 'stack pushed '+c.sd(t).toFixed(1)+' / '+K.P+'  rack tooth '+(Math.min(c.sd(t)/K.P,1)*100).toFixed(0)+'%  tongue out '+c.outAt(t).toFixed(1);}
+};
+
+/* ================= 9. PUSH-BUTTON CAM SLEEVE ================= */
+const M9={id:'m9',W:580,H:500,CX:250,Y0:210,D:70,CYCLE:3.4,zoom:[194,186,112,48],U:44,
+ u(t){return this.U*(sm((t-0.2)/1.0)-sm((t-1.9)/0.9));},
+ wIn(u){return sm(u/16);},sOut(u){return sm((u-20)/16);},
+ tipW(t){return TOUT-13.5*this.wIn(this.u(t));},
+ tipS(t){return TIN+13.5*this.sOut(this.u(t));},
+ steps:['Thumb pushes the collar down; both slotted walls slide down together.','The wedge slot slants inward: the <b>wedge pawl</b> moves in under rim ②.','Flat <b>dwell</b> in the slots, then the shelf slot slants outward: shelf pawl retracts and cup ① falls.','Spring pushes the collar up: the shelf slot pushes its pawl back in first.','Wedge slot retracts the wedge; the stack drops one pitch.'],
+ rows:[{name:'wedge holds ②',color:'#dd6b20',f:function(c,t){return c.tipW(t)<38;}},{name:'shelf holds ①',color:'#2b6cb0',f:function(c,t){return c.tipS(t)<38;}},{name:'collar pushed',color:'#e53e3e',f:function(c,t){return c.u(t)>1;}}],overlap:[0,1],
+ build(c){
+  const CX=c.CX,Y0=c.Y0;
+  c.prep(function(t){return c.tipW(t);},function(t){return c.tipS(t);},1.9);
+  c.walls(Y0-100,Y0-26);c.rails(Y0+K.H+c.D);
+  // fixed base for spring
+  mk('rect',{x:CX+86,y:Y0+84,width:26,height:6,fill:'#cbd5e0',stroke:'#94a3b8'},c.gs);
+  // guide bolts (fixed)
+  c.sl=mk('g',{},c.gh);
+  [-1,1].forEach(function(sg){
+    const x0=sg<0?CX-92:CX+58,w=34;
+    mk('rect',{x:x0,y:Y0-96,width:w,height:132,fill:'#e2e8f0',stroke:'#64748b','stroke-width':1},c.sl);
+    // flange
+    mk('rect',{x:sg<0?CX-118:CX+58,y:Y0-100,width:60,height:6,fill:'#64748b',stroke:'#334155'},c.sl);
+    // vertical guide slot
+    mk('rect',{x:(sg<0?CX-79:CX+71),y:Y0-70-c.U-4,width:8,height:c.U+8,rx:4,fill:'#f8fafc',stroke:'#94a3b8','stroke-width':.8},c.sl);
+    // cam slot path
+    let d='';
+    for(let uu=0;uu<=c.U;uu+=1){
+      const px=sg<0?CX-(TOUT-13.5*c.wIn(uu)+26):CX+(TIN+13.5*c.sOut(uu)+26);
+      const py=(sg<0?Y0-4:Y0+5.5)-uu;
+      d+=(uu?'L':'M')+px.toFixed(1)+','+py.toFixed(1);
+    }
+    mk('path',{d:d,fill:'none',stroke:sg<0?'#dd6b20':'#2b6cb0','stroke-opacity':.35,'stroke-width':8,'stroke-linecap':'round','stroke-linejoin':'round'},c.sl);
+    mk('path',{d:d,fill:'none',stroke:sg<0?'#9c4a14':'#1e4e82','stroke-width':1,'stroke-dasharray':'2 2'},c.sl);
+  });
+  mk('circle',{cx:CX-75,cy:Y0-70,r:3.2,fill:'#1a202c'},c.gh);
+  mk('circle',{cx:CX+75,cy:Y0-70,r:3.2,fill:'#1a202c'},c.gh);
+  // pawls (world)
+  c.pw=mk('rect',{height:4,fill:'#dd6b20',stroke:'#9c4a14','stroke-width':.8},c.gh);
+  c.ps=mk('rect',{height:5,fill:'#2b6cb0',stroke:'#1e4e82','stroke-width':.8},c.gh);
+  c.pinW=mk('circle',{cy:Y0-4,r:3,fill:'#1a202c'},c.gh);
+  c.pinS=mk('circle',{cy:Y0+5.5,r:3,fill:'#1a202c'},c.gh);
+  c.spr=mk('path',{fill:'none',stroke:'#2f855a','stroke-width':1.8},c.gh);
+  c.hd=c.hand();c.ar=c.arrow(0,0,1,1);
+  c.lab(8,Y0-86,['cam sleeve (left wall)','wedge slot slants in'],'#c05621',CX-110,Y0-30);
+  c.lab(CX+130,Y0-60,['cam sleeve (right wall)','shelf slot slants out'],'#1e4e82',CX+92,Y0-4);
+  c.lab(CX+130,Y0+50,['return spring'],'#2f855a',CX+100,Y0+60);
+  c.lab(8,Y0+22,['pin riding in the slot'],'#334155',CX-60,Y0-3);
+  c.lab(8,Y0-120,['collar flange (thumb here)'],'#475569',CX-100,Y0-98);
+  c.lab(8,Y0+60,['guide bolt in vertical slot'],'#64748b',CX-75,Y0-70);
+  c.lab(8,Y0+100,['sleeve is a ring around','the tube; both walls are','one part'],'#64748b');
+ },
+ update(c,t,a){
+  const CX=c.CX,Y0=c.Y0,u=c.u(t);
+  c.escPlace(t,a);
+  c.sl.setAttribute('transform','translate(0,'+u.toFixed(2)+')');
+  const tw=c.tipW(t),ts=c.tipS(t);
+  c.pw.setAttribute('x',CX-tw-30);c.pw.setAttribute('width',30);c.pw.setAttribute('y',Y0-6);
+  c.ps.setAttribute('x',CX+ts);c.ps.setAttribute('width',30);c.ps.setAttribute('y',Y0+3);
+  c.pinW.setAttribute('cx',CX-tw-26);c.pinS.setAttribute('cx',CX+ts+26);
+  c.spr.setAttribute('d',zigD(CX+99,Y0-94+u,CX+99,Y0+84,9,5));
+  c.hd.setAttribute('transform','translate('+(CX+84)+','+(Y0-112+u)+') rotate(90)');
+  c.ar.setAttribute('x1',CX+84);c.ar.setAttribute('x2',CX+84);c.ar.setAttribute('y1',Y0-148+u);c.ar.setAttribute('y2',Y0-122+u);
+  c.ar.style.display=(t>0.2&&t<1.9)?'':'none';
+ },
+ stepAt(t,c){if(t<0.2)return -1;if(t<c.tWIn)return 1-1+0;if(t<c.tRel)return 1;if(t<c.tRet)return 2;if(t<c.tShIn+0.35)return 3;return 4;},
+ phase(t,c){return ['<b>Thumb pushes the collar.</b> The wedge slot starts to slide the wedge pawl in.','<b>Wedge slot finishing its slant;</b> shelf slot is still flat, so rim ① stays held.','<b>Shelf slot slants out:</b> cup ① is free and falls. The wedge holds the stack.','<b>Collar returns.</b> The shelf slot pushes the shelf pawl back in first.','<b>Wedge slot retracts the wedge:</b> the stack drops one pitch.'][Math.max(0,this.stepAt(t,c))];},
+ readout(t,c){return 'sleeve travel '+c.u(t).toFixed(1)+' / '+c.U+'  wedge '+c.tipW(t).toFixed(1)+'  shelf '+c.tipS(t).toFixed(1);}
+};
+
+/* ================= 10. PENDULUM SWING YOKE ================= */
+const M10={id:'m10',W:620,H:500,CX:280,Y0:220,D:70,CYCLE:3.6,zoom:[224,196,112,48],UM:20,LP:150,
+ u(t){return this.UM*(sm((t-0.25)/0.7)-sm((t-1.8)/0.9));},
+ tipW(t){return Math.max(TIN,TOUT-this.u(t));},
+ tipS(t){return Math.max(TIN,24+this.u(t));},
+ steps:['Hand pulls the knob: the whole yoke swings to the right about the top pivot.','The <b>left</b> plunger arrives under rim ② (wedge side) while the right plunger is still in its play.','Right plunger starts to retract and clears the bead: <b>cup ① falls</b>. Left plunger holds the stack.','Hand lets go. <b>Gravity</b> swings the yoke back; the right plunger comes in first.','Left plunger retracts: the stack drops one pitch onto the right plunger.'],
+ rows:[{name:'wedge holds ②',color:'#dd6b20',f:function(c,t){return c.tipW(t)<38;}},{name:'shelf holds ①',color:'#2b6cb0',f:function(c,t){return c.tipS(t)<38;}},{name:'knob pulled',color:'#e53e3e',f:function(c,t){return c.u(t)>1;}}],overlap:[0,1],
+ build(c){
+  const CX=c.CX,Y0=c.Y0,PV={x:CX,y:Y0-c.LP};c.PV=PV;
+  c.prep(function(t){return c.tipW(t);},function(t){return c.tipS(t);},1.8);
+  c.walls(Y0-100,Y0-26);c.rails(Y0+K.H+c.D);
+  // fixed support bracket + pivot
+  mk('rect',{x:PV.x-4,y:PV.y-26,width:8,height:26,fill:'#cbd5e0',stroke:'#94a3b8'},c.gs);
+  mk('rect',{x:PV.x-24,y:PV.y-30,width:48,height:6,fill:'#52606d'},c.gs);
+  // rear fixed frame posts
+  mk('rect',{x:CX-150,y:Y0-18,width:5,height:62,fill:'#cbd5e0',stroke:'#94a3b8'},c.gs);
+  mk('rect',{x:CX+145,y:Y0-18,width:5,height:62,fill:'#cbd5e0',stroke:'#94a3b8'},c.gs);
+  // swing frame
+  c.yk=mk('g',{},c.gh);
+  mk('rect',{x:CX-95,y:PV.y-3,width:190,height:6,rx:2,fill:'#64748b',stroke:'#334155'},c.yk);
+  [-1,1].forEach(function(sg){
+    mk('rect',{x:CX+sg*95-2.5,y:PV.y,width:5,height:Y0+44-PV.y,fill:'#64748b',stroke:'#334155'},c.yk);
+    mk('circle',{cx:CX+sg*95,cy:Y0+50,r:9,fill:'#334155',stroke:'#0f172a'},c.yk);
+  });
+  mk('rect',{x:CX+95,y:Y0+40,width:44,height:5,fill:'#64748b',stroke:'#334155'},c.yk);
+  mk('circle',{cx:CX+142,cy:Y0+42.5,r:6,fill:'#475569',stroke:'#1e293b'},c.yk);
+  mk('circle',{cx:PV.x,cy:PV.y,r:5,fill:'#e2e8f0',stroke:'#1e293b','stroke-width':1.6},c.gh);
+  // plungers
+  c.bw=mk('rect',{y:Y0-6,height:4,fill:'#dd6b20',stroke:'#9c4a14','stroke-width':.8},c.gh);
+  c.bwc=mk('rect',{y:Y0-8,width:5,height:8,fill:'#9c4a14'},c.gh);
+  c.bs=mk('rect',{y:Y0+3,height:5,fill:'#2b6cb0',stroke:'#1e4e82','stroke-width':.8},c.gh);
+  c.bsw=mk('rect',{height:11,fill:'#f8fafc',stroke:'#1e4e82','stroke-width':.8},c.gh);
+  c.pinW=mk('circle',{r:3,fill:'#1a202c'},c.gh);c.pinS=mk('circle',{r:3,fill:'#1a202c'},c.gh);
+  c.spW=mk('path',{fill:'none',stroke:'#2f855a','stroke-width':1.6},c.gh);
+  c.spS=mk('path',{fill:'none',stroke:'#2f855a','stroke-width':1.6},c.gh);
+  c.spW2=mk('path',{fill:'none',stroke:'#2f855a','stroke-width':1.6},c.gh);
+  c.hd=c.hand();c.ar=c.arrow(0,0,1,1);
+  c.angT=mk('text',{x:PV.x+12,y:PV.y-8,'font-size':10,fill:'#334155'},c.gl);
+  c.lab(8,Y0-110,['top pivot','(fixed bracket above)'],'#334155',PV.x-6,PV.y-6);
+  c.lab(8,Y0-66,['swing yoke','(rigid U-frame)'],'#475569',CX-96,Y0-70);
+  c.lab(8,Y0+20,['left plunger = wedge','(spring pushes it in)'],'#c05621',CX-60,Y0-4);
+  c.lab(8,Y0+70,['weights bring the','yoke back (gravity)'],'#64748b',CX-95,Y0+54);
+  c.lab(CX+155,Y0-70,['right plunger = shelf','slot gives 12.5 px','of dead play'],'#1e4e82',CX+60,Y0+5);
+  c.lab(CX+155,Y0+10,['return spring'],'#2f855a',CX+138,Y0+6);
+  c.lab(CX+150,Y0+80,['knob (pull right)'],'#475569',CX+142,Y0+48);
+ },
+ update(c,t,a){
+  const CX=c.CX,Y0=c.Y0,u=c.u(t),PV=c.PV;
+  c.escPlace(t,a);
+  const th=u/c.LP/DEG;
+  c.yk.setAttribute('transform','rotate('+(-th)+' '+PV.x+' '+PV.y+')');
+  const tw=c.tipW(t),ts=c.tipS(t);
+  // left (wedge) plunger: tip at CX-tw, extends left; hanger pin at CX-95+u
+  const hl=CX-95+u+2.5,hr=CX+95+u-2.5;
+  c.bw.setAttribute('x',CX-tw-60);c.bw.setAttribute('width',60);
+  c.bwc.setAttribute('x',CX-tw-60);
+  c.pinW.setAttribute('cx',hl);c.pinW.setAttribute('cy',Y0-4);
+  c.spW.setAttribute('d',zigD(hl+3,Y0-4,CX-tw-26,Y0-4,4,3));
+  c.spW2.setAttribute('d',zigD(CX-tw-60,Y0-8,CX-150,Y0-8,5,3));
+  // right (shelf) plunger: tip at CX+ts, extends right with a slot
+  c.bs.setAttribute('x',CX+ts);c.bs.setAttribute('width',92);
+  c.bsw.setAttribute('x',CX+ts+55);c.bsw.setAttribute('y',Y0+0);c.bsw.setAttribute('width',6+12.5+4);
+  c.pinS.setAttribute('cx',hr);c.pinS.setAttribute('cy',Y0+5.5);
+  c.spS.setAttribute('d',zigD(CX+ts+92,Y0+5.5,CX+145,Y0+5.5,4,3));
+  c.updNone;
+  c.hd.setAttribute('transform','translate('+(CX+142+u+34)+','+(Y0+42.5)+')');
+  c.ar.setAttribute('x1',CX+142+u+16);c.ar.setAttribute('x2',CX+142+u+36);c.ar.setAttribute('y1',Y0+60);c.ar.setAttribute('y2',Y0+60);
+  c.ar.style.display=(t>0.25&&t<1.8)?'':'none';
+  c.angT.textContent='swing '+th.toFixed(1)+'°';
+ },
+ stepAt(t,c){if(t<0.25)return -1;if(t<0.7)return 0;if(t<c.tRel)return 1;if(t<c.tRet)return 2;if(t<c.tDrop)return 3;return 4;},
+ phase(t,c){return ['<b>Hand pulls the knob:</b> the yoke starts to swing about the top pivot.','<b>Left plunger goes under rim ②;</b> the right one still holds rim ①.','<b>Right plunger clears the bead:</b> cup ① falls. The left plunger carries the stack.','<b>Gravity returns the yoke;</b> the right plunger re-enters first.','<b>Left plunger retracts:</b> the stack drops one pitch.'][Math.max(0,this.stepAt(t,c))];},
+ readout(t,c){return 'swing '+c.u(t).toFixed(1)+' px  wedge '+c.tipW(t).toFixed(1)+'  shelf '+c.tipS(t).toFixed(1);}
+};
+
+const cards=[M6,M7,M8,M9,M10].map(function(m){return new Card(m);});
+
+/* ---------- loop ---------- */
+let paused=false,speed=1,last=performance.now();
+function render(c){
+  const a=c.disp+1;
+  if(c.hold>0||a>K.N){
+    for(let j=1;j<=K.N;j++)c.cups[j-1].g.style.display='none';
+    c.emptyT.style.display='';
+    c.phEl.innerHTML='<b>Magazine empty.</b> All 10 cups dispensed. Reloading…';
+    c.stepHL(-1);
+  }else{
+    c.emptyT.style.display='none';
+    c.update(c,c.t,a);
+    const n=c.stepAt(c.t,c);
+    c.phEl.innerHTML=c.phase(c.t,c);
+    c.stepHL(n);
+    c.roEl.textContent=c.readout(c.t,c);
+    const x=c.tx(c.t);c.cursor.setAttribute('x1',x);c.cursor.setAttribute('x2',x);
+  }
+  c.ctEl.textContent='Dispensed '+Math.min(c.disp,K.N)+' / 10';
+}
+// M7 chart rows need tipS/tipW as functions of t: already methods
+function step(dt){
+  cards.forEach(function(c){
+    if(c.hold>0){c.hold-=dt;if(c.hold<=0){c.hold=0;c.disp=0;c.t=0;}}
+    else{c.t+=dt;if(c.t>=c.CYCLE){c.t=0;c.disp++;if(c.disp>=K.N)c.hold=1.8;}}
+    render(c);
+  });
+}
+function frame(ts){
+  const dt=Math.min(0.05,(ts-last)/1000);last=ts;
+  if(!paused)step(dt*speed);
+  requestAnimationFrame(frame);
+}
+document.getElementById('bPause').onclick=function(){paused=!paused;this.textContent=paused?'Resume all':'Pause all';};
+document.getElementById('bRestart').onclick=function(){cards.forEach(function(c){c.disp=0;c.t=0;c.hold=0;render(c);});};
+const sp=document.getElementById('spd'),spv=document.getElementById('spdv');
+sp.oninput=function(){speed=+sp.value;spv.textContent=speed.toFixed(1)+'×';};
+window.__cards=cards;window.__render=render;
+cards.forEach(function(c){c.t=0;render(c);});
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
