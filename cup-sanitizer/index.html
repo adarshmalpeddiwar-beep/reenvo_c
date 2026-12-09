@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reusable Cup Wash &amp; Sanitize Tunnel: Concept Design and Animation</title>
+<meta name="claude:search" content="Animated 2D side cut-away of a concept machine that takes a used reusable cup dropped into a slot, flips it mouth-down, carries it on an overhead chain through rinse, wash, hot rinse, steam, HEPA dry and UV-C stages, and presents it clean, dry and upright at the far end. Live telemetry, stage explanations, handling mechanisms and first-pass specs. Also called a cup washer, sanitizing station or tunnel dishwasher.">
+<style>
+:root{--bg:#0b121a;--panel:#121c27;--panel2:#17232f;--line:#26384b;--tx:#e8eff7;--mut:#a3b5c8;--acc:#7fb4ff;--ok:#3be08a}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1500px;margin:0 auto;padding:22px 20px 70px}
+header{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+h1{font-size:clamp(22px,3vw,32px);margin:0;letter-spacing:-.01em;line-height:1.2}
+h2{font-size:20px;margin:0 0 10px;letter-spacing:-.005em}
+h3{font-size:13px;margin:16px 0 4px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:600}
+.sub{margin:8px 0 0;color:var(--mut);max-width:780px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:inherit;color:var(--tx);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:#43607f}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:#1e3552;border-color:var(--acc)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.seg button+button{border-left:1px solid var(--line)}
+.lbl{color:var(--mut);font-size:13px;margin-right:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.stage{padding:10px 10px 14px}
+.scroll{overflow-x:auto}
+#scene{display:block;width:100%;min-width:1180px;height:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 6px 0;padding:0;list-style:none}
+.chips button{padding:6px 12px;min-height:44px;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.chips .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#0b121a;font-weight:700;font-size:12px}
+.chips button[aria-current=true]{background:#1e3552;border-color:var(--acc)}
+.note{margin:10px 8px 0;color:var(--mut);font-size:13px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.lead{font-size:17px;margin:4px 0 10px;font-weight:600}
+.pill{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:12px 0 0;list-style:none}
+.pill li{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--tx)}
+.meter{margin:12px 0}
+.mrow{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+.mrow b{color:var(--tx);font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:5px;background:#0b121a;border:1px solid var(--line);overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;width:0;border-radius:5px}
+.mut{color:var(--mut)}
+.small{font-size:12.5px;color:var(--mut)}
+section.block{margin-top:34px}
+.cards7{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.mini h3{margin:0 0 4px;font-size:15px;text-transform:none;letter-spacing:0;color:var(--tx);display:flex;gap:10px;align-items:center}
+.mini p{margin:0;color:var(--mut);font-size:14px}
+.bd{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--tx);font-size:12px;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+td.num{white-space:nowrap}
+.tw{overflow-x:auto}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+ul.tight{margin:0;padding-left:20px}
+ul.tight li{margin:6px 0}
+.callout{border-left:4px solid #ffc94d;background:#1b2230;border-radius:0 12px 12px 0;padding:14px 18px;margin-top:16px}
+.callout b{color:#ffd978}
+footer{margin-top:40px;color:var(--mut);font-size:13px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---- scene animation ---- */
+#scene text{font-family:inherit}
+.lab{cursor:pointer}
+.lab:hover text{text-decoration:underline}
+.hl{opacity:0;transition:opacity .35s}
+.jet{stroke-dasharray:3 6;stroke-linecap:round;animation:dash .5s linear infinite}
+.air{stroke-dasharray:8 8;stroke-linecap:round;animation:dash .6s linear infinite}
+.flow{stroke-dasharray:4 8;animation:dashUp .8s linear infinite}
+.fall{animation:fall .9s linear infinite}
+.puff{transform-box:fill-box;transform-origin:center;animation:puff 1.7s ease-out infinite}
+.bub{animation:bub 1.3s ease-in infinite}
+.spinx{transform-box:fill-box;transform-origin:center;animation:spinx .8s linear infinite}
+.fan{transform-box:fill-box;transform-origin:center;animation:rot 1.2s linear infinite}
+.pulse{animation:pulse 1.4s ease-in-out infinite}
+.bob{animation:bob 1.2s ease-in-out infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+@keyframes dashUp{to{stroke-dashoffset:-24}}
+@keyframes fall{0%{transform:translateY(0);opacity:1}100%{transform:translateY(112px);opacity:.25}}
+@keyframes puff{0%{transform:translateY(0) scale(.5);opacity:0}25%{opacity:.8}100%{transform:translateY(-44px) scale(1.7);opacity:0}}
+@keyframes bub{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-34px);opacity:0}}
+@keyframes spinx{0%{transform:scaleX(1)}50%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+#scene.paused *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.jet,.air,.flow,.fall,.puff,.bub,.spinx,.fan,.pulse,.bob{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Cup Wash &amp; Sanitize Tunnel</h1>
+    <p class="sub">Concept design for a machine that takes a used reusable cup (tea, coffee, juice or water) through a slot, washes, sanitizes and dries it on an overhead conveyor, and hands it back clean at the other end. Side cut-away, 1 px ≈ 1 mm.</p>
+  </div>
+  <div class="controls" role="group" aria-label="Animation controls">
+    <button id="bPlay" type="button" aria-pressed="true">Pause</button>
+    <button id="bPrev" type="button">◀ Stage</button>
+    <button id="bNext" type="button">Stage ▶</button>
+    <button id="bRestart" type="button">Restart</button>
+    <span class="lbl">Speed</span>
+    <span class="seg" id="segSpeed" role="group" aria-label="Speed">
+      <button type="button" data-v="0.5" aria-pressed="false">0.5×</button>
+      <button type="button" data-v="1" aria-pressed="true">1×</button>
+      <button type="button" data-v="2" aria-pressed="false">2×</button>
+    </span>
+    <span class="lbl">Show</span>
+    <span class="seg" id="segMode" role="group" aria-label="Mode">
+      <button type="button" data-v="single" aria-pressed="true">One cup</button>
+      <button type="button" data-v="line" aria-pressed="false">Production line</button>
+    </span>
+  </div>
+</header>
+
+<section class="card stage" aria-label="Animated cut-away of the machine">
+  <div class="scroll">
+  <svg id="scene" viewBox="0 0 1720 790" role="img" aria-label="Side cut-away animation: a cup is dropped into the left slot, turned mouth-down, carried through rinse, wash, steam, dry and UV stages and placed upright at the right.">
+  </svg>
+  </div>
+  <ol class="chips" id="stageNav" aria-label="Jump to stage"></ol>
+  <p class="note" id="timeNote"></p>
+</section>
+
+<section class="grid2">
+  <article class="card" aria-live="polite">
+    <div class="kicker" id="scKick">Stage</div>
+    <h2 id="scTitle">…</h2>
+    <p class="lead" id="scHead"></p>
+    <p id="scWhat" style="margin:0"></p>
+    <h3>Cup handling here</h3>
+    <p id="scHandle" style="margin:0"></p>
+    <ul class="pill" id="scParams"></ul>
+  </article>
+  <article class="card">
+    <h2>Live cup telemetry</h2>
+    <p class="small" style="margin:-4px 0 6px" id="cupName">…</p>
+    <div class="meter"><div class="mrow"><span>Cup surface temperature</span><b id="mTemp">–</b></div><div class="bar"><i id="bTemp" style="background:linear-gradient(90deg,#52c7f0,#ffc94d,#ff6a3d)"></i></div></div>
+    <div class="meter"><div class="mrow"><span>Residue (stain)</span><b id="mDirt">–</b></div><div class="bar"><i id="bDirt" style="background:#c98a3a"></i></div></div>
+    <div class="meter"><div class="mrow"><span>Microbial load, log₁₀ (illustrative)</span><b id="mMic">–</b></div><div class="bar"><i id="bMic" style="background:#ff5d73"></i></div></div>
+    <div class="meter"><div class="mrow"><span>Surface wetness</span><b id="mWet">–</b></div><div class="bar"><i id="bWet" style="background:#52c7f0"></i></div></div>
+    <div class="meter"><div class="mrow"><span>Time in machine (real-time equivalent)</span><b id="mTime">–</b></div><div class="bar"><i id="bTime" style="background:#7fb4ff"></i></div></div>
+    <p class="small" style="margin:12px 0 0">Microbial numbers show the shape of the process, not measured data. The design target is ≥ 5-log (99.999 %) reduction, to be proven on a test rig.</p>
+  </article>
+</section>
+
+<section class="block">
+  <h2>How the cup is handled</h2>
+  <p class="mut" style="margin:0 0 12px;max-width:820px">Numbers match the badges on the drawing. The idea: the user never positions the cup, and nothing dirty touches anything clean.</p>
+  <div class="cards7">
+    <div class="mini"><h3><span class="bd">1</span>Drop-in and soft catch</h3><p>A hand-proximity sensor lifts a spring flap. Silicone fingers slow the fall and the hopper guides the cup onto the trough. No sharp edges, no pinch points at the slot.</p></div>
+    <div class="mini"><h3><span class="bd">2</span>Scan and orient</h3><p>The cup lies on its side in a V-trough, so it works whichever way up it was dropped. A line laser, time-of-flight sensor and camera read diameter, height and which end is open in under a second. A load cell flags full cups and non-cups, which a reject flap returns.</p></div>
+    <div class="mini"><h3><span class="bd">3</span>Flip wrist</h3><p>A servo wrist with two compliant pads grips mid-body and rotates 90° left or right (chosen from the scan) so the mouth always ends facing down. Leftover drink pours into a funnel and sediment trap.</p></div>
+    <div class="mini"><h3><span class="bd">4</span>Overhead carriers</h3><p>Sixteen carriers ride a 160 mm-pitch chain loop. Each has a spring-closed, three-tip iris gripper that takes any Ø 65–95 mm cup passively. A cam opens it at pick-up and release, so no wires or air lines ride on the chain. Hanging mouth-down drains water by gravity and leaves the rim exposed.</p></div>
+    <div class="mini"><h3><span class="bd">5</span>Rising lances</h3><p>Each wash and sanitize station has three servo-lifted risers: a centre lance that goes inside the cup and two flank bars outside. They drop below the cup mouth before every index move, so cups travel freely. Strip curtains keep each chamber’s spray and steam to itself.</p></div>
+    <div class="mini"><h3><span class="bd">6</span>Output wrist</h3><p>A mirror of the intake wrist. It clamps the cup, the carrier releases, and the wrist swings it upright onto a stainless pad behind a UV-blocking window. Its pads get a UV dose every cycle.</p></div>
+    <div class="mini"><h3><span class="bd">7</span>Carrier self-clean</h3><p>On the return leg, empty grippers pass a steam jet and a UV-C lamp, so the tips that held a dirty cup never pass soil to the next one.</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Process chain</h2>
+  <div class="card tw" style="padding:6px 8px">
+  <table>
+    <thead><tr><th>Stage</th><th>What happens to the cup</th><th>Setpoint (design)</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 Flip &amp; drain</b></td><td>Wrist turns cup mouth-down, dregs go to the trap, carrier gripper closes on the base end.</td><td class="num">gravity</td><td class="num">12 s</td></tr>
+      <tr><td><b>2 Pre-rinse</b></td><td>Warm recirculated water removes loose residue.</td><td class="num">40 °C · ≈ 3 bar</td><td class="num">12 s</td></tr>
+      <tr><td><b>3 Wash I</b></td><td>Detergent spray, rotating head inside, nozzles outside.</td><td class="num">60 °C · 4–5 bar</td><td class="num">12 s</td></tr>
+      <tr><td><b>4 Wash II</b></td><td>Second detergent pass at different nozzle angles.</td><td class="num">60 °C · 4–5 bar</td><td class="num">12 s</td></tr>
+      <tr><td><b>5 Hot rinse</b></td><td>Fresh water flushes detergent; conductivity probe checks the rinse.</td><td class="num">82 °C · ≈ 3 bar</td><td class="num">12 s</td></tr>
+      <tr><td><b>6 Steam</b></td><td>Low-pressure saturated steam sanitizes every surface.</td><td class="num">≈ 100 °C · &lt; 0.5 bar</td><td class="num">12 s</td></tr>
+      <tr><td><b>7 Dry</b></td><td>HEPA-filtered hot air, then cool air so the cup is safe to touch.</td><td class="num">70 °C → ambient</td><td class="num">12 s</td></tr>
+      <tr><td><b>8 UV-C + hand-off</b></td><td>Final UV dose, output wrist takes the cup, flips it upright.</td><td class="num">254 nm · ≥ 40 mJ/cm² target</td><td class="num">12 s</td></tr>
+      <tr><td><b>9 Pick up</b></td><td>Cup waits upright behind a UV-blocking window under a HEPA air curtain.</td><td class="num">≤ 50 °C surface</td><td class="num">until taken</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small" style="margin:8px 4px 0">Every cup spends the same 12 s at every stage, so one clean cup leaves every 12 s (≈ 300 an hour) and each cup is in the machine for about 1.8 minutes.</p>
+  <div class="callout"><b>Sterilized vs. sanitized.</b> In food service “sterilized” in practice means <i>sanitized</i>: a ≥ 5-log (99.999 %) reduction of vegetative bacteria on food-contact surfaces. Killing bacterial spores (true sterilization) takes roughly 121 °C for 15 minutes or more in an autoclave, which is overkill and hard on cups. This design targets the sanitize level. Prove it with biological-indicator tests and the standards that apply where you sell it (for example NSF/ANSI 3 for commercial warewashing in the US).</div>
+</section>
+
+<section class="block">
+  <div class="twocol">
+    <div class="card">
+      <h2>Why this layout</h2>
+      <ul class="tight">
+        <li><b>In-line tunnel, not a batch dishwasher.</b> One cup arrives alone and the user wants it back soon. A constant flow gives continuous output with no waiting for a full load.</li>
+        <li><b>Hang the cup mouth-down.</b> Gravity drains every stage, nothing pools, and the rim and inside are fully open to the jets. Bottle washers use the same trick.</li>
+        <li><b>Stop-and-go indexing.</b> A stationary cup lets a lance rise inside it and lets each chamber be sealed. A cup is light, so the 160 mm moves are gentle.</li>
+        <li><b>Steam plus UV-C, no chemical sanitizer.</b> Nothing is left on a surface that touches the mouth. Steam does the heavy lifting; UV-C is a final guard against re-contamination.</li>
+        <li><b>Counter-flow water.</b> Hot-rinse overflow feeds the wash tank, which overflows to the pre-rinse, which goes to drain, so the water is heated once and used three times.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>First-pass specs <span class="mut" style="font-size:14px;font-weight:400">(design estimates, not tested)</span></h2>
+      <ul class="tight">
+        <li><b>Size:</b> about 1.65 m long × 0.5 m deep × 0.65 m high, on a stand (≈ 0.9 m overall).</li>
+        <li><b>Throughput:</b> 5 cups a minute (12 s takt), about 300 an hour.</li>
+        <li><b>Cups:</b> Ø 65–95 mm, height 90–140 mm, up to about 500 ml; stainless, glass, ceramic or dishwasher-safe plastic rated above 100 °C. No handles or lids in v1.</li>
+        <li><b>Utilities:</b> cold water, drain with air gap, 3-phase power (roughly 10–14 kW peak at full rate, less with the water cascade), optional 6 bar air.</li>
+        <li><b>Eco mode:</b> lances and heaters only run when a cup is present.</li>
+        <li><b>Materials:</b> 304/316 stainless, silicone and PEEK, all food-contact grades.</li>
+        <li><b>Safety:</b> interlocks on UV and steam, E-stop, guarded pinch points, leak sensors, UV-blocking window.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="card">
+    <h2>Open risks and next steps</h2>
+    <ul class="tight">
+      <li><b>Handles and lids.</b> Mugs need a handle-aware pad pattern, or a v2 with vision-guided gripping. Lidded cups should be split before they go in.</li>
+      <li><b>Prove the kill.</b> Test with biological indicators, and map UV shadow zones at the three gripper tips.</li>
+      <li><b>Scale and condensate.</b> Hard water will foul the steam generator and nozzles: add a softener and a descale routine.</li>
+      <li><b>Cheapest next build.</b> A bench rig with just a wash lance, steam chamber and dry station on a manual slide, to confirm the 12 s times before building the tunnel.</li>
+      <li><b>Footprint.</b> A folded U-shape (return leg alongside the wash leg) would roughly halve the length.</li>
+    </ul>
+  </div>
+</section>
+<footer>Concept animation. Process numbers are design starting points to be validated on a prototype, not certified performance.</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ================= helpers ================= */
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t);};
+const ease=t=>{t=clamp(t);return t<.5?2*t*t:1-2*(1-t)*(1-t);};
+function kf(arr,u){
+  if(u<=arr[0][0])return arr[0][1];
+  for(let i=1;i<arr.length;i++){
+    if(u<=arr[i][0]){const a=arr[i-1],b=arr[i];return a[1]+(b[1]-a[1])*(u-a[0])/(b[0]-a[0]);}
+  }
+  return arr[arr.length-1][1];
+}
+function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+function mix(c1,c2,t){const a=[1,3,5].map(i=>parseInt(c1.substr(i,2),16)),b=[1,3,5].map(i=>parseInt(c2.substr(i,2),16));return'#'+a.map((v,i)=>Math.round(lerp(v,b[i],t)).toString(16).padStart(2,'0')).join('');}
+
+/* ================= geometry (1 px = 1 mm) ================= */
+const PITCH=160,X0=150,NCAR=16,LOOP=NCAR*PITCH,FWD=7*PITCH;
+const RAD=(LOOP-2*FWD)/(2*Math.PI);
+const Px=j=>X0+PITCH*j;
+const yF=276,yR=yF-2*RAD,yC=yF+102,FLOOR=556,PADY=498;
+const REST_TIP=508,WORK_TIP=354,REST_FL=486,WORK_FL=322;
+const MOVE=0.18;           // fraction of a cycle spent indexing
+const CYCLE_SEC=5;          // animation seconds per takt at 1x (real takt = 12 s)
+const REAL_TAKT=12;
+
+const ST=[
+ {short:'INTAKE',tag:'detect · orient',col:'#7fb4ff'},
+ {short:'FLIP · DRAIN',tag:'mouth-down',col:'#b4c2d1'},
+ {short:'PRE-RINSE',tag:'40 °C',col:'#52c7f0'},
+ {short:'WASH I',tag:'60 °C detergent',col:'#30d9a6'},
+ {short:'WASH II',tag:'60 °C detergent',col:'#30d9a6'},
+ {short:'HOT RINSE',tag:'82 °C fresh',col:'#ff8f5a'},
+ {short:'STEAM',tag:'≈ 100 °C',col:'#e5ecf3'},
+ {short:'HEPA DRY',tag:'70 °C air',col:'#ffc94d'},
+ {short:'UV-C',tag:'254 nm · release',col:'#b48cff'},
+ {short:'PICK UP',tag:'upright · ≤ 50 °C',col:'#6ee7a1'}
+];
+const STAGES=[
+ {name:'Intake & detect',head:'Drop it in, any way up.',
+  what:'A proximity sensor lifts the flap. The cup falls past soft silicone fingers and slides onto a self-centering V-trough, ending up lying on its side, so it does not matter which way up it was dropped. A laser line and time-of-flight sensor read diameter and height and find the open end. A load cell and camera reject full cups, lids and anything that is not a cup.',
+  handle:'V-trough with two idler rollers, a drip tray below, sensors on the wall. Accepts Ø 65–95 mm, height 90–140 mm.',
+  params:['< 1 s to detect','Ø 65–95 mm','reject flap']},
+ {name:'Flip & drain',head:'The wrist turns the mouth down, whichever way it came in.',
+  what:'Two compliant pads clamp the cup mid-body. A servo wrist lifts it and turns it 90° one way or the other, chosen from the scan, so the open end faces down. Leftover tea, coffee or juice pours into the funnel and sediment trap. The overhead carrier’s gripper then closes on the base end of the cup.',
+  handle:'Hand-over from wrist to carrier. The carrier’s three silicone tips are spring-closed and opened by a cam, so there are no wires or air lines on the moving carriers.',
+  params:['≈ 12 s','gravity drain','3-point grip']},
+ {name:'Pre-rinse',head:'Warm rinse takes off the loose residue.',
+  what:'The carrier indexes 160 mm and stops. A lance rises into the inverted cup while two flank bars rise either side. Warm recirculated water, cascaded back from later stages, strips loose residue so the detergent is not wasted on it.',
+  handle:'Servo slides lift the lance and flank bars in about a second and retract them before the next index. Strip curtains keep each chamber’s spray to itself.',
+  params:['40 °C','≈ 3 bar','12 s']},
+ {name:'Wash I',head:'Detergent wash, first pass.',
+  what:'A rotating spray head inside the cup and angled nozzles outside hit every surface with 60 °C food-safe alkaline detergent from the heated wash tank. Cleaning is time + temperature + chemistry + mechanical action; these two stages supply all four.',
+  handle:'The rotating head turns on water pressure alone. The rim is fully exposed because the grip is on the base end.',
+  params:['60 °C','4–5 bar','detergent dosed to spec']},
+ {name:'Wash II',head:'Second pass, new angles.',
+  what:'Same wash liquor, nozzles at different angles, for another 12 s, giving 24 s of wash in total. Conductivity and turbidity probes in the wash tank decide when to dump and refresh it.',
+  handle:'All carriers index together, so every cup spends exactly the same time at every stage. That keeps the timing simple and repeatable.',
+  params:['60 °C','4–5 bar','24 s total wash']},
+ {name:'Hot rinse',head:'Hot fresh-water rinse.',
+  what:'Fresh mains water boosted to 82 °C flushes off the detergent, and a conductivity probe checks the rinse. The overflow cascades backwards (hot rinse to wash to pre-rinse to drain), so heat and most of the water are used three times.',
+  handle:'Same lance set, but clean water only: no recirculation at this stage.',
+  params:['82 °C','≈ 0.25 L per cup (est.)','12 s']},
+ {name:'Steam sanitize',head:'Steam does the sanitizing.',
+  what:'The chamber fills with low-pressure saturated steam through the lance and flank manifolds. It condenses on every surface, including inside the base, and delivers heat fast. The target is a cup surface of ≥ 90 °C held long enough for a ≥ 5-log reduction. Condensate runs to the drain.',
+  handle:'Steam is kept below 0.5 bar to stay clear of pressure-vessel rules (check local regulations). Strip curtains and a vent to a condenser keep steam from leaking out.',
+  params:['≈ 100 °C','< 0.5 bar','12 s']},
+ {name:'HEPA dry',head:'Hot-air dry, then cool-down.',
+  what:'Mouth-down, so most water sheds by gravity. HEPA H13 filtered air at about 70 °C blows from the flank knives and the lance until the surfaces are dry. The last third of the stage switches to cool air so the cup is safe to touch.',
+  handle:'The lance blows up into the cup and the flank knives sweep the outside. The stage must end bone dry, because a damp cup regrows bacteria.',
+  params:['70 °C → ambient','H13 HEPA','12 s']},
+ {name:'UV-C & hand-off',head:'UV-C finish, then the hand-off.',
+  what:'254 nm tubes outside and a UV-C LED head inside give a final dose, with a target of ≥ 40 mJ/cm² on every surface (to be verified with a radiometer and biological indicators). UV is interlocked off whenever a door opens. Then the output wrist clamps the cup, the carrier lets go, and the wrist swings it upright.',
+  handle:'The output wrist mirrors the intake wrist. Its pads get a UV dose each cycle and only ever touch a cup that is already clean.',
+  params:['254 nm','≥ 40 mJ/cm² target','interlocked']},
+ {name:'Pick up',head:'Clean, dry, upright, ready.',
+  what:'The cup sits on a stainless pad behind a UV-blocking window, under a HEPA air curtain. When a hand approaches, the door opens and the LED goes green. The surface temperature target is ≤ 50 °C. The next cup is already in the line.',
+  handle:'The cup stands upright on the pad. Nothing touches its rim or inside.',
+  params:['≤ 50 °C','upright','HEPA air curtain']}
+];
+const BEV=[{n:'tea',c:'#c98a3a'},{n:'coffee',c:'#6b4328'},{n:'juice',c:'#f08a24'},{n:'water',c:'#8ecbf0'}];
+const BODY=['#c7d2de','#7fd1c7','#f2d9a6','#e58f7a'];
+
+/* ================= timeline model ================= */
+const state={tau:0,playing:true,speed:1,mode:'single'};
+const Mof=tau=>{const c=Math.floor(tau),f=tau-c;return c+ease(f/MOVE);};
+const spawns=k=>k>=0&&(state.mode==='line'||k%10===0);
+const dirR=k=>[1,0,1,1,0,1,0,1][((k%8)+8)%8]===1;
+const landAng=k=>dirR(k)?90:270;
+const startAng=k=>dirR(k)?[10,140,50,120][((k%4)+4)%4]:[350,220,310,250][((k%4)+4)%4];
+
+function loopPos(s){
+  s=((s%LOOP)+LOOP)%LOOP;
+  const x1=Px(1),x8=Px(8);
+  if(s<FWD)return{x:x1+s,y:yF};
+  if(s<FWD+Math.PI*RAD){const f=(s-FWD)/RAD;return{x:x8+RAD*Math.sin(f),y:yF-RAD+RAD*Math.cos(f)};}
+  if(s<2*FWD+Math.PI*RAD){const d=s-FWD-Math.PI*RAD;return{x:x8-d,y:yR};}
+  const f=(s-2*FWD-Math.PI*RAD)/RAD;return{x:x1-RAD*Math.sin(f),y:yF-RAD-RAD*Math.cos(f)};
+}
+function camOpen(s){
+  const o1=sstep(1090,1120,s)*(1-sstep(1230,1260,s));
+  let o2=0;
+  if(s<1200)o2=1-sstep(40,80,s);else if(s>2300)o2=sstep(2380,2400,s);
+  return Math.max(o1,o2);
+}
+/* pose of cup k at local time u (cycles since its slot index) */
+function cupPose(k,u){
+  const tau=k+u,tl=landAng(k);
+  let x,y,th,op=1,onCar=false;
+  if(u<0.82){
+    const p=clamp((u-0.55)/0.27);
+    th=lerp(startAng(k),tl,ease(p));
+    if(p<0.5){const q=p/0.5;x=140;y=lerp(40,300,q*q);}
+    else{const q=(p-0.5)/0.5;x=lerp(140,150,ease(q));y=lerp(300,PADY,Math.pow(q,1.4));}
+  }else if(u<1.2){x=150;y=PADY;th=tl;}
+  else if(u<1.5){const e=ease((u-1.2)/0.3);x=lerp(150,Px(1),e);y=lerp(PADY,yC,e)-70*Math.sin(Math.PI*e);th=lerp(tl,180,e);}
+  else if(u<8.66){const s=PITCH*(Mof(tau)-k-2),pp=loopPos(s);x=pp.x;y=pp.y+102;th=180;onCar=true;}
+  else if(u<8.92){const e=ease((u-8.66)/0.26);x=lerp(Px(8),Px(9),e);y=lerp(yC,PADY,e)-70*Math.sin(Math.PI*e);th=lerp(180,360,e);}
+  else{
+    x=Px(9);y=PADY;th=360;
+    const l=ease((u-9.35)/0.25);y-=46*l;op=1-l;
+  }
+  return{x,y,th,op,onCar};
+}
+const DIRT=[[0,1],[2.3,1],[2.9,.55],[3.3,.55],[3.9,.24],[4.3,.24],[4.9,.04],[5.3,.04],[5.9,0]];
+const MICRO=[[0,6],[2.3,6],[2.9,5],[3.3,5],[3.9,3.8],[4.3,3.8],[4.9,2.8],[5.3,2.8],[5.9,2],[6.3,2],[6.9,.4],[8.2,.4],[8.55,0]];
+const WET=[[0,0],[2.3,0],[2.5,1],[7.3,1],[7.9,0]];
+const TEMP=[[0,22],[2.3,24],[2.9,40],[3.3,40],[3.9,60],[4.9,62],[5.3,60],[5.9,82],[6.3,80],[6.9,100],[7.3,96],[7.62,74],[7.9,52],[8.55,46],[9.4,40],[10,38]];
+const stageLevel=(j,u)=>j===8?sstep(8.21,8.27,u)*(1-sstep(8.50,8.55,u)):sstep(j+.27,j+.34,u)*(1-sstep(j+.86,j+.92,u));
+const lanceLift=(j,u)=>j===8?sstep(8.20,8.28,u)*(1-sstep(8.50,8.58,u)):sstep(j+.20,j+.30,u)*(1-sstep(j+.90,j+.98,u));
+
+function armInPose(tau){
+  const kA=Math.floor(tau-1.0),u=tau-kA,has=spawns(kA),tlN=landAng(kA+1);
+  if(!has)return{x:150,y:PADY,th:tlN,open:1};
+  const tlA=landAng(kA);let a=0,th=tlA,open=1;
+  if(u<1.14){}
+  else if(u<1.2){open=1-(u-1.14)/0.06;}
+  else if(u<1.5){a=ease((u-1.2)/0.3);th=lerp(tlA,180,a);open=0;}
+  else if(u<1.58){a=1;th=180;open=(u-1.5)/0.08;}
+  else if(u<1.82){const e=ease((u-1.58)/0.24);a=1-e;th=lerp(180,tlN,e);}
+  else{th=tlN;}
+  return{x:lerp(150,Px(1),a),y:lerp(PADY,yC,a)-70*Math.sin(Math.PI*a),th,open};
+}
+function armOutPose(tau){
+  const kA=Math.floor(tau-8.45),u=tau-kA;
+  if(!spawns(kA))return{x:Px(8),y:yC,th:180,open:1};
+  let a=0,open=1;
+  if(u<8.55){}
+  else if(u<8.62){open=1-(u-8.55)/0.07;}
+  else if(u<8.66){open=0;}
+  else if(u<8.92){a=ease((u-8.66)/0.26);open=0;}
+  else if(u<8.98){a=1;open=(u-8.92)/0.06;}
+  else if(u<9.26){a=1-ease((u-8.98)/0.28);}
+  return{x:lerp(Px(8),Px(9),a),y:lerp(yC,PADY,a)-70*Math.sin(Math.PI*a),th:180+180*a,open};
+}
+
+/* ================= static scene ================= */
+const svg=$('scene');
+const hwOut=ly=>42-10*(ly+58)/116;
+const hwIn=ly=>38-10*(ly+58)/110;
+
+function buildStatic(){
+  const defs=`<defs>
+  <linearGradient id="gHous" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#223142"/><stop offset="1" stop-color="#121a24"/></linearGradient>
+  <linearGradient id="gCh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2d3e"/><stop offset="1" stop-color="#14202c"/></linearGradient>
+  <linearGradient id="gSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+  <radialGradient id="gUV"><stop offset="0" stop-color="#d2b8ff" stop-opacity=".55"/><stop offset="1" stop-color="#8a5cff" stop-opacity="0"/></radialGradient>
+  <filter id="fGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8aa0b6"/></marker>
+  </defs>`;
+  svg.innerHTML=defs+['gBack','gCab','gRail','gLance','gFloor','gArmB','gCups','gDrops','gCar','gArmF','gFx','gFront','gLab']
+    .map(id=>`<g id="${id}"></g>`).join('');
+
+  /* ---- labels band ---- */
+  let lab='';
+  for(let j=0;j<10;j++){const s=ST[j],x=Px(j);
+    lab+=`<g class="lab" data-j="${j}">
+      <circle cx="${x}" cy="26" r="13" fill="${s.col}"/>
+      <text x="${x}" y="31" text-anchor="middle" font-size="14" font-weight="700" fill="#0b121a">${j}</text>
+      <text x="${x}" y="61" text-anchor="middle" font-size="17" font-weight="700" fill="${s.col}">${s.short}</text>
+      <text x="${x}" y="81" text-anchor="middle" font-size="13.5" fill="#a3b5c8">${s.tag}</text>
+      <rect x="${x-80}" y="6" width="160" height="90" fill="transparent"/></g>
+      <line x1="${x}" y1="92" x2="${x}" y2="110" stroke="${s.col}" stroke-opacity=".5"/>`;
+  }
+  /* number badges */
+  const badge=(n,x,y)=>`<g><circle cx="${x}" cy="${y}" r="11" fill="#0b121a" stroke="#e8eff7" stroke-width="1.5"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#e8eff7">${n}</text></g>`;
+  lab+=badge(1,222,150)+badge(2,80,452)+badge(3,256,486)+badge(4,Px(4)+42,258)+badge(5,Px(3)-34,532)+badge(6,1528,468)+badge(7,905,206);
+  $('gLab').innerHTML=lab;
+
+  /* ---- back: housing, plenum, chambers ---- */
+  let b=`<rect x="50" y="112" width="1622" height="612" rx="20" fill="url(#gHous)" stroke="#34495f" stroke-width="2"/>
+  <rect x="110" y="724" width="120" height="30" rx="4" fill="#0a1017"/><rect x="1490" y="724" width="120" height="30" rx="4" fill="#0a1017"/>
+  <rect x="256" y="128" width="1240" height="120" rx="10" fill="#0d1620" stroke="#24364a"/>
+  <text x="276" y="150" font-size="13" fill="#8aa0b6" letter-spacing=".05em">CARRIER RETURN LOOP · empty grippers pass a steam jet and UV-C lamp</text>`;
+  const chambers=[[0,62,166],[1,Px(1)-78,156],[2,Px(2)-78,156],[3,Px(3)-78,156],[4,Px(4)-78,156],[5,Px(5)-78,156],[6,Px(6)-78,156],[7,Px(7)-78,156],[8,Px(8)-78,156],[9,1512,156]];
+  chambers.forEach(([j,x,w])=>{
+    b+=`<rect x="${x}" y="252" width="${w}" height="304" fill="url(#gCh)" stroke="#2a3d52"/>
+        <rect x="${x}" y="252" width="${w}" height="5" fill="${ST[j].col}" opacity=".85"/>`;
+  });
+  /* hopper / intake */
+  b+=`<rect x="80" y="112" width="120" height="140" fill="#0f1822" stroke="#2a3d52"/>
+  <path d="M84 188 L112 198 L112 205 L84 196Z M196 188 L168 198 L168 205 L196 196Z" fill="#4a647f"/>
+  <text x="140" y="178" text-anchor="middle" font-size="12" fill="#8aa0b6">soft-catch</text>
+  <rect x="64" y="404" width="30" height="38" rx="5" fill="#3a4c60" stroke="#52687f"/><circle id="lens" cx="79" cy="423" r="4.5" fill="#ff5d73" class="pulse"/>
+  <rect x="96" y="548" width="108" height="8" rx="2" fill="#4a647f"/>
+  <circle cx="108" cy="548" r="8" fill="#6f8399" stroke="#1e2b39"/><circle cx="192" cy="548" r="8" fill="#6f8399" stroke="#1e2b39"/>
+  <rect x="216" y="520" width="28" height="36" rx="4" fill="#3a4c60" stroke="#52687f"/>
+  <rect x="1496" y="520" width="28" height="36" rx="4" fill="#3a4c60" stroke="#52687f"/>`;
+  /* intake flap */
+  b+=`<g id="flap"><rect x="0" y="-6" width="116" height="7" rx="2" fill="#6f8399"/></g>`;
+  /* self-clean device */
+  b+=`<rect x="826" y="238" width="22" height="8" rx="2" fill="#8aa0b6"/><path d="M830 238 L844 238 L840 230 L834 230Z" fill="#e5ecf3"/>
+  <rect x="868" y="240" width="64" height="6" rx="3" fill="#d2b8ff" filter="url(#fGlow)" class="pulse"/>`;
+  $('gBack').innerHTML=b;
+
+  /* ---- cabinet ---- */
+  let c=`<rect x="62" y="580" width="1606" height="136" rx="10" fill="#0d1620" stroke="#24364a"/>`;
+  const boxes=[
+   [70,158,'PLC · HMI','E-stop · safety relay','#7fb4ff',0],
+   [240,140,'Drain · sump','air gap to sewer','#b4c2d1',0],
+   [392,148,'Pre-rinse tank','40 °C · recirculated','#52c7f0',1],
+   [552,308,'Wash tank · 60 °C','heater · detergent doser · filter','#30d9a6',1],
+   [872,148,'Hot-rinse tank','82 °C · fresh water','#ff8f5a',1],
+   [1032,148,'Steam generator','< 0.5 bar','#e5ecf3',1],
+   [1192,148,'Blower · heater','HEPA H13 · cool air','#ffc94d',0],
+   [1352,148,'UV-C drivers','door interlock','#b48cff',0],
+   [1512,150,'Pick-up logic','sensor · LED · door','#6ee7a1',0]];
+  boxes.forEach(([x,w,t,s,col,liq])=>{
+    c+=`<rect x="${x}" y="596" width="${w}" height="80" rx="8" fill="#13202d" stroke="${col}" stroke-opacity=".6"/>
+    ${liq?`<rect x="${x+5}" y="648" width="${w-10}" height="22" rx="4" fill="${col}" opacity=".25"/><path d="M${x+5} 648 q${(w-10)/8} -4 ${(w-10)/4} 0 t${(w-10)/4} 0 t${(w-10)/4} 0 t${(w-10)/4} 0" stroke="${col}" fill="none" opacity=".7"/>`:''}
+    <text x="${x+10}" y="618" font-size="14" font-weight="700" fill="#e8eff7">${t}</text>
+    <text x="${x+10}" y="636" font-size="12.5" fill="#a3b5c8">${s}</text>`;
+  });
+  /* blower fan icon */
+  c+=`<g transform="translate(1316 650)"><circle r="12" fill="none" stroke="#ffc94d" opacity=".6"/><g class="fan"><path d="M0 0 L0 -10 M0 0 L8.7 5 M0 0 L-8.7 5" stroke="#ffc94d" stroke-width="3" stroke-linecap="round"/></g></g>`;
+  /* pipes */
+  for(let j=2;j<=8;j++){const x=Px(j);
+    c+=`<rect x="${x-4}" y="560" width="8" height="38" fill="#2a3b4d"/><line id="pipe${j}" x1="${x}" y1="596" x2="${x}" y2="562" stroke="${ST[j].col}" stroke-width="3" class="flow" opacity="0"/>`;}
+  c+=`<path d="M150 560 V586 H310 V598" stroke="#4a647f" stroke-width="5" fill="none"/><rect x="304" y="560" width="12" height="38" fill="#2a3b4d"/>`;
+  c+=`<path d="M1010 692 H500" stroke="#8aa0b6" stroke-width="1.8" stroke-dasharray="6 5" fill="none" marker-end="url(#arr)"/>
+  <text x="760" y="709" text-anchor="middle" font-size="12.5" fill="#a3b5c8">counter-flow: hot-rinse overflow → wash tank → pre-rinse → drain</text>`;
+  $('gCab').innerHTML=c;
+
+  /* ---- rail & chain ---- */
+  const x1=Px(1),x8=Px(8);
+  const railD=`M${x1} ${yF} H${x8} A${RAD} ${RAD} 0 0 0 ${x8} ${yR} H${x1} A${RAD} ${RAD} 0 0 0 ${x1} ${yF} Z`;
+  $('gRail').innerHTML=`<path d="${railD}" fill="none" stroke="#516478" stroke-width="6"/><path id="chain" d="${railD}" fill="none" stroke="#a3b5c8" stroke-width="2" stroke-dasharray="9 7"/>`;
+
+  /* ---- lances (stations 2..8) ---- */
+  let L='';
+  for(let j=2;j<=8;j++){const x=Px(j),col=ST[j].col;
+    let head='';
+    if(j===2||j===5)head=`<path d="M-13 10 L-7 0 L7 0 L13 10Z" fill="${col}"/><circle cx="-3" cy="3" r="1.2" fill="#0b121a"/><circle cx="3" cy="3" r="1.2" fill="#0b121a"/>`;
+    else if(j===3||j===4)head=`<rect x="-22" y="1" width="44" height="5" rx="2.5" fill="${col}" class="spinx"/><rect x="-5" y="4" width="10" height="8" fill="#9fb2c6"/>`;
+    else if(j===6)head=`<path d="M-15 9 Q-15 0 0 0 Q15 0 15 9Z" fill="#dfe8f1"/><path d="M-8 6 H8" stroke="#8aa0b6"/>`;
+    else if(j===7)head=`<rect x="-15" y="1" width="30" height="9" rx="3" fill="${col}"/>`;
+    else head=`<rect x="-15" y="0" width="30" height="10" rx="3" fill="#6e4fd0"/><circle id="led1" cx="-8" cy="5" r="2.4" fill="#efe3ff"/><circle id="led2" cx="0" cy="5" r="2.4" fill="#efe3ff"/><circle id="led3" cx="8" cy="5" r="2.4" fill="#efe3ff"/>`;
+    const tube=j===8;
+    let noz='';
+    [14,44,74,104].forEach(o=>{ if(!tube) noz+=`<rect x="-62" y="${o-1.5}" width="9" height="3" fill="${col}"/><rect x="53" y="${o-1.5}" width="9" height="3" fill="${col}"/>`; });
+    L+=`<g transform="translate(${x} 0)">
+      <rect id="shaft${j}" x="-3.5" y="${REST_TIP+10}" width="7" height="${606-REST_TIP-10}" fill="#8aa0b6"/>
+      <g id="head${j}" transform="translate(0 ${REST_TIP})">${head}</g>
+      <g id="fl${j}" transform="translate(0 ${REST_FL})">
+        <rect id="flL${j}" x="${tube?-68:-66}" y="0" width="${tube?10:6}" height="${FLOOR-REST_FL}" rx="${tube?5:2}" fill="${tube?'#5a4a8c':'#8aa0b6'}"/>
+        <rect id="flR${j}" x="${tube?58:60}" y="0" width="${tube?10:6}" height="${FLOOR-REST_FL}" rx="${tube?5:2}" fill="${tube?'#5a4a8c':'#8aa0b6'}"/>
+        ${noz}</g></g>`;
+  }
+  $('gLance').innerHTML=L;
+
+  /* ---- floors ---- */
+  let f='';
+  chambers.forEach(([j,x,w])=>{
+    const cx=j===0?150:(j===9?1590:Px(j));
+    f+=`<rect x="${x}" y="${FLOOR}" width="${w}" height="12" fill="#3b4f64"/>
+    ${(j>=1&&j<=8)?`<path d="M${cx-30} ${FLOOR} L${cx+30} ${FLOOR} L${cx+12} ${FLOOR+12} L${cx-12} ${FLOOR+12}Z" fill="#0b1117"/>`:''}`;
+    if(j>=2&&j<=8){f+=`<path d="M${cx-14} ${FLOOR} L${cx+14} ${FLOOR} L${cx+8} ${FLOOR-18} L${cx-8} ${FLOOR-18}Z" fill="#2c3b4b"/>
+      <path d="M${cx-66} ${FLOOR} L${cx-52} ${FLOOR} L${cx-56} ${FLOOR-14} L${cx-62} ${FLOOR-14}Z M${cx+52} ${FLOOR} L${cx+66} ${FLOOR} L${cx+62} ${FLOOR-14} L${cx+56} ${FLOOR-14}Z" fill="#2c3b4b"/>`;}
+  });
+  f+=`<rect x="86" y="${FLOOR}" width="128" height="5" fill="#0b1117"/><rect x="1540" y="${FLOOR-5}" width="100" height="5" rx="2" fill="#aab9c8"/>
+  <text x="150" y="${FLOOR+26}" text-anchor="middle" font-size="12" fill="#8aa0b6"></text>`;
+  $('gFloor').innerHTML=f;
+
+  /* ---- arms (static links drawn behind cups) ---- */
+  $('gArmB').innerHTML=`<line id="linkIn" x1="230" y1="520" x2="150" y2="498" stroke="#8aa0b6" stroke-width="8" stroke-linecap="round"/><circle cx="230" cy="520" r="10" fill="#4a647f" stroke="#1e2b39"/>
+  <line id="linkOut" x1="1510" y1="520" x2="1430" y2="378" stroke="#8aa0b6" stroke-width="8" stroke-linecap="round"/><circle cx="1510" cy="520" r="10" fill="#4a647f" stroke="#1e2b39"/>`;
+  const pads=id=>`<g id="${id}"><rect class="pL" x="-43" y="-13" width="6" height="26" rx="2" fill="#e8eff7"/><rect class="pR" x="37" y="-13" width="6" height="26" rx="2" fill="#e8eff7"/><circle r="6" fill="#4a647f"/></g>`;
+  $('gArmF').innerHTML=pads('padsIn')+pads('padsOut');
+
+  /* ---- carriers ---- */
+  let car='';
+  for(let i=0;i<NCAR;i++){
+    car+=`<g id="car${i}"><rect x="-13" y="-9" width="26" height="12" rx="3" fill="#a3b5c8"/><circle cx="-8" cy="-3" r="3" fill="#516478"/><circle cx="8" cy="-3" r="3" fill="#516478"/>
+    <rect x="-2.5" y="3" width="5" height="19" fill="#8aa0b6"/>
+    <rect x="-26" y="22" width="52" height="22" rx="5" fill="#33475c" stroke="#5b738c"/>
+    <line class="fgL" x1="-20" y1="44" x2="-36.5" y2="60" stroke="#a3b5c8" stroke-width="5" stroke-linecap="round"/>
+    <line class="fgR" x1="20" y1="44" x2="36.5" y2="60" stroke="#a3b5c8" stroke-width="5" stroke-linecap="round"/>
+    <circle class="tpL" cx="-36.5" cy="60" r="3.6" fill="#e8eff7"/><circle class="tpR" cx="36.5" cy="60" r="3.6" fill="#e8eff7"/></g>`;
+  }
+  $('gCar').innerHTML=car;
+
+  /* ---- fx per station ---- */
+  let fx='';
+  const jetsC=[[0,328],[-18,331],[18,331],[-29,348],[29,348],[-33,376],[33,376],[-35,402],[35,402]];
+  for(let j=2;j<=8;j++){
+    const x=Px(j),col=ST[j].col;let m='';
+    if(j>=2&&j<=5){
+      m+=`<circle cx="0" cy="352" r="30" fill="${col}" opacity=".12"/>`;
+      jetsC.forEach(([tx,ty])=>{m+=`<line class="jet" x1="0" y1="352" x2="${tx}" y2="${ty}" stroke="${col}" stroke-width="2.4"/>`;});
+      [336,366,396,426].forEach(yy=>{
+        const hw=hwOut(yC-yy)+2;
+        m+=`<line class="jet" x1="-58" y1="${yy}" x2="${-hw}" y2="${yy-7}" stroke="${col}" stroke-width="2.2"/><line class="jet" x1="58" y1="${yy}" x2="${hw}" y2="${yy-7}" stroke="${col}" stroke-width="2.2"/>`;});
+      [-36,-18,0,18,36].forEach((dx,i)=>{m+=`<circle class="fall" cx="${dx}" cy="442" r="2.6" fill="${col}" style="animation-delay:-${(i*0.17).toFixed(2)}s"/>`;});
+      if(j===3||j===4){[[-46,420],[44,398],[-44,380],[46,430],[-48,404],[42,372]].forEach(([bx,by],i)=>{m+=`<circle class="bub" cx="${bx}" cy="${by}" r="3.4" fill="#ffffff" fill-opacity=".15" stroke="#d8fff0" style="animation-delay:-${(i*0.21).toFixed(2)}s"/>`;});}
+      if(j===5){[[-20,440],[20,440],[0,446]].forEach(([bx,by],i)=>{m+=`<circle class="puff" cx="${bx}" cy="${by}" r="9" fill="#ffffff" fill-opacity=".35" style="animation-delay:-${(i*0.5).toFixed(2)}s"/>`;});}
+    }else if(j===6){
+      m+=`<rect x="-62" y="316" width="124" height="130" fill="#eef4fa" opacity=".08"/>`;
+      [[-52,380],[52,390],[-46,424],[46,350],[-14,352],[14,372],[0,334],[-20,404],[18,412],[0,440],[-30,330],[30,432]].forEach(([px,py],i)=>{m+=`<circle class="puff" cx="${px}" cy="${py}" r="13" fill="#eef4fa" fill-opacity=".55" style="animation-delay:-${(i*0.14).toFixed(2)}s"/>`;});
+      [336,366,396,426].forEach(yy=>{m+=`<line class="air" x1="-58" y1="${yy}" x2="-40" y2="${yy-5}" stroke="#eef4fa" stroke-width="2.4"/><line class="air" x1="58" y1="${yy}" x2="40" y2="${yy-5}" stroke="#eef4fa" stroke-width="2.4"/>`;});
+    }else if(j===7){
+      m+=`<g id="airG" style="--air:#ffc94d">`;
+      [336,366,396,426].forEach(yy=>{
+        const hw=hwOut(yC-yy)+3;
+        m+=`<path class="air" d="M-58 ${yy} Q${-hw-6} ${yy} ${-hw} ${yy-14}" fill="none" style="stroke:var(--air)" stroke-width="2.4"/><path class="air" d="M58 ${yy} Q${hw+6} ${yy} ${hw} ${yy-14}" fill="none" style="stroke:var(--air)" stroke-width="2.4"/>`;});
+      [-14,0,14].forEach(dx=>{m+=`<line class="air" x1="${dx}" y1="352" x2="${dx*1.8}" y2="330" style="stroke:var(--air)" stroke-width="2.4"/>`;});
+      [[-34,444],[34,444],[0,448]].forEach(([dx,dy],i)=>{m+=`<circle class="fall" cx="${dx}" cy="${dy}" r="2.2" fill="#8fd0ff" style="animation-delay:-${(i*0.3).toFixed(2)}s"/>`;});
+      m+=`</g>`;
+    }else{
+      m+=`<circle cx="0" cy="378" r="86" fill="url(#gUV)" class="pulse"/>`;
+      [[0,-1],[-.5,-.9],[.5,-.9],[-.9,-.3],[.9,-.3],[-.8,.5],[.8,.5]].forEach(([dx,dy])=>{m+=`<line class="jet" x1="0" y1="352" x2="${dx*32}" y2="${352+dy*26}" stroke="#d2b8ff" stroke-width="2"/>`;});
+      m+=`<rect x="-68" y="322" width="10" height="234" rx="5" fill="#d2b8ff" opacity=".5" filter="url(#fGlow)"/><rect x="58" y="322" width="10" height="234" rx="5" fill="#d2b8ff" opacity=".5" filter="url(#fGlow)"/>`;
+    }
+    fx+=`<g id="fx${j}" transform="translate(${x} 0)" opacity="0">${m}</g>`;
+  }
+  $('gFx').innerHTML=fx;
+
+  /* ---- front: curtains, glass, highlights, scan, sheen ---- */
+  let fr='';
+  for(let j=0;j<=8;j++){const bx=j===0?228:Px(j)+80;
+    for(let s=0;s<5;s++)fr+=`<rect x="${bx-9+s*4.4}" y="257" width="3" height="${j===0?0:196}" rx="1.5" fill="#b9c8d8" opacity=".22"/>`;}
+  fr+=`<rect x="1512" y="252" width="156" height="304" fill="#9fd0ff" fill-opacity=".05" stroke="#6f8fb0" stroke-width="2"/>
+  <text x="1590" y="278" text-anchor="middle" font-size="12" fill="#a3b5c8">UV-blocking window</text>
+  <circle id="led" cx="1590" cy="298" r="7" fill="#2a3a4a"/>
+  <g stroke="#9fd0ff" stroke-opacity=".35" stroke-dasharray="3 7"><line class="flow" x1="1540" y1="308" x2="1540" y2="340"/><line class="flow" x1="1565" y1="308" x2="1565" y2="340"/><line class="flow" x1="1615" y1="308" x2="1615" y2="340"/><line class="flow" x1="1640" y1="308" x2="1640" y2="340"/></g>
+  <text id="readyTxt" x="1590" y="330" text-anchor="middle" font-size="14" font-weight="700" fill="#6ee7a1" opacity="0">READY · take cup</text>
+  <g id="dropArrow" class="bob"><path d="M132 94 L148 94 L140 108Z" fill="#7fb4ff"/></g>
+  <text x="140" y="90" text-anchor="middle" font-size="12" fill="#7fb4ff" font-weight="700" transform="translate(0 0)"></text>
+  <line id="scan" x1="150" y1="440" x2="150" y2="545" stroke="#ff5d73" stroke-width="2.5" opacity="0" filter="url(#fGlow)"/>
+  <text id="scanTxt" x="150" y="402" text-anchor="middle" font-size="13" font-weight="700" fill="#ff9aa8" opacity="0"></text>`;
+  for(let j=0;j<=9;j++){const c=chambers[j];
+    fr+=`<rect class="hl" id="hl${j}" x="${c[1]-2}" y="250" width="${c[2]+4}" height="308" fill="none" stroke="${ST[j].col}" stroke-width="3" rx="4"/>`;}
+  fr+=`<rect x="50" y="112" width="1622" height="612" rx="20" fill="url(#gSheen)" pointer-events="none"/>
+  <text x="860" y="774" text-anchor="middle" font-size="13" fill="#8aa0b6">Side cut-away. Cup shown Ø 84 × 116 mm. Carriers index 160 mm every takt, then every stage works for the rest of the takt.</text>`;
+  $('gFront').innerHTML=fr;
+}
+
+/* ================= cups ================= */
+const cupEls=new Map();
+function cupMarkup(k){
+  const bev=BEV[k%4],body=BODY[k%4],r=rng(k*977+13);
+  const stain=bev.c,sa=k%4===3?.4:1;
+  let md='',wd='';
+  const dot=(arr,x,y,cls,fill,rad)=>`<circle class="${cls}" data-t="${arr}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad}" fill="${fill}" opacity="0"/>`;
+  for(let i=0;i<10;i++){const y=-50+r()*98,sd=r()<.5?-1:1;md+=dot(r().toFixed(2),sd*(hwIn(y)-2.4),y,'md','#ff5d73',2.1);}
+  for(let i=0;i<4;i++){md+=dot(r().toFixed(2),(r()-.5)*40,47,'md','#ff5d73',2.1);}
+  for(let i=0;i<7;i++){const y=-52+r()*104,sd=r()<.5?-1:1;md+=dot(r().toFixed(2),sd*(hwOut(y)+2.6),y,'md','#ff5d73',2.1);}
+  for(let i=0;i<3;i++){md+=dot(r().toFixed(2),(r()-.5)*44,61.5,'md','#ff5d73',2.1);}
+  for(let i=0;i<11;i++){const y=-52+r()*104,sd=r()<.5?-1:1;wd+=dot((r()*.85).toFixed(2),sd*(hwOut(y)+2.2),y,'wd','#9fd8ff',2.2);}
+  for(let i=0;i<5;i++){const y=-48+r()*92,sd=r()<.5?-1:1;wd+=dot((r()*.85).toFixed(2),sd*(hwIn(y)-3),y,'wd','#9fd8ff',2);}
+  const outer='M-42 -58 L42 -58 L32 54 Q32 58 28 58 L-28 58 Q-32 58 -32 54Z';
+  const inner='M-38 -58 L38 -58 L28 50 Q28 52 26 52 L-26 52 Q-28 52 -28 50Z';
+  return`<g class="cp"><circle class="halo" r="74" fill="none" stroke="#e8eff7" stroke-width="1.5" stroke-dasharray="4 6" opacity="0"/>
+   <g class="cr">
+    <path d="${outer}" fill="${body}" stroke="#0a1016" stroke-width="1.6"/>
+    <path d="${inner}" fill="#0d1620"/>
+    <path class="stT" d="${inner}" fill="${stain}" opacity="0"/>
+    <path class="stL" d="M-38 -58 L-28 50 L28 50 L38 -58" fill="none" stroke="${stain}" stroke-width="5" stroke-linejoin="round" opacity="0" data-sa="${sa}"/>
+    <path class="ht" d="${outer}" fill="#ff6a3d" opacity="0"/>
+    <g class="mdg">${md}</g><g class="wdg">${wd}</g>
+    <path d="M-42 -58 L-38 -58 M42 -58 L38 -58" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>
+    <path d="M-40 -42 L-32 38" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".22"/>
+   </g></g>`;
+}
+function getCup(k){
+  let e=cupEls.get(k);
+  if(e)return e;
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.innerHTML=cupMarkup(k);
+  g.style.display='none';
+  $('gCups').appendChild(g);
+  const dg=document.createElementNS('http://www.w3.org/2000/svg','g');$('gDrops').appendChild(dg);
+  let ds='';for(let n=0;n<NDROP;n++)ds+=`<circle r="2.7" fill="${BEV[k%4].c}" opacity="0"/>`;
+  dg.innerHTML=ds;
+  e={g,cp:g.querySelector('.cp'),cr:g.querySelector('.cr'),halo:g.querySelector('.halo'),stT:g.querySelector('.stT'),stL:g.querySelector('.stL'),ht:g.querySelector('.ht'),
+     md:[...g.querySelectorAll('.md')],wd:[...g.querySelectorAll('.wd')],drops:[...dg.children],dg};
+  e.md.forEach(c=>c._t=+c.dataset.t);e.wd.forEach(c=>c._t=+c.dataset.t);
+  cupEls.set(k,e);return e;
+}
+const NDROP=26;
+
+/* ================= carriers / refs ================= */
+let car=[],lance={},fxEl={},pipe={},hlEl=[];
+function cacheRefs(){
+  car=[];for(let i=0;i<NCAR;i++){const g=$('car'+i);car.push({g,fgL:g.querySelector('.fgL'),fgR:g.querySelector('.fgR'),tpL:g.querySelector('.tpL'),tpR:g.querySelector('.tpR'),last:-1});}
+  for(let j=2;j<=8;j++){lance[j]={shaft:$('shaft'+j),head:$('head'+j),fl:$('fl'+j),flL:$('flL'+j),flR:$('flR'+j)};fxEl[j]=$('fx'+j);pipe[j]=$('pipe'+j);}
+  for(let j=0;j<10;j++)hlEl[j]=$('hl'+j);
+}
+function setGrip(c,open){
+  if(Math.abs(open-c.last)<0.004)return;c.last=open;
+  const t=36.5+15.5*open;
+  c.fgL.setAttribute('x2',-t);c.fgR.setAttribute('x2',t);c.tpL.setAttribute('cx',-t);c.tpR.setAttribute('cx',t);
+}
+function setPads(id,pose,link,sx,sy){
+  const g=$(id);
+  g.setAttribute('transform',`translate(${pose.x.toFixed(1)} ${pose.y.toFixed(1)}) rotate(${pose.th.toFixed(1)})`);
+  const o=pose.open*11;
+  g.querySelector('.pL').setAttribute('x',-43-o);g.querySelector('.pR').setAttribute('x',37+o);
+  const l=$(link);l.setAttribute('x2',pose.x.toFixed(1));l.setAttribute('y2',pose.y.toFixed(1));
+}
+
+/* ================= frame render ================= */
+let lastStageIdx=-1;
+const txtCache={};
+function setTxt(id,v){if(txtCache[id]!==v){txtCache[id]=v;$(id).textContent=v;}}
+function heroInfo(tau){
+  const k=10*Math.floor(tau/10),u=tau-k;
+  return{k,u};
+}
+function stageOfU(u){
+  if(u<1.2)return 0;if(u<2)return 1;if(u<8)return Math.floor(u);if(u<8.66)return 8;return 9;
+}
+
+function render(tau){
+  const M=Mof(tau);
+  const fk=Math.floor(tau);
+  /* cups */
+  const lvl={},lift={};let flap=0,scanU=null,scanDir=1,ready=false,readyOp=0;
+  const carHold={};
+  const hero=heroInfo(tau);
+  for(let k=fk-11;k<=fk+1;k++){
+    const e=cupEls.get(k);
+    const u=tau-k;
+    if(!spawns(k)||u<0.55||u>9.62){if(e)e.g.style.display='none',e.drops.forEach(c=>c.setAttribute('opacity',0));
+      if(spawns(k)&&u>=0.45&&u<0.95)flap=Math.max(flap,sstep(0.45,0.55,u)*(1-sstep(0.85,0.95,u)));
+      continue;}
+    const ce=getCup(k);
+    ce.g.style.display='';
+    const p=cupPose(k,u);
+    ce.cp.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+    ce.cr.setAttribute('transform',`rotate(${p.th.toFixed(1)})`);
+    ce.g.setAttribute('opacity',p.op.toFixed(2));
+    const dirt=kf(DIRT,u),mic=kf(MICRO,u),wet=kf(WET,u),temp=kf(TEMP,u);
+    ce.stL.setAttribute('opacity',(dirt*.9*(+ce.stL.dataset.sa)).toFixed(2));
+    ce.stT.setAttribute('opacity',(dirt*.16).toFixed(2));
+    ce.ht.setAttribute('opacity',clamp((temp-30)/90*.55).toFixed(2));
+    const mf=mic/6;
+    for(const c of ce.md)c.setAttribute('opacity',clamp((mf-c._t)/.1).toFixed(2));
+    for(const c of ce.wd)c.setAttribute('opacity',clamp((wet-c._t)/.15).toFixed(2));
+    ce.halo.setAttribute('opacity',(state.mode==='line'&&k===hero.k)?.7:0);
+    /* drops */
+    for(let n=0;n<NDROP;n++){
+      const c=ce.drops[n],te=0.86+0.95*Math.pow(n/NDROP,1.25),dt=u-te;
+      if(dt<0||dt>0.17){c.setAttribute('opacity',0);continue;}
+      const q=cupPose(k,te),r=q.th*Math.PI/180,s=Math.sin(r),co=Math.cos(r);
+      if(co>0.25){c.setAttribute('opacity',0);continue;}
+      const w=(((n*37)%11)-5)*4.5;
+      const mx=q.x+w*co+58*s,my=q.y+w*s-58*co;
+      const x=mx+s*60*dt,y=my-co*60*dt+0.5*9000*dt*dt;
+      if(y>552){c.setAttribute('opacity',0);continue;}
+      c.setAttribute('cx',x.toFixed(1));c.setAttribute('cy',y.toFixed(1));c.setAttribute('opacity',(1-dt/0.2).toFixed(2));
+    }
+    /* station presence */
+    if(p.onCar){
+      const j=Math.min(8,Math.max(1,Math.floor(u)));
+      const ci=(((-k-2)%NCAR)+NCAR)%NCAR;
+      carHold[ci]=u<1.58?1-(u-1.5)/0.08:(u<8.62?0:(u-8.62)/0.06);
+      if(j>=2&&j<=8){lvl[j]=Math.max(lvl[j]||0,stageLevel(j,u));lift[j]=Math.max(lift[j]||0,lanceLift(j,u));}
+    }
+    if(u>=0.82&&u<1.2){scanU=(u-0.84)/0.34;}
+    if(u>=1.1&&u<1.5)scanDir=dirR(k)?1:-1;
+    if(u>=0.45&&u<0.95)flap=Math.max(flap,sstep(0.45,0.55,u)*(1-sstep(0.85,0.95,u)));
+    if(u>=8.92&&u<9.62){ready=true;readyOp=Math.max(readyOp,p.op);}
+  }
+  /* trim old cups */
+  for(const [k,e] of cupEls){if(k<fk-14){e.g.remove();e.dg.remove();cupEls.delete(k);}}
+
+  /* carriers */
+  for(let i=0;i<NCAR;i++){
+    const s=(((i+M)*PITCH)%LOOP+LOOP)%LOOP,pp=loopPos(s);
+    car[i].g.setAttribute('transform',`translate(${pp.x.toFixed(1)} ${pp.y.toFixed(1)})`);
+    setGrip(car[i],carHold[i]!==undefined?clamp(carHold[i]):camOpen(s));
+  }
+  $('chain').setAttribute('stroke-dashoffset',(-PITCH*M).toFixed(1));
+
+  /* lances + fx */
+  for(let j=2;j<=8;j++){
+    const lf=lift[j]||0,lv=lvl[j]||0;
+    const tip=lerp(REST_TIP,WORK_TIP,lf),ftop=lerp(REST_FL,WORK_FL,lf);
+    const L=lance[j];
+    L.head.setAttribute('transform',`translate(0 ${tip.toFixed(1)})`);
+    L.shaft.setAttribute('y',(tip+10).toFixed(1));L.shaft.setAttribute('height',(606-tip-10).toFixed(1));
+    L.fl.setAttribute('transform',`translate(0 ${ftop.toFixed(1)})`);
+    L.flL.setAttribute('height',(FLOOR-ftop).toFixed(1));L.flR.setAttribute('height',(FLOOR-ftop).toFixed(1));
+    fxEl[j].setAttribute('opacity',lv.toFixed(2));
+    pipe[j].setAttribute('opacity',(lv>0.05?0.9:0.0).toFixed(2));
+    if(j===8){
+      ['led1','led2','led3'].forEach(id=>$(id).setAttribute('fill',mix('#4b3c7a','#f3eaff',lv)));
+      const gl=mix('#5a4a8c','#d2b8ff',lv);$('flL8').setAttribute('fill',gl);$('flR8').setAttribute('fill',gl);
+    }
+  }
+  /* dry stage air colour: hot first, cool at end */
+  {const ag=$('airG');if(ag){let upd=0;for(let k=fk-11;k<=fk+1;k++){const u=tau-k;if(spawns(k)&&u>=7&&u<8){upd=Math.max(upd,sstep(7.62,7.7,u));}}ag.style.setProperty('--air',mix('#ffc94d','#8fe3ff',upd));}}
+
+  /* intake extras */
+  $('flap').setAttribute('transform',`translate(82 112) rotate(${(-78*flap).toFixed(1)})`);
+  const sc=$('scan'),st=$('scanTxt');
+  if(scanU!==null&&scanU>=0&&scanU<=1){const sx=92+116*ease(scanU);sc.setAttribute('x1',sx);sc.setAttribute('x2',sx);sc.setAttribute('opacity',.95);}else sc.setAttribute('opacity',0);
+  let anyDetect=false;
+  for(let k=fk-1;k<=fk+1;k++){const u=tau-k;if(spawns(k)&&u>=1.08&&u<1.5){anyDetect=true;st.textContent=dirR(k)?'Ø 84 mm · open end ▶':'◀ open end · Ø 84 mm';}}
+  st.setAttribute('opacity',anyDetect?1:0);
+  /* pick-up LED */
+  $('led').setAttribute('fill',ready?'#3be08a':'#2a3a4a');
+  $('readyTxt').setAttribute('opacity',ready?readyOp.toFixed(2):0);
+
+  /* arms */
+  setPads('padsIn',armInPose(tau),'linkIn');
+  setPads('padsOut',armOutPose(tau),'linkOut');
+
+  /* hero panel */
+  updatePanel(tau,hero);
+}
+
+function updatePanel(tau,hero){
+  const u=hero.u,k=hero.k;
+  const present=spawns(k)&&u>=0.55&&u<=9.62;
+  const si=present?stageOfU(u):(u>9.62?9:0);
+  for(let j=0;j<10;j++)hlEl[j].style.opacity=(present&&j===si)?1:0;
+  if(si!==lastStageIdx){
+    lastStageIdx=si;const S=STAGES[si];
+    setTxt('scKick','Stage '+si+' of 9');$('scKick').style.color=ST[si].col;
+    setTxt('scTitle',S.name);setTxt('scHead',S.head);setTxt('scWhat',S.what);setTxt('scHandle',S.handle);
+    $('scParams').innerHTML=S.params.map(p=>`<li>${p}</li>`).join('');
+    document.querySelectorAll('#stageNav button').forEach((b,i)=>{if(i===si)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+  }
+  if(!present){
+    setTxt('cupName',u>9.62?'Cup collected. Waiting for the next one…':'Waiting for the next cup…');
+    return;
+  }
+  const bev=BEV[k%4];
+  setTxt('cupName',`Following cup #${k/10+1} (${bev.n} cup)${state.mode==='line'?' in a full production line':''}`);
+  const T=kf(TEMP,u),D=kf(DIRT,u),Mi=kf(MICRO,u),W=kf(WET,u);
+  setTxt('mTemp',Math.round(T)+' °C');$('bTemp').style.width=clamp((T-20)/85)*100+'%';
+  setTxt('mDirt',Math.round(D*100)+' %');$('bDirt').style.width=D*100+'%';
+  setTxt('mMic',Mi.toFixed(1)+(Mi<=0.05?'  (≥ 5-log cut)':''));$('bMic').style.width=Mi/6*100+'%';
+  setTxt('mWet',Math.round(W*100)+' %');$('bWet').style.width=W*100+'%';
+  const sec=Math.max(0,(u-0.55)*REAL_TAKT),m=Math.floor(sec/60),s=Math.floor(sec%60);
+  setTxt('mTime',m+':'+String(s).padStart(2,'0'));$('bTime').style.width=clamp((u-0.55)/9.05)*100+'%';
+}
+
+/* ================= controls ================= */
+function buildNav(){
+  const nav=$('stageNav');
+  nav.innerHTML=STAGES.map((s,i)=>`<li><button type="button" data-j="${i}"><span class="n" style="background:${ST[i].col}">${i}</span>${s.name}</button></li>`).join('');
+  nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)jump(+b.dataset.j);});
+  $('gLab').addEventListener('click',e=>{const g=e.target.closest('.lab');if(g)jump(+g.dataset.j);});
+}
+const START_U=[0.5,1.16,2.2,3.2,4.2,5.2,6.2,7.2,8.2,8.95];
+function curStage(){const h=heroInfo(state.tau);return (spawns(h.k)&&h.u>=0.55&&h.u<=9.62)?stageOfU(h.u):(h.u>9.62?9:0);}
+function jump(j){
+  j=Math.max(0,Math.min(9,j));
+  const base=10*Math.floor(state.tau/10);
+  state.tau=base+START_U[j];
+  render(state.tau);
+}
+function setPlaying(p){state.playing=p;$('bPlay').textContent=p?'Pause':'Play';$('bPlay').setAttribute('aria-pressed',p?'true':'false');svg.classList.toggle('paused',!p);}
+function updateNote(){
+  const f=(REAL_TAKT/(CYCLE_SEC/state.speed)).toFixed(1);
+  $('timeNote').textContent=`Time-compressed about ${f}× (real takt is ${REAL_TAKT} s per stage). Click a stage label or chip to jump to it. “Production line” keeps a cup in every slot to show the 300-an-hour flow.`;
+}
+function bind(){
+  $('bPlay').addEventListener('click',()=>setPlaying(!state.playing));
+  $('bRestart').addEventListener('click',()=>{state.tau=0;render(0);});
+  $('bPrev').addEventListener('click',()=>{setPlaying(false);jump(curStage()-1);});
+  $('bNext').addEventListener('click',()=>{setPlaying(false);jump(curStage()+1);});
+  $('segSpeed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.speed=+b.dataset.v;[...$('segSpeed').children].forEach(x=>x.setAttribute('aria-pressed',x===b));updateNote();});
+  $('segMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.mode=b.dataset.v;[...$('segMode').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+    if(state.mode==='line'&&state.tau<10)state.tau=Math.max(state.tau,0);render(state.tau);});
+}
+
+/* ================= boot ================= */
+buildStatic();cacheRefs();buildNav();bind();updateNote();
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)setPlaying(false);
+render(state.tau);
+let last=performance.now();
+function tick(now){
+  const dt=Math.min(0.1,(now-last)/1000);last=now;
+  if(state.playing)state.tau+=dt*state.speed/CYCLE_SEC;
+  render(state.tau);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+window.__cup={state,render,jump,setPlaying};
+})();
+</script>
+</body>
+</html>
