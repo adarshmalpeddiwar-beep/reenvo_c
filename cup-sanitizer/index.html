@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reusable Cup Wash &amp; Sanitize Tunnel: Concept Design and Animation</title>
-<meta name="claude:search" content="Animated 2D side cut-away of a concept machine that takes a used reusable cup dropped into a slot, flips it mouth-down, carries it on an overhead chain through rinse, wash, hot rinse, steam, HEPA dry and UV-C stages, and presents it clean, dry and upright at the far end. Live telemetry, stage explanations, handling mechanisms and first-pass specs. Also called a cup washer, sanitizing station or tunnel dishwasher.">
+<title>Reusable Cup Wash &amp; Sanitize Tunnel: Concept Design and Animation (rev 2, real hardware)</title>
+<meta name="claude:search" content="Animated 2D side cut-away of a concept machine that washes and sanitizes a reusable cup: drop-in slot, servo flip arm, overhead chain carriers, a pneumatic lance lift frame, wash pumps, steam, HEPA dry and UV-C, then upright pick-up. Revision 2 adds real motors, actuators, pumps, heaters, sensors, sizing checks, an actuator schedule and a 15 second sequence chart.">
 <style>
-:root{--bg:#0b121a;--panel:#121c27;--panel2:#17232f;--line:#26384b;--tx:#e8eff7;--mut:#a3b5c8;--acc:#7fb4ff;--ok:#3be08a}
+:root{--bg:#0b121a;--panel:#121c27;--panel2:#17232f;--line:#26384b;--tx:#e8eff7;--mut:#a3b5c8;--acc:#7fb4ff;--ok:#3be08a;--servo:#5b8cff;--pneu:#8be28b;--heat:#ff6a3d;--sens:#ffd24d}
 *{box-sizing:border-box}
 html{color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -15,7 +15,8 @@ header{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content
 h1{font-size:clamp(22px,3vw,32px);margin:0;letter-spacing:-.01em;line-height:1.2}
 h2{font-size:20px;margin:0 0 10px;letter-spacing:-.005em}
 h3{font-size:13px;margin:16px 0 4px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:600}
-.sub{margin:8px 0 0;color:var(--mut);max-width:780px}
+.sub{margin:8px 0 0;color:var(--mut);max-width:800px}
+.rev{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;background:#1e3552;border:1px solid var(--acc);font-size:13px;font-weight:600;vertical-align:middle}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 button{font:inherit;color:var(--tx);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
 button:hover{border-color:#43607f}
@@ -34,6 +35,8 @@ button[aria-pressed=true]{background:#1e3552;border-color:var(--acc)}
 .chips .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#0b121a;font-weight:700;font-size:12px}
 .chips button[aria-current=true]{background:#1e3552;border-color:var(--acc)}
 .note{margin:10px 8px 0;color:var(--mut);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 8px 0;padding:0;list-style:none;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
 .grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:16px}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}}
 .kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
@@ -57,14 +60,27 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--mut);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
 td.num{white-space:nowrap}
+td code{font-size:12.5px;color:#cfe0f2}
 .tw{overflow-x:auto}
-.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
 ul.tight{margin:0;padding-left:20px}
 ul.tight li{margin:6px 0}
 .callout{border-left:4px solid #ffc94d;background:#1b2230;border-radius:0 12px 12px 0;padding:14px 18px;margin-top:16px}
 .callout b{color:#ffd978}
 footer{margin-top:40px;color:var(--mut);font-size:13px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:6px;color:#0b121a}
+.t-s{background:var(--servo)}.t-p{background:var(--pneu)}.t-h{background:var(--heat)}.t-x{background:var(--sens)}.t-m{background:#c9d6e3}
+/* gantt */
+.gantt{position:relative;margin-top:6px}
+.grow{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:10px;margin:5px 0}
+.glab{font-size:13px;color:var(--mut);text-align:right}
+.gtrack{position:relative;height:22px;background:#0d1620;border:1px solid var(--line);border-radius:5px}
+.gseg{position:absolute;top:2px;bottom:2px;border-radius:3px;min-width:3px}
+.gaxis{display:grid;grid-template-columns:230px 1fr;gap:10px;font-size:12px;color:var(--mut)}
+.gaxis div:last-child{position:relative;height:18px}
+.gaxis span{position:absolute;transform:translateX(-50%)}
+.gnow{position:absolute;top:0;bottom:0;width:2px;background:#fff;opacity:.85;pointer-events:none}
+@media(max-width:760px){.grow,.gaxis{grid-template-columns:120px 1fr}}
 
 /* ---- scene animation ---- */
 #scene text{font-family:inherit}
@@ -98,8 +114,8 @@ footer{margin-top:40px;color:var(--mut);font-size:13px}
 <div class="wrap">
 <header>
   <div>
-    <h1>Cup Wash &amp; Sanitize Tunnel</h1>
-    <p class="sub">Concept design for a machine that takes a used reusable cup (tea, coffee, juice or water) through a slot, washes, sanitizes and dries it on an overhead conveyor, and hands it back clean at the other end. Side cut-away, 1 px ≈ 1 mm.</p>
+    <h1>Cup Wash &amp; Sanitize Tunnel <span class="rev">Rev 2 · real hardware</span></h1>
+    <p class="sub">A machine that takes a used reusable cup (tea, coffee, juice or water) through a slot, washes, sanitizes and dries it on an overhead conveyor, and hands it back clean at the other end. This revision replaces idealized motion with real servo drives, pneumatic cylinders, pumps, heaters and sensors. Side cut-away, 1 px ≈ 1 mm.</p>
   </div>
   <div class="controls" role="group" aria-label="Animation controls">
     <button id="bPlay" type="button" aria-pressed="true">Pause</button>
@@ -122,9 +138,17 @@ footer{margin-top:40px;color:var(--mut);font-size:13px}
 
 <section class="card stage" aria-label="Animated cut-away of the machine">
   <div class="scroll">
-  <svg id="scene" viewBox="0 0 1720 790" role="img" aria-label="Side cut-away animation: a cup is dropped into the left slot, turned mouth-down, carried through rinse, wash, steam, dry and UV stages and placed upright at the right.">
+  <svg id="scene" viewBox="0 0 1720 960" role="img" aria-label="Side cut-away animation: a cup is dropped into the left slot, swung mouth-down by a servo arm into a chain carrier, moved through rinse, wash, steam, dry and UV stages by a common pneumatic lance lift, and placed upright at the right.">
   </svg>
   </div>
+  <ul class="legend" aria-label="Legend">
+    <li><i style="background:var(--servo)"></i>Servo motor / gearmotor</li>
+    <li><i style="background:var(--pneu)"></i>Pneumatic cylinder or gripper</li>
+    <li><i style="background:var(--heat)"></i>Heater element</li>
+    <li><i style="background:var(--sens)"></i>Sensor</li>
+    <li><i style="background:#fff;border-radius:50%"></i>Pump</li>
+    <li>Nozzle manifolds and UV lamps are on the front door and back wall, out of the cup’s path.</li>
+  </ul>
   <ol class="chips" id="stageNav" aria-label="Jump to stage"></ol>
   <p class="note" id="timeNote"></p>
 </section>
@@ -135,7 +159,7 @@ footer{margin-top:40px;color:var(--mut);font-size:13px}
     <h2 id="scTitle">…</h2>
     <p class="lead" id="scHead"></p>
     <p id="scWhat" style="margin:0"></p>
-    <h3>Cup handling here</h3>
+    <h3>Hardware doing the work</h3>
     <p id="scHandle" style="margin:0"></p>
     <ul class="pill" id="scParams"></ul>
   </article>
@@ -152,16 +176,40 @@ footer{margin-top:40px;color:var(--mut);font-size:13px}
 </section>
 
 <section class="block">
+  <h2>What changed in rev 2</h2>
+  <div class="card">
+    <ul class="tight">
+      <li><b>One lift frame instead of 21 risers.</b> All six lances ride one beam raised by a single guided pneumatic cylinder. Every cup dwells at the same time, so one actuator is enough. Outside nozzles moved to the front door and back wall and no longer move at all.</li>
+      <li><b>A real arm.</b> The intake and output arms are rigid 85 mm links on servo shoulders. The intake arm adds a wrist (±90°) and a Z-slide that lifts the cup <i>up into</i> the open carrier gripper, which the first version never did.</li>
+      <li><b>Gripper release by plunger, not by cam.</b> A cam would open the gripper during the index move. Small pneumatic plungers at the two hand-off stations open it only while the chain is stopped.</li>
+      <li><b>A real drive.</b> A 32 mm-pitch stainless chain (80 links) on 10-tooth sprockets, driven by one servo gearmotor with brake and a spring tensioner. The 51 mm arc radius in the drawing is that sprocket.</li>
+      <li><b>Honest timing.</b> Indexing, lance lift and retract take about 5 s out of every takt. A 15 s takt leaves about 9 s of real work per stage, so throughput is 240 cups an hour, not 300.</li>
+      <li><b>Utilities sized.</b> Pumps, boiler, steam, blower and UV were sized from nozzle flows and heat balances (see the sizing checks below). The plinth in the drawing carries them.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Sequence of operations, one 15 s takt</h2>
+  <p class="mut" style="margin:0 0 12px;max-width:860px">Every actuator below repeats each takt. The white line follows the animation. Bars that run off the right edge continue at the left of the next takt.</p>
+  <div class="card">
+    <div class="gantt" id="gantt"></div>
+  </div>
+</section>
+
+<section class="block">
   <h2>How the cup is handled</h2>
-  <p class="mut" style="margin:0 0 12px;max-width:820px">Numbers match the badges on the drawing. The idea: the user never positions the cup, and nothing dirty touches anything clean.</p>
+  <p class="mut" style="margin:0 0 12px;max-width:820px">Numbers match the badges on the drawing. The user never positions the cup, and nothing dirty touches anything clean.</p>
   <div class="cards7">
-    <div class="mini"><h3><span class="bd">1</span>Drop-in and soft catch</h3><p>A hand-proximity sensor lifts a spring flap. Silicone fingers slow the fall and the hopper guides the cup onto the trough. No sharp edges, no pinch points at the slot.</p></div>
-    <div class="mini"><h3><span class="bd">2</span>Scan and orient</h3><p>The cup lies on its side in a V-trough, so it works whichever way up it was dropped. A line laser, time-of-flight sensor and camera read diameter, height and which end is open in under a second. A load cell flags full cups and non-cups, which a reject flap returns.</p></div>
-    <div class="mini"><h3><span class="bd">3</span>Flip wrist</h3><p>A servo wrist with two compliant pads grips mid-body and rotates 90° left or right (chosen from the scan) so the mouth always ends facing down. Leftover drink pours into a funnel and sediment trap.</p></div>
-    <div class="mini"><h3><span class="bd">4</span>Overhead carriers</h3><p>Sixteen carriers ride a 160 mm-pitch chain loop. Each has a spring-closed, three-tip iris gripper that takes any Ø 65–95 mm cup passively. A cam opens it at pick-up and release, so no wires or air lines ride on the chain. Hanging mouth-down drains water by gravity and leaves the rim exposed.</p></div>
-    <div class="mini"><h3><span class="bd">5</span>Rising lances</h3><p>Each wash and sanitize station has three servo-lifted risers: a centre lance that goes inside the cup and two flank bars outside. They drop below the cup mouth before every index move, so cups travel freely. Strip curtains keep each chamber’s spray and steam to itself.</p></div>
-    <div class="mini"><h3><span class="bd">6</span>Output wrist</h3><p>A mirror of the intake wrist. It clamps the cup, the carrier releases, and the wrist swings it upright onto a stainless pad behind a UV-blocking window. Its pads get a UV dose every cycle.</p></div>
+    <div class="mini"><h3><span class="bd">1</span>Drop-in and soft catch</h3><p>A hand-proximity sensor lets a small pneumatic or servo flap open. Silicone fingers slow the fall and the hopper guides the cup onto the trough. The hopper holds one cup: if the machine is busy the flap stays shut and an LED says “wait”.</p></div>
+    <div class="mini"><h3><span class="bd">2</span>Scan and orient</h3><p>The cup lies on its side on two idler rollers. A line laser, ToF sensor and camera give diameter, height and which end is open in under a second. A load cell flags a full cup or a non-cup, and a reject flap returns it.</p></div>
+    <div class="mini"><h3><span class="bd">3</span>Servo arm, wrist and Z-slide</h3><p>A servo shoulder swings a rigid 85 mm arm 180° over the top. A wrist adds ±90° so the mouth ends down, then a Ø25 pneumatic Z-slide lifts 60 mm so the cup rises into the open gripper. Pneumatic parallel-jaw pads hold it mid-body.</p></div>
+    <div class="mini"><h3><span class="bd">4</span>Chain carriers</h3><p>Sixteen carriers on a 32 mm-pitch stainless chain, one every fifth link. Each has a spring-closed three-tip silicone iris, about 15 N per tip, enough for a 0.6 kg wet cup with a safety factor of 3. No wires or air lines ride on the chain.</p></div>
+    <div class="mini"><h3><span class="bd">5</span>Common lance lift</h3><p>Six lances are fixed to one beam under the floor. One guided cylinder raises them 122 mm in about 1.5 s, and they retract below the cup mouth before the chain moves. Silicone boots seal each floor opening, and flexible hoses ride in loops.</p></div>
+    <div class="mini"><h3><span class="bd">6</span>Output arm</h3><p>It rises to the hanging cup, the pads close, a plunger opens the carrier, the Z-slide lowers 60 mm, and the arm swings the cup upright onto the pad. No wrist is needed: a 180° swing alone makes it upright.</p></div>
     <div class="mini"><h3><span class="bd">7</span>Carrier self-clean</h3><p>On the return leg, empty grippers pass a steam jet and a UV-C lamp, so the tips that held a dirty cup never pass soil to the next one.</p></div>
+    <div class="mini"><h3><span class="bd">8</span>Lift cylinder and guides</h3><p>A Ø50 × 125 mm guided cylinder pushes the beam; two ground guide shafts take side loads. At 6 bar it gives about 1,180 N against roughly 150 N of moving mass and hose drag. Reed switches confirm up and down.</p></div>
+    <div class="mini"><h3><span class="bd">9</span>Index drive</h3><p>A 100–200 W servo gearmotor with brake drives the chain through a 1:30 planetary gearbox. The load is about 22 N at a 51 mm sprocket, roughly 1.1 Nm, so the drive has plenty of margin. A spring tensioner takes up chain stretch.</p></div>
   </div>
 </section>
 
@@ -169,22 +217,81 @@ footer{margin-top:40px;color:var(--mut);font-size:13px}
   <h2>Process chain</h2>
   <div class="card tw" style="padding:6px 8px">
   <table>
-    <thead><tr><th>Stage</th><th>What happens to the cup</th><th>Setpoint (design)</th><th>Time</th></tr></thead>
+    <thead><tr><th>Stage</th><th>What happens to the cup</th><th>Setpoint (design)</th><th>Active time</th></tr></thead>
     <tbody>
-      <tr><td><b>1 Flip &amp; drain</b></td><td>Wrist turns cup mouth-down, dregs go to the trap, carrier gripper closes on the base end.</td><td class="num">gravity</td><td class="num">12 s</td></tr>
-      <tr><td><b>2 Pre-rinse</b></td><td>Warm recirculated water removes loose residue.</td><td class="num">40 °C · ≈ 3 bar</td><td class="num">12 s</td></tr>
-      <tr><td><b>3 Wash I</b></td><td>Detergent spray, rotating head inside, nozzles outside.</td><td class="num">60 °C · 4–5 bar</td><td class="num">12 s</td></tr>
-      <tr><td><b>4 Wash II</b></td><td>Second detergent pass at different nozzle angles.</td><td class="num">60 °C · 4–5 bar</td><td class="num">12 s</td></tr>
-      <tr><td><b>5 Hot rinse</b></td><td>Fresh water flushes detergent; conductivity probe checks the rinse.</td><td class="num">82 °C · ≈ 3 bar</td><td class="num">12 s</td></tr>
-      <tr><td><b>6 Steam</b></td><td>Low-pressure saturated steam sanitizes every surface.</td><td class="num">≈ 100 °C · &lt; 0.5 bar</td><td class="num">12 s</td></tr>
-      <tr><td><b>7 Dry</b></td><td>HEPA-filtered hot air, then cool air so the cup is safe to touch.</td><td class="num">70 °C → ambient</td><td class="num">12 s</td></tr>
-      <tr><td><b>8 UV-C + hand-off</b></td><td>Final UV dose, output wrist takes the cup, flips it upright.</td><td class="num">254 nm · ≥ 40 mJ/cm² target</td><td class="num">12 s</td></tr>
+      <tr><td><b>1 Flip &amp; drain</b></td><td>Arm swings the cup mouth-down, dregs go to the trap, carrier gripper closes on the base end.</td><td class="num">gravity</td><td class="num">≈ 9 s</td></tr>
+      <tr><td><b>2 Pre-rinse</b></td><td>Warm recirculated water removes loose residue.</td><td class="num">40 °C · ≈ 3 bar · 10 L/min</td><td class="num">≈ 9 s</td></tr>
+      <tr><td><b>3 Wash I</b></td><td>Detergent spray, rotating head inside, wall nozzles outside.</td><td class="num">60 °C · 4–5 bar · ≈ 14 L/min</td><td class="num">≈ 9 s</td></tr>
+      <tr><td><b>4 Wash II</b></td><td>Second detergent pass at different nozzle angles.</td><td class="num">60 °C · 4–5 bar · ≈ 14 L/min</td><td class="num">≈ 9 s</td></tr>
+      <tr><td><b>5 Hot rinse</b></td><td>Pulsed fresh water flushes detergent; conductivity probe checks the rinse.</td><td class="num">82 °C · ≈ 4 L/min for ≈ 4 s</td><td class="num">≈ 9 s</td></tr>
+      <tr><td><b>6 Steam</b></td><td>Low-pressure saturated steam sanitizes every surface.</td><td class="num">≈ 100 °C · &lt; 0.5 bar</td><td class="num">≈ 9 s</td></tr>
+      <tr><td><b>7 Dry</b></td><td>HEPA-filtered hot air, then cool air so the cup is safe to touch.</td><td class="num">70 °C → ambient · ≈ 120 m³/h</td><td class="num">≈ 9 s</td></tr>
+      <tr><td><b>8 UV-C + hand-off</b></td><td>Final UV dose; the output arm then takes the cup and flips it upright.</td><td class="num">254 nm · ≥ 40 mJ/cm² target</td><td class="num">≈ 5 s UV</td></tr>
       <tr><td><b>9 Pick up</b></td><td>Cup waits upright behind a UV-blocking window under a HEPA air curtain.</td><td class="num">≤ 50 °C surface</td><td class="num">until taken</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="small" style="margin:8px 4px 0">Every cup spends the same 12 s at every stage, so one clean cup leaves every 12 s (≈ 300 an hour) and each cup is in the machine for about 1.8 minutes.</p>
+  <p class="small" style="margin:8px 4px 0">Every cup spends one 15 s takt at each stage, so one clean cup leaves every 15 s (240 an hour) and each cup is in the machine for about 2.2 minutes. Each stage gets about 9 s of spray or hold; the rest of the takt is index and lance travel.</p>
   <div class="callout"><b>Sterilized vs. sanitized.</b> In food service “sterilized” in practice means <i>sanitized</i>: a ≥ 5-log (99.999 %) reduction of vegetative bacteria on food-contact surfaces. Killing bacterial spores (true sterilization) takes roughly 121 °C for 15 minutes or more in an autoclave, which is overkill and hard on cups. This design targets the sanitize level. Prove it with biological-indicator tests and the standards that apply where you sell it (for example NSF/ANSI 3 for commercial warewashing in the US).</div>
+</section>
+
+<section class="block">
+  <h2>Actuator and drive schedule</h2>
+  <p class="mut" style="margin:0 0 12px;max-width:860px">Typical component classes with starting sizes. Final selection should come from supplier datasheets, in IP65–IP69K, stainless or food-grade versions for anything in or near the wet zone.</p>
+  <div class="card tw" style="padding:6px 8px">
+  <table>
+    <thead><tr><th>Ref</th><th>Function</th><th>Type (typical class)</th><th>Starting size and check</th><th>Qty</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag t-s">M1</span></td><td>Chain index drive</td><td>Servo gearmotor with brake, planetary 1:30</td><td>100–200 W. Load ≈ 22 N at r 51 mm ≈ 1.1 Nm at the sprocket, about 0.04 Nm at the motor.</td><td class="num">1</td></tr>
+      <tr><td><span class="tag t-m">C1</span></td><td>Carrier chain</td><td>Stainless 32 mm-pitch roller chain, 10-tooth 316 sprockets, spring tensioner</td><td>80 links = 2,560 mm loop. Moving mass ≈ 21 kg. Chain wear is re-homed with a proximity flag.</td><td class="num">1</td></tr>
+      <tr><td><span class="tag t-s">M2</span></td><td>Intake arm shoulder</td><td>Servo with 1:30 gearbox</td><td>180° in ≈ 3 s. Joint torque ≈ 1.5 Nm (0.6 kg cup at 85 mm plus arm and gripper).</td><td class="num">1</td></tr>
+      <tr><td><span class="tag t-s">M3</span></td><td>Intake wrist</td><td>Small servo or closed-loop stepper, 1:20 gearbox</td><td>±90° in ≈ 1 s, about 0.3 Nm.</td><td class="num">1</td></tr>
+      <tr><td><span class="tag t-s">M4</span></td><td>Output arm shoulder</td><td>Servo with 1:30 gearbox</td><td>180° in ≈ 3 s. No wrist needed.</td><td class="num">1</td></tr>
+      <tr><td><span class="tag t-p">P1</span></td><td>Arm gripper pads</td><td>Pneumatic parallel gripper, stainless, silicone pads</td><td>10 mm per jaw, ≥ 50 N total grip.</td><td class="num">2</td></tr>
+      <tr><td><span class="tag t-p">P2</span></td><td>Arm Z-slides</td><td>Guided compact cylinder Ø25 × 60</td><td>Reed switches up and down.</td><td class="num">2</td></tr>
+      <tr><td><span class="tag t-p">P3</span></td><td>Common lance lift</td><td>Guided cylinder Ø50 × 125 + 2 guide shafts</td><td>≈ 1,180 N at 6 bar vs ≈ 150 N needed. Flow-controlled to ≈ 1.5 s.</td><td class="num">1</td></tr>
+      <tr><td><span class="tag t-p">P4</span></td><td>UV head lift</td><td>Cylinder Ø32 × 125</td><td>Own cylinder so the UV head can retract before the hand-off.</td><td class="num">1</td></tr>
+      <tr><td><span class="tag t-p">P5</span></td><td>Gripper release plungers</td><td>Cylinder Ø16 × 30</td><td>One at the pick-up station, one at the release station. Pushes about 120 N at 6 bar against a spring iris.</td><td class="num">2</td></tr>
+      <tr><td><span class="tag t-m">G1</span></td><td>Carrier grippers</td><td>Spring-closed 3-jaw iris, silicone tips</td><td>≈ 15 N per tip, grip safety factor 3 on a wet 0.6 kg cup.</td><td class="num">16</td></tr>
+      <tr><td><span class="tag t-m">W1</span></td><td>Wash pump</td><td>Vertical multistage stainless pump</td><td>0.75 kW, ≈ 30 L/min at 5 bar (two stations of ≈ 14 L/min).</td><td class="num">1</td></tr>
+      <tr><td><span class="tag t-m">W2</span></td><td>Pre-rinse pump</td><td>Small stainless centrifugal</td><td>0.37 kW, ≈ 10 L/min at 3 bar.</td><td class="num">1</td></tr>
+      <tr><td><span class="tag t-h">H1</span></td><td>Wash tank heater</td><td>Immersion element, 316</td><td>60 L tank at 60 °C, 4.5 kW, about 40 minutes warm-up.</td><td class="num">1</td></tr>
+      <tr><td><span class="tag t-h">H2</span></td><td>Rinse boiler</td><td>10 L insulated tank with element</td><td>≈ 0.27 L per cup from 12 to 82 °C needs ≈ 5.3 kW, so 6 kW.</td><td class="num">1</td></tr>
+      <tr><td><span class="tag t-h">H3</span></td><td>Steam generator</td><td>Electric, low pressure, safety valve and pressure switch</td><td>2 kW gives ≈ 13 g per 15 s. The cup itself needs ≈ 3 kJ, so most is chamber loss.</td><td class="num">1</td></tr>
+      <tr><td><span class="tag t-h">H4</span></td><td>Dry air</td><td>Blower ≈ 0.4 kW, 2.5 kW heater, H13 HEPA</td><td>≈ 120 m³/h heated 20 → 70 °C needs ≈ 2 kW.</td><td class="num">1</td></tr>
+      <tr><td><span class="tag t-m">U1</span></td><td>UV-C</td><td>Two compact low-pressure lamps (≈ 36 W) plus a UV-C LED head</td><td>≈ 12 W UV-C each at 60 mm gives about 8 mW/cm² on paper, so ≈ 70 mJ/cm² in 9 s. Real surfaces lose half or more to shadowing and fouling, which leaves only thin margin over 40. Add a PTFE liner or more lamps.</td><td class="num">2 + 1</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="block">
+  <div class="twocol">
+    <div class="card">
+      <h2>Sizing checks</h2>
+      <ul class="tight">
+        <li><b>Grip.</b> 0.6 kg wet cup is ≈ 5.9 N. With μ ≈ 0.4 and a factor of 3, total normal force ≥ 44 N, so ≈ 15 N per tip on three tips.</li>
+        <li><b>Index.</b> 160 mm in 2.7 s with a trapezoid profile peaks at ≈ 0.1 m/s². Inertia ≈ 2 N, friction ≈ 20 N, so ≈ 22 N in total. At 51 mm that is ≈ 1.1 Nm.</li>
+        <li><b>Nozzle flow.</b> A 1.2 mm orifice at 4 bar passes ≈ 1.25 L/min. Twelve per station is ≈ 14 L/min, so two wash stations need ≈ 30 L/min. Hydraulic power is ≈ 250 W, so a 0.75 kW motor at typical pump efficiency.</li>
+        <li><b>Rinse water.</b> A 4 s pulse at 4 L/min is ≈ 0.27 L per cup. Heating that from 12 to 82 °C takes ≈ 79 kJ, which is ≈ 5.3 kW averaged over a 15 s takt.</li>
+        <li><b>Power.</b> About 12 kW average at 240 cups an hour (rinse boiler 5.3, steam 2, dry 1.5, pumps and drives 2.5, tank losses and controls about 1). About 18 kW installed on 400 V 3-phase, 32 A, with warm-up heaters.</li>
+        <li><b>Air.</b> Nine small cylinders use about 30 NL/min at 6 bar.</li>
+      </ul>
+      <p class="small" style="margin:10px 0 0">All figures are first-pass estimates from the formulas above, not measurements.</p>
+    </div>
+    <div class="card">
+      <h2>Sensors and controls</h2>
+      <ul class="tight">
+        <li><span class="tag t-x">S</span><b>Cup detection:</b> hand-proximity sensor at the slot, line laser + ToF + camera and a load cell in the trough, one stainless photoelectric sensor per chamber to confirm a cup is present.</li>
+        <li><span class="tag t-x">S</span><b>Position:</b> servo encoders, an inductive homing flag on the chain, reed switches on every cylinder, and an inductive check of the iris ring to tell “closed on a cup” from “closed on nothing”.</li>
+        <li><span class="tag t-x">S</span><b>Process:</b> Pt100 in each tank and chamber, pressure transducers on the pump outlets, level probes, a conductivity probe in the wash tank and in the rinse, a flow meter on the rinse, and a UV photodiode that checks lamp output every cycle.</li>
+        <li><b>Controller:</b> one PLC with servo drives on EtherCAT or PROFINET, a 7-inch HMI, and a safety relay or safety PLC for E-stop and door interlocks (design target ISO 13849 PL d).</li>
+        <li><b>Safety:</b> UV and steam are cut when any door opens; pinch zones around the arms are guarded; steam stays under 0.5 bar with a safety valve; drain has an air gap.</li>
+        <li><b>Faults:</b> a jam shows as servo following error, a missed grip as a wrong iris reading, and a cup that stays wet as a failed dry check. Each parks the line safely and shows a code.</li>
+        <li><b>Hygiene:</b> 316 stainless in contact areas, sloped surfaces that drain, motors outside wet zones or rated IP65–IP69K, silicone seals, no dead legs in pipework.</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <section class="block">
@@ -194,21 +301,21 @@ footer{margin-top:40px;color:var(--mut);font-size:13px}
       <ul class="tight">
         <li><b>In-line tunnel, not a batch dishwasher.</b> One cup arrives alone and the user wants it back soon. A constant flow gives continuous output with no waiting for a full load.</li>
         <li><b>Hang the cup mouth-down.</b> Gravity drains every stage, nothing pools, and the rim and inside are fully open to the jets. Bottle washers use the same trick.</li>
-        <li><b>Stop-and-go indexing.</b> A stationary cup lets a lance rise inside it and lets each chamber be sealed. A cup is light, so the 160 mm moves are gentle.</li>
-        <li><b>Steam plus UV-C, no chemical sanitizer.</b> Nothing is left on a surface that touches the mouth. Steam does the heavy lifting; UV-C is a final guard against re-contamination.</li>
-        <li><b>Counter-flow water.</b> Hot-rinse overflow feeds the wash tank, which overflows to the pre-rinse, which goes to drain, so the water is heated once and used three times.</li>
+        <li><b>Stop-and-go indexing.</b> A stationary cup lets a lance rise inside it and lets each chamber be sealed. Because every stage dwells together, one lift frame serves them all.</li>
+        <li><b>Steam plus UV-C, no chemical sanitizer.</b> Nothing is left on a surface that touches the mouth.</li>
+        <li><b>Counter-flow water.</b> Hot-rinse overflow feeds the wash tank, which overflows to the pre-rinse, then to drain, so the water is heated once and used three times.</li>
       </ul>
     </div>
     <div class="card">
       <h2>First-pass specs <span class="mut" style="font-size:14px;font-weight:400">(design estimates, not tested)</span></h2>
       <ul class="tight">
-        <li><b>Size:</b> about 1.65 m long × 0.5 m deep × 0.65 m high, on a stand (≈ 0.9 m overall).</li>
-        <li><b>Throughput:</b> 5 cups a minute (12 s takt), about 300 an hour.</li>
-        <li><b>Cups:</b> Ø 65–95 mm, height 90–140 mm, up to about 500 ml; stainless, glass, ceramic or dishwasher-safe plastic rated above 100 °C. No handles or lids in v1.</li>
-        <li><b>Utilities:</b> cold water, drain with air gap, 3-phase power (roughly 10–14 kW peak at full rate, less with the water cascade), optional 6 bar air.</li>
-        <li><b>Eco mode:</b> lances and heaters only run when a cup is present.</li>
-        <li><b>Materials:</b> 304/316 stainless, silicone and PEEK, all food-contact grades.</li>
-        <li><b>Safety:</b> interlocks on UV and steam, E-stop, guarded pinch points, leak sensors, UV-blocking window.</li>
+        <li><b>Size:</b> about 1.65 m long × 0.5 m deep, 0.8 m tall with the plinth, on a 0.1 m stand.</li>
+        <li><b>Throughput:</b> 4 cups a minute (15 s takt), 240 an hour. About 2.2 minutes per cup.</li>
+        <li><b>Cups:</b> Ø 65–95 mm, height 90–130 mm, up to about 500 ml; stainless, glass, ceramic or dishwasher-safe plastic rated above 100 °C. No handles or lids in v1.</li>
+        <li><b>Utilities:</b> cold water at about 3 bar, drain with air gap, 400 V 3-phase 32 A, 6 bar clean air.</li>
+        <li><b>Water:</b> ≈ 0.3 L per cup fresh, plus periodic wash-tank refresh.</li>
+        <li><b>Eco mode:</b> lance lift, pumps and valves only run when a cup is in the line.</li>
+        <li><b>Intake:</b> one cup in the hopper at a time; the flap locks with a “wait” LED while the arm is busy.</li>
       </ul>
     </div>
   </div>
@@ -218,15 +325,17 @@ footer{margin-top:40px;color:var(--mut);font-size:13px}
   <div class="card">
     <h2>Open risks and next steps</h2>
     <ul class="tight">
-      <li><b>Handles and lids.</b> Mugs need a handle-aware pad pattern, or a v2 with vision-guided gripping. Lidded cups should be split before they go in.</li>
-      <li><b>Prove the kill.</b> Test with biological indicators, and map UV shadow zones at the three gripper tips.</li>
+      <li><b>Swing and gripper clearance.</b> The arm passes near the open carrier tips. Check the envelope in CAD, and consider a short dwell with the tips opened only after the arm is below them.</li>
+      <li><b>Handles and lids.</b> Mugs need a handle-aware pad pattern, or a v2 with vision-guided gripping.</li>
+      <li><b>Prove the kill.</b> Test with biological indicators, map UV shadows at the three gripper tips, and confirm the UV dose with a radiometer.</li>
       <li><b>Scale and condensate.</b> Hard water will foul the steam generator and nozzles: add a softener and a descale routine.</li>
-      <li><b>Cheapest next build.</b> A bench rig with just a wash lance, steam chamber and dry station on a manual slide, to confirm the 12 s times before building the tunnel.</li>
+      <li><b>Power and heat.</b> About 18 kW installed is a lot for a café. A drain heat-exchanger on the rinse feed and a slower takt (20–30 s) would cut both.</li>
+      <li><b>Cheapest next build.</b> A bench rig with one lance on a pneumatic slide, a wash pump, a steam chamber and a dry nozzle, to confirm the 9 s stage times before building the tunnel.</li>
       <li><b>Footprint.</b> A folded U-shape (return leg alongside the wash leg) would roughly halve the length.</li>
     </ul>
   </div>
 </section>
-<footer>Concept animation. Process numbers are design starting points to be validated on a prototype, not certified performance.</footer>
+<footer>Concept animation. Process numbers are design starting points to be validated on a prototype, not certified performance. Component classes are examples, not product endorsements.</footer>
 </div>
 
 <script>
@@ -253,10 +362,13 @@ const PITCH=160,X0=150,NCAR=16,LOOP=NCAR*PITCH,FWD=7*PITCH;
 const RAD=(LOOP-2*FWD)/(2*Math.PI);
 const Px=j=>X0+PITCH*j;
 const yF=276,yR=yF-2*RAD,yC=yF+102,FLOOR=556,PADY=498;
-const REST_TIP=508,WORK_TIP=354,REST_FL=486,WORK_FL=322;
-const MOVE=0.18;           // fraction of a cycle spent indexing
-const CYCLE_SEC=5;          // animation seconds per takt at 1x (real takt = 12 s)
-const REAL_TAKT=12;
+const REST_TIP=476,WORK_TIP=354,BEAM_OFF=224,ROD_BASE=744;
+const PIV_Y=468,ZL=60,PIVX_IN=230,PIVX_OUT=1510;
+const AR=Math.hypot(80,30);
+const ANG0_IN=Math.atan2(30,-80),ANG0_OUT=Math.atan2(-30,-80)+2*Math.PI;
+const MOVE=0.18;
+const CYCLE_SEC=5;      // animation seconds per takt at 1x
+const REAL_TAKT=15;     // real seconds per takt
 
 const ST=[
  {short:'INTAKE',tag:'detect · orient',col:'#7fb4ff'},
@@ -272,44 +384,44 @@ const ST=[
 ];
 const STAGES=[
  {name:'Intake & detect',head:'Drop it in, any way up.',
-  what:'A proximity sensor lifts the flap. The cup falls past soft silicone fingers and slides onto a self-centering V-trough, ending up lying on its side, so it does not matter which way up it was dropped. A laser line and time-of-flight sensor read diameter and height and find the open end. A load cell and camera reject full cups, lids and anything that is not a cup.',
-  handle:'V-trough with two idler rollers, a drip tray below, sensors on the wall. Accepts Ø 65–95 mm, height 90–140 mm.',
+  what:'A proximity sensor opens the flap. The cup falls past soft silicone fingers and lands on two idler rollers, lying on its side, so it does not matter which way up it was dropped. A line laser and time-of-flight sensor read diameter and height and find the open end; a load cell and camera reject full cups, lids and non-cups.',
+  handle:'Flap actuator, two idler rollers, drip tray, laser line + ToF + camera, load cell. Accepts Ø 65–95 mm, height 90–130 mm. One cup at a time: the flap locks while the arm is busy.',
   params:['< 1 s to detect','Ø 65–95 mm','reject flap']},
- {name:'Flip & drain',head:'The wrist turns the mouth down, whichever way it came in.',
-  what:'Two compliant pads clamp the cup mid-body. A servo wrist lifts it and turns it 90° one way or the other, chosen from the scan, so the open end faces down. Leftover tea, coffee or juice pours into the funnel and sediment trap. The overhead carrier’s gripper then closes on the base end of the cup.',
-  handle:'Hand-over from wrist to carrier. The carrier’s three silicone tips are spring-closed and opened by a cam, so there are no wires or air lines on the moving carriers.',
-  params:['≈ 12 s','gravity drain','3-point grip']},
+ {name:'Flip & drain',head:'A servo arm swings the cup over and into the gripper.',
+  what:'Two pneumatic pads clamp the cup mid-body. A servo shoulder swings a rigid arm 180° over the top while a wrist servo adds ±90° (direction chosen from the scan), so the open end ends facing down. Leftover drink pours out on the way. A Z-slide then lifts the cup 60 mm up into the open carrier gripper, which closes on the base end.',
+  handle:'Servo shoulder (M2), wrist servo (M3), parallel gripper (P1), Z-slide Ø25 × 60 (P2), release plunger (P5). The gripper’s three silicone tips are spring-closed, so nothing electric rides on the chain.',
+  params:['arc ≈ 3 s','≈ 15 N per tip','gravity drain']},
  {name:'Pre-rinse',head:'Warm rinse takes off the loose residue.',
-  what:'The carrier indexes 160 mm and stops. A lance rises into the inverted cup while two flank bars rise either side. Warm recirculated water, cascaded back from later stages, strips loose residue so the detergent is not wasted on it.',
-  handle:'Servo slides lift the lance and flank bars in about a second and retract them before the next index. Strip curtains keep each chamber’s spray to itself.',
-  params:['40 °C','≈ 3 bar','12 s']},
+  what:'The chain indexes 160 mm and stops. One guided cylinder raises all six lances together, so a lance rises into the inverted cup. Warm recirculated water, cascaded back from later stages, strips loose residue while fixed wall nozzles hit the outside, so the detergent is not wasted on it.',
+  handle:'Index servo gearmotor (M1), lift cylinder Ø50 (P3), 0.37 kW pre-rinse pump (W2) at ≈ 3 bar, solenoid valve. Strip curtains keep each chamber’s spray to itself.',
+  params:['40 °C','≈ 3 bar · 10 L/min','≈ 9 s']},
  {name:'Wash I',head:'Detergent wash, first pass.',
-  what:'A rotating spray head inside the cup and angled nozzles outside hit every surface with 60 °C food-safe alkaline detergent from the heated wash tank. Cleaning is time + temperature + chemistry + mechanical action; these two stages supply all four.',
-  handle:'The rotating head turns on water pressure alone. The rim is fully exposed because the grip is on the base end.',
-  params:['60 °C','4–5 bar','detergent dosed to spec']},
+  what:'A rotating spray head inside the cup and wall nozzles outside hit every surface with 60 °C food-safe alkaline detergent from the heated tank. Cleaning is time + temperature + chemistry + mechanical action; these two stages supply all four.',
+  handle:'0.75 kW multistage pump (W1), 4.5 kW tank heater (H1), detergent dosing pump. The rotating head turns on water pressure alone. The rim is fully exposed because the grip is on the base end.',
+  params:['60 °C','4–5 bar · ≈ 14 L/min','≈ 9 s']},
  {name:'Wash II',head:'Second pass, new angles.',
-  what:'Same wash liquor, nozzles at different angles, for another 12 s, giving 24 s of wash in total. Conductivity and turbidity probes in the wash tank decide when to dump and refresh it.',
-  handle:'All carriers index together, so every cup spends exactly the same time at every stage. That keeps the timing simple and repeatable.',
-  params:['60 °C','4–5 bar','24 s total wash']},
+  what:'Same wash liquor, nozzles at different angles, for another 9 s: 18 s of wash in total. Conductivity and turbidity probes in the wash tank decide when to dump and refresh it.',
+  handle:'Same pump and tank. All carriers index together, so every cup spends exactly the same time at every stage.',
+  params:['60 °C','4–5 bar · ≈ 14 L/min','18 s total wash']},
  {name:'Hot rinse',head:'Hot fresh-water rinse.',
-  what:'Fresh mains water boosted to 82 °C flushes off the detergent, and a conductivity probe checks the rinse. The overflow cascades backwards (hot rinse to wash to pre-rinse to drain), so heat and most of the water are used three times.',
-  handle:'Same lance set, but clean water only: no recirculation at this stage.',
-  params:['82 °C','≈ 0.25 L per cup (est.)','12 s']},
+  what:'A pulse of fresh water at 82 °C (about 4 L/min for about 4 s, ≈ 0.27 L) flushes off the detergent, and a conductivity probe checks the rinse. The overflow cascades backwards (hot rinse to wash to pre-rinse to drain), so heat and most of the water are used three times.',
+  handle:'10 L insulated boiler with a 6 kW element (H2), booster pump, solenoid valve, flow meter, conductivity probe.',
+  params:['82 °C','≈ 0.27 L per cup (est.)','≈ 9 s']},
  {name:'Steam sanitize',head:'Steam does the sanitizing.',
-  what:'The chamber fills with low-pressure saturated steam through the lance and flank manifolds. It condenses on every surface, including inside the base, and delivers heat fast. The target is a cup surface of ≥ 90 °C held long enough for a ≥ 5-log reduction. Condensate runs to the drain.',
-  handle:'Steam is kept below 0.5 bar to stay clear of pressure-vessel rules (check local regulations). Strip curtains and a vent to a condenser keep steam from leaking out.',
-  params:['≈ 100 °C','< 0.5 bar','12 s']},
+  what:'The chamber fills with low-pressure saturated steam through the lance. It condenses on every surface, including inside the base, and delivers heat fast. The target is a cup surface of ≥ 90 °C held long enough for a ≥ 5-log reduction. Condensate runs to the drain.',
+  handle:'2 kW electric steam generator (H3), safety valve and pressure switch, steam solenoid. Steam stays below 0.5 bar to stay clear of pressure-vessel rules (check local regulations). Strip curtains and a vent to a condenser keep steam in.',
+  params:['≈ 100 °C','< 0.5 bar','≈ 9 s']},
  {name:'HEPA dry',head:'Hot-air dry, then cool-down.',
-  what:'Mouth-down, so most water sheds by gravity. HEPA H13 filtered air at about 70 °C blows from the flank knives and the lance until the surfaces are dry. The last third of the stage switches to cool air so the cup is safe to touch.',
-  handle:'The lance blows up into the cup and the flank knives sweep the outside. The stage must end bone dry, because a damp cup regrows bacteria.',
-  params:['70 °C → ambient','H13 HEPA','12 s']},
+  what:'Mouth-down, so most water sheds by gravity. HEPA H13 filtered air at about 70 °C blows from wall knives outside and the lance inside until the surfaces are dry. The last third of the stage switches to cool air so the cup is safe to touch.',
+  handle:'0.4 kW blower, 2.5 kW heater (H4), H13 HEPA filter, bypass damper for the cool-air phase, about 120 m³/h. The stage must end bone dry, because a damp cup regrows bacteria.',
+  params:['70 °C → ambient','H13 HEPA','≈ 9 s']},
  {name:'UV-C & hand-off',head:'UV-C finish, then the hand-off.',
-  what:'254 nm tubes outside and a UV-C LED head inside give a final dose, with a target of ≥ 40 mJ/cm² on every surface (to be verified with a radiometer and biological indicators). UV is interlocked off whenever a door opens. Then the output wrist clamps the cup, the carrier lets go, and the wrist swings it upright.',
-  handle:'The output wrist mirrors the intake wrist. Its pads get a UV dose each cycle and only ever touch a cup that is already clean.',
+  what:'254 nm lamps on the walls and a UV-C LED head inside give a final dose, with a target of ≥ 40 mJ/cm² on every surface (to be verified with a radiometer and biological indicators). UV is interlocked off whenever a door opens. The UV head retracts first, then the output arm rises, grips the cup, a plunger releases the carrier, and the arm lowers and swings the cup upright.',
+  handle:'UV lamps and ballasts (U1), own UV-head cylinder (P4), output servo (M4), pad gripper (P1), Z-slide (P2), release plunger (P5), UV photodiode to check output.',
   params:['254 nm','≥ 40 mJ/cm² target','interlocked']},
  {name:'Pick up',head:'Clean, dry, upright, ready.',
   what:'The cup sits on a stainless pad behind a UV-blocking window, under a HEPA air curtain. When a hand approaches, the door opens and the LED goes green. The surface temperature target is ≤ 50 °C. The next cup is already in the line.',
-  handle:'The cup stands upright on the pad. Nothing touches its rim or inside.',
+  handle:'Proximity sensor, door actuator and interlock, LED, small fan for the air curtain. The cup stands upright: nothing touches its rim or inside.',
   params:['≤ 50 °C','upright','HEPA air curtain']}
 ];
 const BEV=[{n:'tea',c:'#c98a3a'},{n:'coffee',c:'#6b4328'},{n:'juice',c:'#f08a24'},{n:'water',c:'#8ecbf0'}];
@@ -321,6 +433,7 @@ const Mof=tau=>{const c=Math.floor(tau),f=tau-c;return c+ease(f/MOVE);};
 const spawns=k=>k>=0&&(state.mode==='line'||k%10===0);
 const dirR=k=>[1,0,1,1,0,1,0,1][((k%8)+8)%8]===1;
 const landAng=k=>dirR(k)?90:270;
+const wristOf=k=>dirR(k)?-90:90;
 const startAng=k=>dirR(k)?[10,140,50,120][((k%4)+4)%4]:[350,220,310,250][((k%4)+4)%4];
 
 function loopPos(s){
@@ -331,25 +444,60 @@ function loopPos(s){
   if(s<2*FWD+Math.PI*RAD){const d=s-FWD-Math.PI*RAD;return{x:x8-d,y:yR};}
   const f=(s-2*FWD-Math.PI*RAD)/RAD;return{x:x1-RAD*Math.sin(f),y:yF-RAD-RAD*Math.cos(f)};
 }
-function camOpen(s){
-  const o1=sstep(1090,1120,s)*(1-sstep(1230,1260,s));
-  let o2=0;
-  if(s<1200)o2=1-sstep(40,80,s);else if(s>2300)o2=sstep(2380,2400,s);
-  return Math.max(o1,o2);
+/* rigid arm: pivot rides a Z-slide, cup centre sits R from the pivot */
+function armXY(pivx,ang0,a,z){
+  const py=PIV_Y-ZL*z,ang=ang0+Math.PI*a;
+  return{px:pivx,py,x:pivx+AR*Math.cos(ang),y:py+AR*Math.sin(ang)};
+}
+/* intake arm sequence, u = local cup time in cycles */
+function inSeq(u){
+  if(u<1.17)return{a:0,z:0,open:1};
+  if(u<1.22)return{a:0,z:0,open:1-(u-1.17)/0.05};
+  if(u<1.44)return{a:ease((u-1.22)/0.22),z:0,open:0};
+  if(u<1.52)return{a:1,z:ease((u-1.44)/0.08),open:0};
+  if(u<1.58)return{a:1,z:1,open:0};
+  if(u<1.63)return{a:1,z:1,open:(u-1.58)/0.05};
+  if(u<1.68)return{a:1,z:1-ease((u-1.63)/0.05),open:1};
+  if(u<1.86)return{a:1-ease((u-1.68)/0.18),z:0,open:1};
+  return{a:0,z:0,open:1};
+}
+/* output arm sequence, u in [8.45, 9.45) */
+function outSeq(u){
+  if(u<8.55)return{a:0,z:1,open:1};
+  if(u<8.62)return{a:0,z:1,open:1-(u-8.55)/0.07};
+  if(u<8.68)return{a:0,z:1,open:0};
+  if(u<8.76)return{a:0,z:1-ease((u-8.68)/0.08),open:0};
+  if(u<8.98)return{a:ease((u-8.76)/0.22),z:0,open:0};
+  if(u<9.04)return{a:1,z:0,open:(u-8.98)/0.06};
+  if(u<9.26)return{a:1-ease((u-9.04)/0.22),z:0,open:1};
+  if(u<9.38)return{a:0,z:ease((u-9.26)/0.12),open:1};
+  return{a:0,z:1,open:1};
+}
+/* carrier gripper opening for the cup it holds (null = leave it closed) */
+function holdOf(u){
+  if(u<1.18)return null;
+  if(u<1.26)return(u-1.18)/0.08;
+  if(u<1.52)return 1;
+  if(u<1.58)return 1-(u-1.52)/0.06;
+  if(u<8.62)return 0;
+  if(u<8.68)return(u-8.62)/0.06;
+  if(u<8.90)return 1;
+  if(u<8.98)return 1-(u-8.90)/0.08;
+  return null;
 }
 /* pose of cup k at local time u (cycles since its slot index) */
 function cupPose(k,u){
-  const tau=k+u,tl=landAng(k);
+  const tau=k+u,tl=landAng(k),wr=wristOf(k);
   let x,y,th,op=1,onCar=false;
-  if(u<0.82){
-    const p=clamp((u-0.55)/0.27);
+  if(u<0.90){
+    const p=clamp((u-0.62)/0.28);
     th=lerp(startAng(k),tl,ease(p));
     if(p<0.5){const q=p/0.5;x=140;y=lerp(40,300,q*q);}
     else{const q=(p-0.5)/0.5;x=lerp(140,150,ease(q));y=lerp(300,PADY,Math.pow(q,1.4));}
-  }else if(u<1.2){x=150;y=PADY;th=tl;}
-  else if(u<1.5){const e=ease((u-1.2)/0.3);x=lerp(150,Px(1),e);y=lerp(PADY,yC,e)-70*Math.sin(Math.PI*e);th=lerp(tl,180,e);}
-  else if(u<8.66){const s=PITCH*(Mof(tau)-k-2),pp=loopPos(s);x=pp.x;y=pp.y+102;th=180;onCar=true;}
-  else if(u<8.92){const e=ease((u-8.66)/0.26);x=lerp(Px(8),Px(9),e);y=lerp(yC,PADY,e)-70*Math.sin(Math.PI*e);th=lerp(180,360,e);}
+  }else if(u<1.22){x=150;y=PADY;th=tl;}
+  else if(u<1.52){const s=inSeq(u),q=armXY(PIVX_IN,ANG0_IN,s.a,s.z);x=q.x;y=q.y;th=tl+(180+wr)*s.a;}
+  else if(u<8.68){const s=PITCH*(Mof(tau)-k-2),pp=loopPos(s);x=pp.x;y=pp.y+102;th=180;onCar=true;}
+  else if(u<8.98){const s=outSeq(u),q=armXY(PIVX_OUT,ANG0_OUT,s.a,s.z);x=q.x;y=q.y;th=180+180*s.a;}
   else{
     x=Px(9);y=PADY;th=360;
     const l=ease((u-9.35)/0.25);y-=46*l;op=1-l;
@@ -361,37 +509,33 @@ const MICRO=[[0,6],[2.3,6],[2.9,5],[3.3,5],[3.9,3.8],[4.3,3.8],[4.9,2.8],[5.3,2.
 const WET=[[0,0],[2.3,0],[2.5,1],[7.3,1],[7.9,0]];
 const TEMP=[[0,22],[2.3,24],[2.9,40],[3.3,40],[3.9,60],[4.9,62],[5.3,60],[5.9,82],[6.3,80],[6.9,100],[7.3,96],[7.62,74],[7.9,52],[8.55,46],[9.4,40],[10,38]];
 const stageLevel=(j,u)=>j===8?sstep(8.21,8.27,u)*(1-sstep(8.50,8.55,u)):sstep(j+.27,j+.34,u)*(1-sstep(j+.86,j+.92,u));
-const lanceLift=(j,u)=>j===8?sstep(8.20,8.28,u)*(1-sstep(8.50,8.58,u)):sstep(j+.20,j+.30,u)*(1-sstep(j+.90,j+.98,u));
+const commonLift=p=>sstep(0.20,0.30,p)*(1-sstep(0.90,0.98,p));
+const uvLift=u=>sstep(8.20,8.28,u)*(1-sstep(8.50,8.58,u));
 
 function armInPose(tau){
-  const kA=Math.floor(tau-1.0),u=tau-kA,has=spawns(kA),tlN=landAng(kA+1);
-  if(!has)return{x:150,y:PADY,th:tlN,open:1};
-  const tlA=landAng(kA);let a=0,th=tlA,open=1;
-  if(u<1.14){}
-  else if(u<1.2){open=1-(u-1.14)/0.06;}
-  else if(u<1.5){a=ease((u-1.2)/0.3);th=lerp(tlA,180,a);open=0;}
-  else if(u<1.58){a=1;th=180;open=(u-1.5)/0.08;}
-  else if(u<1.82){const e=ease((u-1.58)/0.24);a=1-e;th=lerp(180,tlN,e);}
-  else{th=tlN;}
-  return{x:lerp(150,Px(1),a),y:lerp(PADY,yC,a)-70*Math.sin(Math.PI*a),th,open};
+  const kA=Math.floor(tau-1),u=tau-kA,has=spawns(kA),nxt=landAng(kA+1),nw=wristOf(kA+1);
+  let s,th;
+  if(!has){s={a:0,z:0,open:1};th=nxt;}
+  else{
+    s=inSeq(u);
+    th=u<1.68?landAng(kA)+(180+wristOf(kA))*s.a:nxt+(180+nw)*s.a;
+  }
+  const q=armXY(PIVX_IN,ANG0_IN,s.a,s.z);
+  return{x:q.x,y:q.y,px:q.px,py:q.py,th,open:s.open};
 }
 function armOutPose(tau){
   const kA=Math.floor(tau-8.45),u=tau-kA;
-  if(!spawns(kA))return{x:Px(8),y:yC,th:180,open:1};
-  let a=0,open=1;
-  if(u<8.55){}
-  else if(u<8.62){open=1-(u-8.55)/0.07;}
-  else if(u<8.66){open=0;}
-  else if(u<8.92){a=ease((u-8.66)/0.26);open=0;}
-  else if(u<8.98){a=1;open=(u-8.92)/0.06;}
-  else if(u<9.26){a=1-ease((u-8.98)/0.28);}
-  return{x:lerp(Px(8),Px(9),a),y:lerp(yC,PADY,a)-70*Math.sin(Math.PI*a),th:180+180*a,open};
+  const s=spawns(kA)?outSeq(u):{a:0,z:1,open:1};
+  const q=armXY(PIVX_OUT,ANG0_OUT,s.a,s.z);
+  return{x:q.x,y:q.y,px:q.px,py:q.py,th:180+180*s.a,open:s.open};
 }
 
 /* ================= static scene ================= */
 const svg=$('scene');
 const hwOut=ly=>42-10*(ly+58)/116;
 const hwIn=ly=>38-10*(ly+58)/110;
+const NDROP=26;
+const PLUG1=Px(1),PLUG8=Px(8);
 
 function buildStatic(){
   const defs=`<defs>
@@ -416,72 +560,105 @@ function buildStatic(){
       <rect x="${x-80}" y="6" width="160" height="90" fill="transparent"/></g>
       <line x1="${x}" y1="92" x2="${x}" y2="110" stroke="${s.col}" stroke-opacity=".5"/>`;
   }
-  /* number badges */
   const badge=(n,x,y)=>`<g><circle cx="${x}" cy="${y}" r="11" fill="#0b121a" stroke="#e8eff7" stroke-width="1.5"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#e8eff7">${n}</text></g>`;
-  lab+=badge(1,222,150)+badge(2,80,452)+badge(3,256,486)+badge(4,Px(4)+42,258)+badge(5,Px(3)-34,532)+badge(6,1528,468)+badge(7,905,206);
+  lab+=badge(1,222,150)+badge(2,80,452)+badge(3,262,420)+badge(4,Px(4)+42,258)+badge(5,Px(3)-34,532)+badge(6,1546,420)+badge(7,905,206)+badge(8,900,640)+badge(9,1560,176);
   $('gLab').innerHTML=lab;
 
-  /* ---- back: housing, plenum, chambers ---- */
-  let b=`<rect x="50" y="112" width="1622" height="612" rx="20" fill="url(#gHous)" stroke="#34495f" stroke-width="2"/>
-  <rect x="110" y="724" width="120" height="30" rx="4" fill="#0a1017"/><rect x="1490" y="724" width="120" height="30" rx="4" fill="#0a1017"/>
-  <rect x="256" y="128" width="1240" height="120" rx="10" fill="#0d1620" stroke="#24364a"/>
-  <text x="276" y="150" font-size="13" fill="#8aa0b6" letter-spacing=".05em">CARRIER RETURN LOOP · empty grippers pass a steam jet and UV-C lamp</text>`;
+  /* ---- back: housing, plenum, chambers, wall nozzles ---- */
+  let b=`<rect x="50" y="112" width="1622" height="780" rx="20" fill="url(#gHous)" stroke="#34495f" stroke-width="2"/>
+  <rect x="110" y="892" width="120" height="30" rx="4" fill="#0a1017"/><rect x="1490" y="892" width="120" height="30" rx="4" fill="#0a1017"/>
+  <rect x="226" y="128" width="1414" height="120" rx="10" fill="#0d1620" stroke="#24364a"/>
+  <text x="300" y="150" font-size="13" fill="#8aa0b6" letter-spacing=".05em">CARRIER RETURN LOOP · empty grippers pass a steam jet and UV-C lamp</text>`;
   const chambers=[[0,62,166],[1,Px(1)-78,156],[2,Px(2)-78,156],[3,Px(3)-78,156],[4,Px(4)-78,156],[5,Px(5)-78,156],[6,Px(6)-78,156],[7,Px(7)-78,156],[8,Px(8)-78,156],[9,1512,156]];
   chambers.forEach(([j,x,w])=>{
     b+=`<rect x="${x}" y="252" width="${w}" height="304" fill="url(#gCh)" stroke="#2a3d52"/>
         <rect x="${x}" y="252" width="${w}" height="5" fill="${ST[j].col}" opacity=".85"/>`;
   });
+  /* wall nozzle manifolds (out of plane, behind the cup) */
+  for(let j=2;j<=7;j++){const x=Px(j),c=ST[j].col;
+    b+=`<rect x="${x-66}" y="296" width="5" height="150" rx="2" fill="#3a4c60"/><rect x="${x+61}" y="296" width="5" height="150" rx="2" fill="#3a4c60"/>`;
+    [336,366,396,426].forEach(yy=>{b+=`<circle cx="${x-63.5}" cy="${yy}" r="3" fill="${c}"/><circle cx="${x+63.5}" cy="${yy}" r="3" fill="${c}"/>`;});
+  }
+  b+=`<rect id="uvL" x="${Px(8)-70}" y="296" width="9" height="150" rx="4.5" fill="#3b3166"/><rect id="uvR" x="${Px(8)+61}" y="296" width="9" height="150" rx="4.5" fill="#3b3166"/>`;
   /* hopper / intake */
   b+=`<rect x="80" y="112" width="120" height="140" fill="#0f1822" stroke="#2a3d52"/>
   <path d="M84 188 L112 198 L112 205 L84 196Z M196 188 L168 198 L168 205 L196 196Z" fill="#4a647f"/>
   <text x="140" y="178" text-anchor="middle" font-size="12" fill="#8aa0b6">soft-catch</text>
-  <rect x="64" y="404" width="30" height="38" rx="5" fill="#3a4c60" stroke="#52687f"/><circle id="lens" cx="79" cy="423" r="4.5" fill="#ff5d73" class="pulse"/>
+  <rect x="64" y="404" width="30" height="38" rx="5" fill="#3a4c60" stroke="#52687f"/><circle cx="79" cy="423" r="4.5" fill="#ff5d73" class="pulse"/>
+  <rect x="64" y="448" width="12" height="12" rx="2" fill="#ffd24d"/>
   <rect x="96" y="548" width="108" height="8" rx="2" fill="#4a647f"/>
   <circle cx="108" cy="548" r="8" fill="#6f8399" stroke="#1e2b39"/><circle cx="192" cy="548" r="8" fill="#6f8399" stroke="#1e2b39"/>
-  <rect x="216" y="520" width="28" height="36" rx="4" fill="#3a4c60" stroke="#52687f"/>
-  <rect x="1496" y="520" width="28" height="36" rx="4" fill="#3a4c60" stroke="#52687f"/>`;
-  /* intake flap */
-  b+=`<g id="flap"><rect x="0" y="-6" width="116" height="7" rx="2" fill="#6f8399"/></g>`;
-  /* self-clean device */
+  <rect x="84" y="540" width="14" height="8" rx="2" fill="#ffd24d"/>`;
+  b+=`<g id="flap"><rect x="0" y="-6" width="116" height="7" rx="2" fill="#6f8399"/></g><rect x="52" y="104" width="26" height="14" rx="3" fill="#8be28b"/>`;
+  /* arm pedestals: Z-slide cylinders */
+  [PIVX_IN,PIVX_OUT].forEach(px=>{b+=`<rect x="${px-9}" y="392" width="18" height="164" rx="3" fill="#8be28b" opacity=".85" stroke="#1e2b39"/><rect x="${px-3}" y="400" width="6" height="148" fill="#5a8a5a" opacity=".6"/>`;});
+  /* carrier self-clean device */
   b+=`<rect x="826" y="238" width="22" height="8" rx="2" fill="#8aa0b6"/><path d="M830 238 L844 238 L840 230 L834 230Z" fill="#e5ecf3"/>
   <rect x="868" y="240" width="64" height="6" rx="3" fill="#d2b8ff" filter="url(#fGlow)" class="pulse"/>`;
+  /* sensors: carrier-position flags */
+  for(let j=1;j<=8;j++)b+=`<rect x="${Px(j)-48}" y="262" width="7" height="7" rx="1.5" fill="#ffd24d"/>`;
+  /* release plunger cylinders at P1 and P8 */
+  [PLUG1,PLUG8].forEach(x=>{b+=`<rect x="${x-9}" y="252" width="18" height="14" rx="2" fill="#8be28b" stroke="#1e2b39"/>`;});
   $('gBack').innerHTML=b;
 
-  /* ---- cabinet ---- */
-  let c=`<rect x="62" y="580" width="1606" height="136" rx="10" fill="#0d1620" stroke="#24364a"/>`;
+  /* ---- plinth / lift zone ---- */
+  let c=`<rect x="62" y="570" width="1606" height="152" rx="8" fill="#0b131c" stroke="#1d2c3c"/>
+  <rect x="62" y="728" width="1606" height="156" rx="10" fill="#0d1620" stroke="#24364a"/>
+  <text x="400" y="742" font-size="12.5" fill="#8aa0b6">common lift frame: one guided cylinder raises all six lances together (stroke 122 mm)</text>`;
+  /* guide shafts */
+  [408,1332].forEach(x=>{c+=`<rect x="${x-3}" y="572" width="6" height="150" fill="#8aa0b6"/>`;});
+  const pump=(x,y)=>`<rect x="${x-34}" y="${y-8}" width="20" height="16" rx="3" fill="#5b8cff"/><circle cx="${x}" cy="${y}" r="12" fill="#13202d" stroke="#e8eff7"/><path d="M${x-4} ${y-6} L${x+7} ${y} L${x-4} ${y+6}Z" fill="#e8eff7"/>`;
+  const heater=(x,y,w)=>{let p=`M${x} ${y}`;const n=7,dx=w/n;for(let i=0;i<n;i++)p+=` l${dx/2} ${i%2?10:-10} l${dx/2} ${i%2?-10:10}`;return`<rect x="${x-4}" y="${y-14}" width="${w+8}" height="28" rx="4" fill="none" stroke="#ff6a3d" stroke-opacity=".5"/><path d="${p.replace(/ l/g,' l')}" fill="none" stroke="#ff6a3d" stroke-width="2.5"/>`;};
   const boxes=[
-   [70,158,'PLC · HMI','E-stop · safety relay','#7fb4ff',0],
-   [240,140,'Drain · sump','air gap to sewer','#b4c2d1',0],
-   [392,148,'Pre-rinse tank','40 °C · recirculated','#52c7f0',1],
-   [552,308,'Wash tank · 60 °C','heater · detergent doser · filter','#30d9a6',1],
-   [872,148,'Hot-rinse tank','82 °C · fresh water','#ff8f5a',1],
-   [1032,148,'Steam generator','< 0.5 bar','#e5ecf3',1],
-   [1192,148,'Blower · heater','HEPA H13 · cool air','#ffc94d',0],
-   [1352,148,'UV-C drivers','door interlock','#b48cff',0],
-   [1512,150,'Pick-up logic','sensor · LED · door','#6ee7a1',0]];
+   [70,158,'PLC + drives','drives · HMI · safety','#7fb4ff',0],
+   [240,140,'Drain sump','pump · sediment trap','#b4c2d1',0],
+   [392,148,'Pre-rinse tank','40 °C · 0.37 kW pump','#52c7f0',1],
+   [552,296,'Wash tank · 60 L · 60 °C','4.5 kW heater · 0.75 kW pump · doser','#30d9a6',1],
+   [894,128,'Rinse boiler','10 L · 6 kW','#ff8f5a',1],
+   [1034,148,'Steam generator','2 kW · < 0.5 bar','#e5ecf3',1],
+   [1194,148,'Blower + heater','2.5 kW · HEPA H13','#ffc94d',0],
+   [1346,60,'Air','6 bar','#8be28b',0],
+   [1452,108,'UV-C drivers','ballasts','#b48cff',0],
+   [1566,96,'Pick-up I/O','sensor · LED','#6ee7a1',0]];
   boxes.forEach(([x,w,t,s,col,liq])=>{
-    c+=`<rect x="${x}" y="596" width="${w}" height="80" rx="8" fill="#13202d" stroke="${col}" stroke-opacity=".6"/>
-    ${liq?`<rect x="${x+5}" y="648" width="${w-10}" height="22" rx="4" fill="${col}" opacity=".25"/><path d="M${x+5} 648 q${(w-10)/8} -4 ${(w-10)/4} 0 t${(w-10)/4} 0 t${(w-10)/4} 0 t${(w-10)/4} 0" stroke="${col}" fill="none" opacity=".7"/>`:''}
-    <text x="${x+10}" y="618" font-size="14" font-weight="700" fill="#e8eff7">${t}</text>
-    <text x="${x+10}" y="636" font-size="12.5" fill="#a3b5c8">${s}</text>`;
+    c+=`<rect x="${x}" y="748" width="${w}" height="92" rx="8" fill="#13202d" stroke="${col}" stroke-opacity=".6"/>
+    ${liq?`<rect x="${x+5}" y="812" width="${w-10}" height="22" rx="4" fill="${col}" opacity=".22"/>`:''}
+    <text x="${x+10}" y="770" font-size="14" font-weight="700" fill="#e8eff7">${t}</text>
+    <text x="${x+10}" y="788" font-size="12.5" fill="#a3b5c8">${s}</text>`;
   });
-  /* blower fan icon */
-  c+=`<g transform="translate(1316 650)"><circle r="12" fill="none" stroke="#ffc94d" opacity=".6"/><g class="fan"><path d="M0 0 L0 -10 M0 0 L8.7 5 M0 0 L-8.7 5" stroke="#ffc94d" stroke-width="3" stroke-linecap="round"/></g></g>`;
-  /* pipes */
-  for(let j=2;j<=8;j++){const x=Px(j);
-    c+=`<rect x="${x-4}" y="560" width="8" height="38" fill="#2a3b4d"/><line id="pipe${j}" x1="${x}" y1="596" x2="${x}" y2="562" stroke="${ST[j].col}" stroke-width="3" class="flow" opacity="0"/>`;}
-  c+=`<path d="M150 560 V586 H310 V598" stroke="#4a647f" stroke-width="5" fill="none"/><rect x="304" y="560" width="12" height="38" fill="#2a3b4d"/>`;
-  c+=`<path d="M1010 692 H500" stroke="#8aa0b6" stroke-width="1.8" stroke-dasharray="6 5" fill="none" marker-end="url(#arr)"/>
-  <text x="760" y="709" text-anchor="middle" font-size="12.5" fill="#a3b5c8">counter-flow: hot-rinse overflow → wash tank → pre-rinse → drain</text>`;
+  c+=pump(436,812)+pump(600,812)+heater(700,812,90)+pump(940,812)+heater(930,0,0).replace(/.*/,'')+heater(1052,812,100)+heater(1220,812,60);
+  c+=`<path d="M934 812 l8 -8 l8 16 l8 -16 l8 16 l8 -8" fill="none" stroke="#ff6a3d" stroke-width="2.5"/>`;
+  c+=`<g transform="translate(1316 812)"><circle r="12" fill="none" stroke="#ffc94d" opacity=".6"/><g class="fan"><path d="M0 0 L0 -10 M0 0 L8.7 5 M0 0 L-8.7 5" stroke="#ffc94d" stroke-width="3" stroke-linecap="round"/></g></g>`;
+  c+=`<rect x="86" y="800" width="12" height="12" rx="2" fill="#ffd24d"/><rect x="448" y="826" width="10" height="10" rx="2" fill="#ffd24d"/><rect x="820" y="826" width="10" height="10" rx="2" fill="#ffd24d"/>`;
+  /* lift cylinder (centre) and UV cylinder */
+  c+=`<rect x="856" y="${ROD_BASE}" width="28" height="136" rx="4" fill="#8be28b" stroke="#1e2b39"/><text x="870" y="${ROD_BASE+76}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b121a">Ø50</text>
+  <rect x="1418" y="${ROD_BASE}" width="24" height="136" rx="4" fill="#8be28b" stroke="#1e2b39"/><text x="1430" y="${ROD_BASE+76}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b121a">Ø32</text>`;
+  /* drain pipes */
+  c+=`<path d="M150 562 V718 H310" stroke="#4a647f" stroke-width="5" fill="none"/><rect x="304" y="560" width="12" height="190" fill="#2a3b4d"/>`;
+  c+=`<path d="M1010 862 H500" stroke="#8aa0b6" stroke-width="1.8" stroke-dasharray="6 5" fill="none" marker-end="url(#arr)"/>
+  <text x="760" y="878" text-anchor="middle" font-size="12.5" fill="#a3b5c8">counter-flow: hot-rinse overflow → wash tank → pre-rinse → drain</text>`;
   $('gCab').innerHTML=c;
 
-  /* ---- rail & chain ---- */
-  const x1=Px(1),x8=Px(8);
+  /* ---- rail, chain, sprockets, index drive ---- */
+  const x1=Px(1),x8=Px(8),cy=yF-RAD;
   const railD=`M${x1} ${yF} H${x8} A${RAD} ${RAD} 0 0 0 ${x8} ${yR} H${x1} A${RAD} ${RAD} 0 0 0 ${x1} ${yF} Z`;
-  $('gRail').innerHTML=`<path d="${railD}" fill="none" stroke="#516478" stroke-width="6"/><path id="chain" d="${railD}" fill="none" stroke="#a3b5c8" stroke-width="2" stroke-dasharray="9 7"/>`;
+  const spr=(cx,id)=>{let t='';for(let i=0;i<10;i++){const a=i*Math.PI/5;t+=`<circle cx="${(Math.cos(a)*45).toFixed(1)}" cy="${(Math.sin(a)*45).toFixed(1)}" r="5" fill="#5b738c"/>`;}
+    return`<g transform="translate(${cx} ${cy})"><g id="${id}"><circle r="40" fill="#25374a" stroke="#5b738c" stroke-width="2"/>${t}<circle r="8" fill="#8aa0b6"/><path d="M0 -8 V-36" stroke="#5b738c" stroke-width="3"/></g></g>`;};
+  let r=`<path d="${railD}" fill="none" stroke="#516478" stroke-width="6"/><path id="chain" d="${railD}" fill="none" stroke="#a3b5c8" stroke-width="2" stroke-dasharray="9 7"/>`;
+  r+=spr(x1,'sprL')+spr(x8,'sprR');
+  r+=`<line x1="${x8}" y1="${cy}" x2="1494" y2="${cy}" stroke="#8aa0b6" stroke-width="8"/>
+  <rect x="1494" y="${cy-18}" width="24" height="36" rx="3" fill="#8aa0b6"/><rect x="1518" y="${cy-22}" width="62" height="44" rx="6" fill="#5b8cff" stroke="#1e2b39"/>
+  <text x="1549" y="${cy+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">M1</text>
+  <text x="1494" y="${cy-30}" font-size="12.5" fill="#a3b5c8">servo gearmotor 1:30 + brake</text>
+  <path d="M232 ${cy} l5 -8 l5 16 l5 -16 l5 16 l5 -16 l5 8" fill="none" stroke="#a3b5c8" stroke-width="2"/><line x1="${x1}" y1="${cy}" x2="232" y2="${cy}" stroke="#8aa0b6" stroke-width="3"/>
+  <text x="232" y="${cy+26}" font-size="12.5" fill="#a3b5c8">spring tensioner</text>`;
+  $('gRail').innerHTML=r;
 
-  /* ---- lances (stations 2..8) ---- */
+  /* ---- lances (stations 2..8), hoses, beam, rods ---- */
   let L='';
+  for(let j=2;j<=7;j++)L+=`<path id="hose${j}" d="M${Px(j)} 748 L${Px(j)} 712" fill="none" stroke="${ST[j].col}" stroke-width="4.5" stroke-opacity=".75"/>`;
+  L+=`<rect id="rodC" x="866" y="712" width="8" height="40" fill="#cfd9e4"/><rect id="rod8" x="1426" y="500" width="8" height="244" fill="#cfd9e4"/>`;
+  L+=`<g id="beamG" transform="translate(0 700)"><rect x="396" y="0" width="948" height="12" rx="3" fill="#6f8399" stroke="#1e2b39"/><rect x="396" y="-4" width="26" height="20" rx="3" fill="#aab9c8"/><rect x="1318" y="-4" width="26" height="20" rx="3" fill="#aab9c8"/><rect x="858" y="-3" width="24" height="18" rx="3" fill="#8be28b"/></g>`;
   for(let j=2;j<=8;j++){const x=Px(j),col=ST[j].col;
     let head='';
     if(j===2||j===5)head=`<path d="M-13 10 L-7 0 L7 0 L13 10Z" fill="${col}"/><circle cx="-3" cy="3" r="1.2" fill="#0b121a"/><circle cx="3" cy="3" r="1.2" fill="#0b121a"/>`;
@@ -489,16 +666,8 @@ function buildStatic(){
     else if(j===6)head=`<path d="M-15 9 Q-15 0 0 0 Q15 0 15 9Z" fill="#dfe8f1"/><path d="M-8 6 H8" stroke="#8aa0b6"/>`;
     else if(j===7)head=`<rect x="-15" y="1" width="30" height="9" rx="3" fill="${col}"/>`;
     else head=`<rect x="-15" y="0" width="30" height="10" rx="3" fill="#6e4fd0"/><circle id="led1" cx="-8" cy="5" r="2.4" fill="#efe3ff"/><circle id="led2" cx="0" cy="5" r="2.4" fill="#efe3ff"/><circle id="led3" cx="8" cy="5" r="2.4" fill="#efe3ff"/>`;
-    const tube=j===8;
-    let noz='';
-    [14,44,74,104].forEach(o=>{ if(!tube) noz+=`<rect x="-62" y="${o-1.5}" width="9" height="3" fill="${col}"/><rect x="53" y="${o-1.5}" width="9" height="3" fill="${col}"/>`; });
-    L+=`<g transform="translate(${x} 0)">
-      <rect id="shaft${j}" x="-3.5" y="${REST_TIP+10}" width="7" height="${606-REST_TIP-10}" fill="#8aa0b6"/>
-      <g id="head${j}" transform="translate(0 ${REST_TIP})">${head}</g>
-      <g id="fl${j}" transform="translate(0 ${REST_FL})">
-        <rect id="flL${j}" x="${tube?-68:-66}" y="0" width="${tube?10:6}" height="${FLOOR-REST_FL}" rx="${tube?5:2}" fill="${tube?'#5a4a8c':'#8aa0b6'}"/>
-        <rect id="flR${j}" x="${tube?58:60}" y="0" width="${tube?10:6}" height="${FLOOR-REST_FL}" rx="${tube?5:2}" fill="${tube?'#5a4a8c':'#8aa0b6'}"/>
-        ${noz}</g></g>`;
+    const shaft=j===8?`<rect id="shaft8" x="-3.5" y="10" width="7" height="240" fill="#8aa0b6"/>`:`<rect x="-3.5" y="10" width="7" height="${BEAM_OFF-10}" fill="#8aa0b6"/>`;
+    L+=`<g id="lg${j}" transform="translate(${x} ${REST_TIP})">${head}${shaft}</g>`;
   }
   $('gLance').innerHTML=L;
 
@@ -508,17 +677,16 @@ function buildStatic(){
     const cx=j===0?150:(j===9?1590:Px(j));
     f+=`<rect x="${x}" y="${FLOOR}" width="${w}" height="12" fill="#3b4f64"/>
     ${(j>=1&&j<=8)?`<path d="M${cx-30} ${FLOOR} L${cx+30} ${FLOOR} L${cx+12} ${FLOOR+12} L${cx-12} ${FLOOR+12}Z" fill="#0b1117"/>`:''}`;
-    if(j>=2&&j<=8){f+=`<path d="M${cx-14} ${FLOOR} L${cx+14} ${FLOOR} L${cx+8} ${FLOOR-18} L${cx-8} ${FLOOR-18}Z" fill="#2c3b4b"/>
-      <path d="M${cx-66} ${FLOOR} L${cx-52} ${FLOOR} L${cx-56} ${FLOOR-14} L${cx-62} ${FLOOR-14}Z M${cx+52} ${FLOOR} L${cx+66} ${FLOOR} L${cx+62} ${FLOOR-14} L${cx+56} ${FLOOR-14}Z" fill="#2c3b4b"/>`;}
+    if(j>=2&&j<=8)f+=`<path d="M${cx-14} ${FLOOR} L${cx+14} ${FLOOR} L${cx+8} ${FLOOR-18} L${cx-8} ${FLOOR-18}Z" fill="#2c3b4b"/>`;
   });
-  f+=`<rect x="86" y="${FLOOR}" width="128" height="5" fill="#0b1117"/><rect x="1540" y="${FLOOR-5}" width="100" height="5" rx="2" fill="#aab9c8"/>
-  <text x="150" y="${FLOOR+26}" text-anchor="middle" font-size="12" fill="#8aa0b6"></text>`;
+  f+=`<rect x="86" y="${FLOOR}" width="128" height="5" fill="#0b1117"/><rect x="1540" y="${FLOOR-5}" width="100" height="5" rx="2" fill="#aab9c8"/>`;
   $('gFloor').innerHTML=f;
 
-  /* ---- arms (static links drawn behind cups) ---- */
-  $('gArmB').innerHTML=`<line id="linkIn" x1="230" y1="520" x2="150" y2="498" stroke="#8aa0b6" stroke-width="8" stroke-linecap="round"/><circle cx="230" cy="520" r="10" fill="#4a647f" stroke="#1e2b39"/>
-  <line id="linkOut" x1="1510" y1="520" x2="1430" y2="378" stroke="#8aa0b6" stroke-width="8" stroke-linecap="round"/><circle cx="1510" cy="520" r="10" fill="#4a647f" stroke="#1e2b39"/>`;
-  const pads=id=>`<g id="${id}"><rect class="pL" x="-43" y="-13" width="6" height="26" rx="2" fill="#e8eff7"/><rect class="pR" x="37" y="-13" width="6" height="26" rx="2" fill="#e8eff7"/><circle r="6" fill="#4a647f"/></g>`;
+  /* ---- arms: carriage (servo), link, hub (behind cups) ---- */
+  const arm=(id,px)=>`<line id="link${id}" x1="${px}" y1="${PIV_Y}" x2="${px}" y2="${PIV_Y}" stroke="#8aa0b6" stroke-width="9" stroke-linecap="round"/>
+   <rect id="cg${id}" x="${px-20}" y="${PIV_Y-16}" width="40" height="32" rx="5" fill="#5b8cff" stroke="#1e2b39"/><text id="cgT${id}" x="${px}" y="${PIV_Y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${id==='In'?'M2':'M4'}</text>`;
+  $('gArmB').innerHTML=arm('In',PIVX_IN)+arm('Out',PIVX_OUT);
+  const pads=id=>`<g id="${id}"><rect class="pL" x="-43" y="-13" width="6" height="26" rx="2" fill="#e8eff7"/><rect class="pR" x="37" y="-13" width="6" height="26" rx="2" fill="#e8eff7"/><rect class="gL" x="-55" y="-9" width="12" height="18" rx="2" fill="#8be28b"/><rect class="gR" x="43" y="-9" width="12" height="18" rx="2" fill="#8be28b"/></g>`;
   $('gArmF').innerHTML=pads('padsIn')+pads('padsOut');
 
   /* ---- carriers ---- */
@@ -543,26 +711,25 @@ function buildStatic(){
       jetsC.forEach(([tx,ty])=>{m+=`<line class="jet" x1="0" y1="352" x2="${tx}" y2="${ty}" stroke="${col}" stroke-width="2.4"/>`;});
       [336,366,396,426].forEach(yy=>{
         const hw=hwOut(yC-yy)+2;
-        m+=`<line class="jet" x1="-58" y1="${yy}" x2="${-hw}" y2="${yy-7}" stroke="${col}" stroke-width="2.2"/><line class="jet" x1="58" y1="${yy}" x2="${hw}" y2="${yy-7}" stroke="${col}" stroke-width="2.2"/>`;});
+        m+=`<line class="jet" x1="-61" y1="${yy}" x2="${-hw}" y2="${yy-7}" stroke="${col}" stroke-width="2.2"/><line class="jet" x1="61" y1="${yy}" x2="${hw}" y2="${yy-7}" stroke="${col}" stroke-width="2.2"/>`;});
       [-36,-18,0,18,36].forEach((dx,i)=>{m+=`<circle class="fall" cx="${dx}" cy="442" r="2.6" fill="${col}" style="animation-delay:-${(i*0.17).toFixed(2)}s"/>`;});
       if(j===3||j===4){[[-46,420],[44,398],[-44,380],[46,430],[-48,404],[42,372]].forEach(([bx,by],i)=>{m+=`<circle class="bub" cx="${bx}" cy="${by}" r="3.4" fill="#ffffff" fill-opacity=".15" stroke="#d8fff0" style="animation-delay:-${(i*0.21).toFixed(2)}s"/>`;});}
       if(j===5){[[-20,440],[20,440],[0,446]].forEach(([bx,by],i)=>{m+=`<circle class="puff" cx="${bx}" cy="${by}" r="9" fill="#ffffff" fill-opacity=".35" style="animation-delay:-${(i*0.5).toFixed(2)}s"/>`;});}
     }else if(j===6){
       m+=`<rect x="-62" y="316" width="124" height="130" fill="#eef4fa" opacity=".08"/>`;
       [[-52,380],[52,390],[-46,424],[46,350],[-14,352],[14,372],[0,334],[-20,404],[18,412],[0,440],[-30,330],[30,432]].forEach(([px,py],i)=>{m+=`<circle class="puff" cx="${px}" cy="${py}" r="13" fill="#eef4fa" fill-opacity=".55" style="animation-delay:-${(i*0.14).toFixed(2)}s"/>`;});
-      [336,366,396,426].forEach(yy=>{m+=`<line class="air" x1="-58" y1="${yy}" x2="-40" y2="${yy-5}" stroke="#eef4fa" stroke-width="2.4"/><line class="air" x1="58" y1="${yy}" x2="40" y2="${yy-5}" stroke="#eef4fa" stroke-width="2.4"/>`;});
+      [336,366,396,426].forEach(yy=>{m+=`<line class="air" x1="-61" y1="${yy}" x2="-40" y2="${yy-5}" stroke="#eef4fa" stroke-width="2.4"/><line class="air" x1="61" y1="${yy}" x2="40" y2="${yy-5}" stroke="#eef4fa" stroke-width="2.4"/>`;});
     }else if(j===7){
       m+=`<g id="airG" style="--air:#ffc94d">`;
       [336,366,396,426].forEach(yy=>{
         const hw=hwOut(yC-yy)+3;
-        m+=`<path class="air" d="M-58 ${yy} Q${-hw-6} ${yy} ${-hw} ${yy-14}" fill="none" style="stroke:var(--air)" stroke-width="2.4"/><path class="air" d="M58 ${yy} Q${hw+6} ${yy} ${hw} ${yy-14}" fill="none" style="stroke:var(--air)" stroke-width="2.4"/>`;});
+        m+=`<path class="air" d="M-61 ${yy} Q${-hw-6} ${yy} ${-hw} ${yy-14}" fill="none" style="stroke:var(--air)" stroke-width="2.4"/><path class="air" d="M61 ${yy} Q${hw+6} ${yy} ${hw} ${yy-14}" fill="none" style="stroke:var(--air)" stroke-width="2.4"/>`;});
       [-14,0,14].forEach(dx=>{m+=`<line class="air" x1="${dx}" y1="352" x2="${dx*1.8}" y2="330" style="stroke:var(--air)" stroke-width="2.4"/>`;});
       [[-34,444],[34,444],[0,448]].forEach(([dx,dy],i)=>{m+=`<circle class="fall" cx="${dx}" cy="${dy}" r="2.2" fill="#8fd0ff" style="animation-delay:-${(i*0.3).toFixed(2)}s"/>`;});
       m+=`</g>`;
     }else{
       m+=`<circle cx="0" cy="378" r="86" fill="url(#gUV)" class="pulse"/>`;
       [[0,-1],[-.5,-.9],[.5,-.9],[-.9,-.3],[.9,-.3],[-.8,.5],[.8,.5]].forEach(([dx,dy])=>{m+=`<line class="jet" x1="0" y1="352" x2="${dx*32}" y2="${352+dy*26}" stroke="#d2b8ff" stroke-width="2"/>`;});
-      m+=`<rect x="-68" y="322" width="10" height="234" rx="5" fill="#d2b8ff" opacity=".5" filter="url(#fGlow)"/><rect x="58" y="322" width="10" height="234" rx="5" fill="#d2b8ff" opacity=".5" filter="url(#fGlow)"/>`;
     }
     fx+=`<g id="fx${j}" transform="translate(${x} 0)" opacity="0">${m}</g>`;
   }
@@ -570,21 +737,22 @@ function buildStatic(){
 
   /* ---- front: curtains, glass, highlights, scan, sheen ---- */
   let fr='';
-  for(let j=0;j<=8;j++){const bx=j===0?228:Px(j)+80;
-    for(let s=0;s<5;s++)fr+=`<rect x="${bx-9+s*4.4}" y="257" width="3" height="${j===0?0:196}" rx="1.5" fill="#b9c8d8" opacity=".22"/>`;}
+  for(let j=1;j<=8;j++){const bx=Px(j)+80;
+    for(let s=0;s<5;s++)fr+=`<rect x="${bx-9+s*4.4}" y="257" width="3" height="196" rx="1.5" fill="#b9c8d8" opacity=".22"/>`;}
+  fr+=`<line id="relP1" x1="${PLUG1}" y1="264" x2="${PLUG1}" y2="264" stroke="#cfd9e4" stroke-width="5"/><line id="relP8" x1="${PLUG8}" y1="264" x2="${PLUG8}" y2="264" stroke="#cfd9e4" stroke-width="5"/>`;
   fr+=`<rect x="1512" y="252" width="156" height="304" fill="#9fd0ff" fill-opacity=".05" stroke="#6f8fb0" stroke-width="2"/>
   <text x="1590" y="278" text-anchor="middle" font-size="12" fill="#a3b5c8">UV-blocking window</text>
   <circle id="led" cx="1590" cy="298" r="7" fill="#2a3a4a"/>
+  <rect x="1520" y="258" width="10" height="10" rx="2" fill="#ffd24d"/>
   <g stroke="#9fd0ff" stroke-opacity=".35" stroke-dasharray="3 7"><line class="flow" x1="1540" y1="308" x2="1540" y2="340"/><line class="flow" x1="1565" y1="308" x2="1565" y2="340"/><line class="flow" x1="1615" y1="308" x2="1615" y2="340"/><line class="flow" x1="1640" y1="308" x2="1640" y2="340"/></g>
   <text id="readyTxt" x="1590" y="330" text-anchor="middle" font-size="14" font-weight="700" fill="#6ee7a1" opacity="0">READY · take cup</text>
   <g id="dropArrow" class="bob"><path d="M132 94 L148 94 L140 108Z" fill="#7fb4ff"/></g>
-  <text x="140" y="90" text-anchor="middle" font-size="12" fill="#7fb4ff" font-weight="700" transform="translate(0 0)"></text>
   <line id="scan" x1="150" y1="440" x2="150" y2="545" stroke="#ff5d73" stroke-width="2.5" opacity="0" filter="url(#fGlow)"/>
   <text id="scanTxt" x="150" y="402" text-anchor="middle" font-size="13" font-weight="700" fill="#ff9aa8" opacity="0"></text>`;
-  for(let j=0;j<=9;j++){const c=chambers[j];
-    fr+=`<rect class="hl" id="hl${j}" x="${c[1]-2}" y="250" width="${c[2]+4}" height="308" fill="none" stroke="${ST[j].col}" stroke-width="3" rx="4"/>`;}
-  fr+=`<rect x="50" y="112" width="1622" height="612" rx="20" fill="url(#gSheen)" pointer-events="none"/>
-  <text x="860" y="774" text-anchor="middle" font-size="13" fill="#8aa0b6">Side cut-away. Cup shown Ø 84 × 116 mm. Carriers index 160 mm every takt, then every stage works for the rest of the takt.</text>`;
+  for(let j=0;j<=9;j++){const c2=chambers[j];
+    fr+=`<rect class="hl" id="hl${j}" x="${c2[1]-2}" y="250" width="${c2[2]+4}" height="308" fill="none" stroke="${ST[j].col}" stroke-width="3" rx="4"/>`;}
+  fr+=`<rect x="50" y="112" width="1622" height="780" rx="20" fill="url(#gSheen)" pointer-events="none"/>
+  <text x="860" y="944" text-anchor="middle" font-size="13" fill="#8aa0b6">Side cut-away. Cup shown Ø 84 × 116 mm. Chamber floors slope to a common drain gutter (not drawn).</text>`;
   $('gFront').innerHTML=fr;
 }
 
@@ -594,7 +762,7 @@ function cupMarkup(k){
   const bev=BEV[k%4],body=BODY[k%4],r=rng(k*977+13);
   const stain=bev.c,sa=k%4===3?.4:1;
   let md='',wd='';
-  const dot=(arr,x,y,cls,fill,rad)=>`<circle class="${cls}" data-t="${arr}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad}" fill="${fill}" opacity="0"/>`;
+  const dot=(t,x,y,cls,fill,rad)=>`<circle class="${cls}" data-t="${t}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad}" fill="${fill}" opacity="0"/>`;
   for(let i=0;i<10;i++){const y=-50+r()*98,sd=r()<.5?-1:1;md+=dot(r().toFixed(2),sd*(hwIn(y)-2.4),y,'md','#ff5d73',2.1);}
   for(let i=0;i<4;i++){md+=dot(r().toFixed(2),(r()-.5)*40,47,'md','#ff5d73',2.1);}
   for(let i=0;i<7;i++){const y=-52+r()*104,sd=r()<.5?-1:1;md+=dot(r().toFixed(2),sd*(hwOut(y)+2.6),y,'md','#ff5d73',2.1);}
@@ -630,13 +798,12 @@ function getCup(k){
   e.md.forEach(c=>c._t=+c.dataset.t);e.wd.forEach(c=>c._t=+c.dataset.t);
   cupEls.set(k,e);return e;
 }
-const NDROP=26;
 
-/* ================= carriers / refs ================= */
-let car=[],lance={},fxEl={},pipe={},hlEl=[];
+/* ================= refs ================= */
+let car=[],lg={},fxEl={},hose={},hlEl=[];
 function cacheRefs(){
   car=[];for(let i=0;i<NCAR;i++){const g=$('car'+i);car.push({g,fgL:g.querySelector('.fgL'),fgR:g.querySelector('.fgR'),tpL:g.querySelector('.tpL'),tpR:g.querySelector('.tpR'),last:-1});}
-  for(let j=2;j<=8;j++){lance[j]={shaft:$('shaft'+j),head:$('head'+j),fl:$('fl'+j),flL:$('flL'+j),flR:$('flR'+j)};fxEl[j]=$('fx'+j);pipe[j]=$('pipe'+j);}
+  for(let j=2;j<=8;j++){lg[j]=$('lg'+j);fxEl[j]=$('fx'+j);if(j<=7)hose[j]=$('hose'+j);}
   for(let j=0;j<10;j++)hlEl[j]=$('hl'+j);
 }
 function setGrip(c,open){
@@ -644,39 +811,33 @@ function setGrip(c,open){
   const t=36.5+15.5*open;
   c.fgL.setAttribute('x2',-t);c.fgR.setAttribute('x2',t);c.tpL.setAttribute('cx',-t);c.tpR.setAttribute('cx',t);
 }
-function setPads(id,pose,link,sx,sy){
-  const g=$(id);
+function setArm(id,pose){
+  const g=$('pads'+id);
   g.setAttribute('transform',`translate(${pose.x.toFixed(1)} ${pose.y.toFixed(1)}) rotate(${pose.th.toFixed(1)})`);
   const o=pose.open*11;
-  g.querySelector('.pL').setAttribute('x',-43-o);g.querySelector('.pR').setAttribute('x',37+o);
-  const l=$(link);l.setAttribute('x2',pose.x.toFixed(1));l.setAttribute('y2',pose.y.toFixed(1));
+  g.querySelector('.pL').setAttribute('x',-43-o);g.querySelector('.gL').setAttribute('x',-55-o);
+  g.querySelector('.pR').setAttribute('x',37+o);g.querySelector('.gR').setAttribute('x',43+o);
+  const l=$('link'+id);l.setAttribute('x1',pose.px);l.setAttribute('y1',pose.py.toFixed(1));l.setAttribute('x2',pose.x.toFixed(1));l.setAttribute('y2',pose.y.toFixed(1));
+  $('cg'+id).setAttribute('y',(pose.py-16).toFixed(1));$('cgT'+id).setAttribute('y',(pose.py+5).toFixed(1));
 }
 
 /* ================= frame render ================= */
 let lastStageIdx=-1;
 const txtCache={};
 function setTxt(id,v){if(txtCache[id]!==v){txtCache[id]=v;$(id).textContent=v;}}
-function heroInfo(tau){
-  const k=10*Math.floor(tau/10),u=tau-k;
-  return{k,u};
-}
+const heroInfo=tau=>{const k=10*Math.floor(tau/10);return{k,u:tau-k};};
 function stageOfU(u){
-  if(u<1.2)return 0;if(u<2)return 1;if(u<8)return Math.floor(u);if(u<8.66)return 8;return 9;
+  if(u<1.2)return 0;if(u<2)return 1;if(u<8)return Math.floor(u);if(u<8.68)return 8;return 9;
 }
 
 function render(tau){
-  const M=Mof(tau);
-  const fk=Math.floor(tau);
-  /* cups */
-  const lvl={},lift={};let flap=0,scanU=null,scanDir=1,ready=false,readyOp=0;
-  const carHold={};
+  const M=Mof(tau),fk=Math.floor(tau),ph=tau-fk;
+  const lvl={},carHold={};let flap=0,scanU=null,scanDir=1,ready=false,readyOp=0,lift8=0,p1=0,p8=0;
   const hero=heroInfo(tau);
   for(let k=fk-11;k<=fk+1;k++){
-    const e=cupEls.get(k);
-    const u=tau-k;
-    if(!spawns(k)||u<0.55||u>9.62){if(e)e.g.style.display='none',e.drops.forEach(c=>c.setAttribute('opacity',0));
-      if(spawns(k)&&u>=0.45&&u<0.95)flap=Math.max(flap,sstep(0.45,0.55,u)*(1-sstep(0.85,0.95,u)));
-      continue;}
+    const e=cupEls.get(k),u=tau-k;
+    if(spawns(k)&&u>=0.52&&u<1.0)flap=Math.max(flap,sstep(0.52,0.62,u)*(1-sstep(0.92,1.0,u)));
+    if(!spawns(k)||u<0.62||u>9.62){if(e){e.g.style.display='none';e.drops.forEach(c=>c.setAttribute('opacity',0));}continue;}
     const ce=getCup(k);
     ce.g.style.display='';
     const p=cupPose(k,u);
@@ -691,9 +852,9 @@ function render(tau){
     for(const c of ce.md)c.setAttribute('opacity',clamp((mf-c._t)/.1).toFixed(2));
     for(const c of ce.wd)c.setAttribute('opacity',clamp((wet-c._t)/.15).toFixed(2));
     ce.halo.setAttribute('opacity',(state.mode==='line'&&k===hero.k)?.7:0);
-    /* drops */
+    /* liquid drops pouring from the mouth */
     for(let n=0;n<NDROP;n++){
-      const c=ce.drops[n],te=0.86+0.95*Math.pow(n/NDROP,1.25),dt=u-te;
+      const c=ce.drops[n],te=0.92+0.9*Math.pow(n/NDROP,1.25),dt=u-te;
       if(dt<0||dt>0.17){c.setAttribute('opacity',0);continue;}
       const q=cupPose(k,te),r=q.th*Math.PI/180,s=Math.sin(r),co=Math.cos(r);
       if(co>0.25){c.setAttribute('opacity',0);continue;}
@@ -703,70 +864,75 @@ function render(tau){
       if(y>552){c.setAttribute('opacity',0);continue;}
       c.setAttribute('cx',x.toFixed(1));c.setAttribute('cy',y.toFixed(1));c.setAttribute('opacity',(1-dt/0.2).toFixed(2));
     }
-    /* station presence */
+    /* carrier gripper and plungers */
+    const ci=(((-k-2)%NCAR)+NCAR)%NCAR,h=holdOf(u);
+    if(h!==null){carHold[ci]=h;if(u>=1.18&&u<1.6)p1=Math.max(p1,h);if(u>=8.6&&u<9.0)p8=Math.max(p8,h);}
     if(p.onCar){
       const j=Math.min(8,Math.max(1,Math.floor(u)));
-      const ci=(((-k-2)%NCAR)+NCAR)%NCAR;
-      carHold[ci]=u<1.58?1-(u-1.5)/0.08:(u<8.62?0:(u-8.62)/0.06);
-      if(j>=2&&j<=8){lvl[j]=Math.max(lvl[j]||0,stageLevel(j,u));lift[j]=Math.max(lift[j]||0,lanceLift(j,u));}
+      if(j>=2&&j<=8)lvl[j]=Math.max(lvl[j]||0,stageLevel(j,u));
+      if(j===8)lift8=Math.max(lift8,uvLift(u));
     }
-    if(u>=0.82&&u<1.2){scanU=(u-0.84)/0.34;}
-    if(u>=1.1&&u<1.5)scanDir=dirR(k)?1:-1;
-    if(u>=0.45&&u<0.95)flap=Math.max(flap,sstep(0.45,0.55,u)*(1-sstep(0.85,0.95,u)));
-    if(u>=8.92&&u<9.62){ready=true;readyOp=Math.max(readyOp,p.op);}
+    if(u>=0.92&&u<1.16)scanU=(u-0.92)/0.24;
+    if(u>=1.04&&u<1.5)scanDir=dirR(k)?1:-1;
+    if(u>=8.98&&u<9.62){ready=true;readyOp=Math.max(readyOp,p.op);}
   }
-  /* trim old cups */
   for(const [k,e] of cupEls){if(k<fk-14){e.g.remove();e.dg.remove();cupEls.delete(k);}}
 
-  /* carriers */
+  /* carriers + chain + sprockets */
   for(let i=0;i<NCAR;i++){
     const s=(((i+M)*PITCH)%LOOP+LOOP)%LOOP,pp=loopPos(s);
     car[i].g.setAttribute('transform',`translate(${pp.x.toFixed(1)} ${pp.y.toFixed(1)})`);
-    setGrip(car[i],carHold[i]!==undefined?clamp(carHold[i]):camOpen(s));
+    setGrip(car[i],carHold[i]!==undefined?clamp(carHold[i]):0);
   }
   $('chain').setAttribute('stroke-dashoffset',(-PITCH*M).toFixed(1));
+  const sa=(PITCH*M/RAD*180/Math.PI).toFixed(1);
+  $('sprL').setAttribute('transform',`rotate(${sa})`);$('sprR').setAttribute('transform',`rotate(${sa})`);
+  $('relP1').setAttribute('y2',(264+26*clamp(p1)).toFixed(1));$('relP8').setAttribute('y2',(264+26*clamp(p8)).toFixed(1));
 
-  /* lances + fx */
-  for(let j=2;j<=8;j++){
-    const lf=lift[j]||0,lv=lvl[j]||0;
-    const tip=lerp(REST_TIP,WORK_TIP,lf),ftop=lerp(REST_FL,WORK_FL,lf);
-    const L=lance[j];
-    L.head.setAttribute('transform',`translate(0 ${tip.toFixed(1)})`);
-    L.shaft.setAttribute('y',(tip+10).toFixed(1));L.shaft.setAttribute('height',(606-tip-10).toFixed(1));
-    L.fl.setAttribute('transform',`translate(0 ${ftop.toFixed(1)})`);
-    L.flL.setAttribute('height',(FLOOR-ftop).toFixed(1));L.flR.setAttribute('height',(FLOOR-ftop).toFixed(1));
-    fxEl[j].setAttribute('opacity',lv.toFixed(2));
-    pipe[j].setAttribute('opacity',(lv>0.05?0.9:0.0).toFixed(2));
-    if(j===8){
-      ['led1','led2','led3'].forEach(id=>$(id).setAttribute('fill',mix('#4b3c7a','#f3eaff',lv)));
-      const gl=mix('#5a4a8c','#d2b8ff',lv);$('flL8').setAttribute('fill',gl);$('flR8').setAttribute('fill',gl);
-    }
+  /* common lift frame: rises only if a cup is at stations 2..7 this cycle (eco) */
+  let any=false;for(let j=2;j<=7;j++)if(spawns(fk-j)){any=true;break;}
+  const lc=any?commonLift(ph):0,tipC=lerp(REST_TIP,WORK_TIP,lc),beamTop=tipC+BEAM_OFF;
+  for(let j=2;j<=7;j++){
+    lg[j].setAttribute('transform',`translate(${Px(j)} ${tipC.toFixed(1)})`);
+    fxEl[j].setAttribute('opacity',(lc>0.95?(lvl[j]||0):0).toFixed(2));
+    const endY=beamTop+12,dist=748-endY,k=Math.sqrt(Math.max(0,190*190-dist*dist))*0.5;
+    hose[j].setAttribute('d',`M${Px(j)} 748 C${Px(j)+k} 748 ${Px(j)+k} ${endY.toFixed(1)} ${Px(j)} ${endY.toFixed(1)}`);
   }
+  $('beamG').setAttribute('transform',`translate(0 ${beamTop.toFixed(1)})`);
+  const rod=$('rodC');rod.setAttribute('y',(beamTop+12).toFixed(1));rod.setAttribute('height',(ROD_BASE-beamTop-12).toFixed(1));
+  /* UV station has its own lift */
+  const tip8=lerp(REST_TIP,WORK_TIP,lift8);
+  lg[8].setAttribute('transform',`translate(${Px(8)} ${tip8.toFixed(1)})`);
+  $('shaft8').setAttribute('height',(ROD_BASE-tip8-10).toFixed(1));
+  const lv8=lvl[8]||0;
+  fxEl[8].setAttribute('opacity',(lift8>0.95?lv8:0).toFixed(2));
+  ['led1','led2','led3'].forEach(id=>$(id).setAttribute('fill',mix('#4b3c7a','#f3eaff',lv8)));
+  const gl=mix('#3b3166','#d2b8ff',lv8);$('uvL').setAttribute('fill',gl);$('uvR').setAttribute('fill',gl);
+  if(lv8>0.05){$('uvL').setAttribute('filter','url(#fGlow)');$('uvR').setAttribute('filter','url(#fGlow)');}else{$('uvL').removeAttribute('filter');$('uvR').removeAttribute('filter');}
   /* dry stage air colour: hot first, cool at end */
-  {const ag=$('airG');if(ag){let upd=0;for(let k=fk-11;k<=fk+1;k++){const u=tau-k;if(spawns(k)&&u>=7&&u<8){upd=Math.max(upd,sstep(7.62,7.7,u));}}ag.style.setProperty('--air',mix('#ffc94d','#8fe3ff',upd));}}
+  {const ag=$('airG');if(ag){let upd=0;for(let k=fk-11;k<=fk+1;k++){const u=tau-k;if(spawns(k)&&u>=7&&u<8)upd=Math.max(upd,sstep(7.62,7.7,u));}ag.style.setProperty('--air',mix('#ffc94d','#8fe3ff',upd));}}
 
   /* intake extras */
   $('flap').setAttribute('transform',`translate(82 112) rotate(${(-78*flap).toFixed(1)})`);
   const sc=$('scan'),st=$('scanTxt');
   if(scanU!==null&&scanU>=0&&scanU<=1){const sx=92+116*ease(scanU);sc.setAttribute('x1',sx);sc.setAttribute('x2',sx);sc.setAttribute('opacity',.95);}else sc.setAttribute('opacity',0);
   let anyDetect=false;
-  for(let k=fk-1;k<=fk+1;k++){const u=tau-k;if(spawns(k)&&u>=1.08&&u<1.5){anyDetect=true;st.textContent=dirR(k)?'Ø 84 mm · open end ▶':'◀ open end · Ø 84 mm';}}
+  for(let k=fk-1;k<=fk+1;k++){const u=tau-k;if(spawns(k)&&u>=1.04&&u<1.5){anyDetect=true;st.textContent=dirR(k)?'Ø 84 mm · open end ▶':'◀ open end · Ø 84 mm';}}
   st.setAttribute('opacity',anyDetect?1:0);
-  /* pick-up LED */
   $('led').setAttribute('fill',ready?'#3be08a':'#2a3a4a');
   $('readyTxt').setAttribute('opacity',ready?readyOp.toFixed(2):0);
 
   /* arms */
-  setPads('padsIn',armInPose(tau),'linkIn');
-  setPads('padsOut',armOutPose(tau),'linkOut');
+  setArm('In',armInPose(tau));
+  setArm('Out',armOutPose(tau));
 
-  /* hero panel */
   updatePanel(tau,hero);
+  const nm=$('gnow');if(nm)nm.style.left=(ph*100).toFixed(2)+'%';
 }
 
 function updatePanel(tau,hero){
   const u=hero.u,k=hero.k;
-  const present=spawns(k)&&u>=0.55&&u<=9.62;
+  const present=spawns(k)&&u>=0.62&&u<=9.62;
   const si=present?stageOfU(u):(u>9.62?9:0);
   for(let j=0;j<10;j++)hlEl[j].style.opacity=(present&&j===si)?1:0;
   if(si!==lastStageIdx){
@@ -787,8 +953,35 @@ function updatePanel(tau,hero){
   setTxt('mDirt',Math.round(D*100)+' %');$('bDirt').style.width=D*100+'%';
   setTxt('mMic',Mi.toFixed(1)+(Mi<=0.05?'  (≥ 5-log cut)':''));$('bMic').style.width=Mi/6*100+'%';
   setTxt('mWet',Math.round(W*100)+' %');$('bWet').style.width=W*100+'%';
-  const sec=Math.max(0,(u-0.55)*REAL_TAKT),m=Math.floor(sec/60),s=Math.floor(sec%60);
-  setTxt('mTime',m+':'+String(s).padStart(2,'0'));$('bTime').style.width=clamp((u-0.55)/9.05)*100+'%';
+  const sec=Math.max(0,(u-0.62)*REAL_TAKT),m=Math.floor(sec/60),s=Math.floor(sec%60);
+  setTxt('mTime',m+':'+String(s).padStart(2,'0'));$('bTime').style.width=clamp((u-0.62)/8.9)*100+'%';
+}
+
+/* ================= sequence chart ================= */
+function buildGantt(){
+  const C={servo:'#5b8cff',pneu:'#8be28b',proc:'#52c7f0',uv:'#b48cff',sens:'#ffd24d'};
+  const rows=[
+   ['Chain index servo (M1)',[[0,0.18,C.servo]]],
+   ['Lance lift cylinder (P3)',[[0.20,0.30,C.pneu],[0.90,0.98,C.pneu]]],
+   ['Pumps, valves, steam, air',[[0.27,0.92,C.proc]]],
+   ['UV head cylinder (P4) + lamps',[[0.20,0.28,C.pneu],[0.21,0.55,C.uv],[0.50,0.58,C.pneu]]],
+   ['Intake: cup drop, then scan',[[0.62,0.90,C.sens],[0.92,1,C.sens],[0,0.16,C.sens]]],
+   ['Intake arm: grip, swing + wrist',[[0.17,0.22,C.pneu],[0.22,0.44,C.servo]]],
+   ['Intake arm: Z-lift, hand-over',[[0.44,0.52,C.pneu],[0.52,0.63,C.pneu]]],
+   ['Intake arm: Z-drop, return',[[0.63,0.68,C.pneu],[0.68,0.86,C.servo]]],
+   ['Release plungers (P5): pick-up / release',[[0.18,0.60,C.pneu],[0.62,0.90,C.pneu]]],
+   ['Output arm: grip, Z-drop',[[0.55,0.62,C.pneu],[0.68,0.76,C.pneu]]],
+   ['Output arm: swing upright',[[0.76,0.98,C.servo]]],
+   ['Output arm: release, return, Z-up',[[0.98,1,C.pneu],[0,0.04,C.pneu],[0.04,0.26,C.servo],[0.26,0.38,C.pneu]]]
+  ];
+  let h='';
+  rows.forEach(([name,segs])=>{
+    h+=`<div class="grow"><div class="glab">${name}</div><div class="gtrack">${segs.map(([a,b,c])=>`<div class="gseg" style="left:${a*100}%;width:${(b-a)*100}%;background:${c}" title="${(a*REAL_TAKT).toFixed(1)} s to ${(b*REAL_TAKT).toFixed(1)} s"></div>`).join('')}</div></div>`;
+  });
+  let ax='<div class="gaxis"><div></div><div>';
+  for(let t=0;t<=15;t+=3)ax+=`<span style="left:${t/15*100}%">${t} s</span>`;
+  ax+='</div></div>';
+  $('gantt').innerHTML=h+ax+`<div style="position:absolute;left:240px;right:0;top:0;bottom:22px;pointer-events:none"><div class="gnow" id="gnow"></div></div>`;
 }
 
 /* ================= controls ================= */
@@ -798,18 +991,17 @@ function buildNav(){
   nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)jump(+b.dataset.j);});
   $('gLab').addEventListener('click',e=>{const g=e.target.closest('.lab');if(g)jump(+g.dataset.j);});
 }
-const START_U=[0.5,1.16,2.2,3.2,4.2,5.2,6.2,7.2,8.2,8.95];
-function curStage(){const h=heroInfo(state.tau);return (spawns(h.k)&&h.u>=0.55&&h.u<=9.62)?stageOfU(h.u):(h.u>9.62?9:0);}
+const START_U=[0.6,1.2,2.2,3.2,4.2,5.2,6.2,7.2,8.2,9.0];
+function curStage(){const h=heroInfo(state.tau);return(spawns(h.k)&&h.u>=0.62&&h.u<=9.62)?stageOfU(h.u):(h.u>9.62?9:0);}
 function jump(j){
   j=Math.max(0,Math.min(9,j));
-  const base=10*Math.floor(state.tau/10);
-  state.tau=base+START_U[j];
+  state.tau=10*Math.floor(state.tau/10)+START_U[j];
   render(state.tau);
 }
 function setPlaying(p){state.playing=p;$('bPlay').textContent=p?'Pause':'Play';$('bPlay').setAttribute('aria-pressed',p?'true':'false');svg.classList.toggle('paused',!p);}
 function updateNote(){
   const f=(REAL_TAKT/(CYCLE_SEC/state.speed)).toFixed(1);
-  $('timeNote').textContent=`Time-compressed about ${f}× (real takt is ${REAL_TAKT} s per stage). Click a stage label or chip to jump to it. “Production line” keeps a cup in every slot to show the 300-an-hour flow.`;
+  $('timeNote').textContent=`Time-compressed about ${f}× (real takt is ${REAL_TAKT} s per stage). Click a stage label or chip to jump to it. “Production line” keeps a cup in every slot to show the 240-an-hour flow. In “One cup” mode the lift frame stays down when no cup is in stations 2–7.`;
 }
 function bind(){
   $('bPlay').addEventListener('click',()=>setPlaying(!state.playing));
@@ -817,12 +1009,11 @@ function bind(){
   $('bPrev').addEventListener('click',()=>{setPlaying(false);jump(curStage()-1);});
   $('bNext').addEventListener('click',()=>{setPlaying(false);jump(curStage()+1);});
   $('segSpeed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.speed=+b.dataset.v;[...$('segSpeed').children].forEach(x=>x.setAttribute('aria-pressed',x===b));updateNote();});
-  $('segMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.mode=b.dataset.v;[...$('segMode').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
-    if(state.mode==='line'&&state.tau<10)state.tau=Math.max(state.tau,0);render(state.tau);});
+  $('segMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.mode=b.dataset.v;[...$('segMode').children].forEach(x=>x.setAttribute('aria-pressed',x===b));render(state.tau);});
 }
 
 /* ================= boot ================= */
-buildStatic();cacheRefs();buildNav();bind();updateNote();
+buildStatic();cacheRefs();buildNav();buildGantt();bind();updateNote();
 if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)setPlaying(false);
 render(state.tau);
 let last=performance.now();
