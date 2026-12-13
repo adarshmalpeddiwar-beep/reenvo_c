@@ -10,7 +10,7 @@ A parametric, animated Blender model of the reusable-cup washer. You drop a used
 | `project_labels.py`, `annotate.py` | Project the exploded-view anchors to the screen and draw the callouts and captions |
 | `check_collisions.py` | Interference check: BVH triangle overlap of every moving body against every solid, frame by frame |
 | `reenvo_animation.mp4` | 27.5 s film: closed product, cut-away, infeed, process tunnel, outfeed, exploded view |
-| `renders/*.png` | Stills: hero, cut-away, section front, close-ups, exploded view |
+| `renders/*.png` | 1600×900 stills: hero, cut-away, infeed, process tunnel, outfeed, exploded view with callouts |
 
 ## Using the .blend
 
