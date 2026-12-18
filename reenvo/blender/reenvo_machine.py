@@ -27,6 +27,7 @@ import bpy, bmesh, math, os, sys
 from mathutils import Vector, Matrix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+FILM = globals().get("FILM", False)       # set by reenvo_film.py (multi-shot film timeline)
 MM = 0.001
 FONT_PATH = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
 
@@ -1403,8 +1404,8 @@ scr_bsdf = SCREEN.node_tree.nodes["Principled BSDF"]
 scr_bsdf.inputs["Emission Strength"].default_value = 1.6
 
 prev_vis = {}
-for f in range(1, F_MECH + 2):
-    t = (f - 1) / FPS
+def pose_frame(f, t):
+    """Pose and key every moving part for frame f at mechanism time t (s)."""
     b = int(t // T)
     p = t / T - b
     car = BEAM['car']
@@ -1454,12 +1455,18 @@ for f in range(1, F_MECH + 2):
             ob.keyframe_insert("hide_viewport", frame=f)
             prev_vis[k] = vis
 
+
+if not FILM:
+    for f in range(1, F_MECH + 2):
+        pose_frame(f, (f - 1) / FPS)
+
 # explode / cut keys
 def kprop(prop, f, v):
     CTRL[prop] = v
     CTRL.keyframe_insert(f'["{prop}"]', frame=f)
-kprop("cut", 1, 0.0); kprop("cut", 30, 0.0); kprop("cut", 70, 1.0); kprop("cut", F_END, 1.0)
-kprop("explode", 1, 0.0); kprop("explode", 492, 0.0); kprop("explode", 576, 1.0); kprop("explode", F_END, 1.0)
+if not FILM:
+    kprop("cut", 1, 0.0); kprop("cut", 30, 0.0); kprop("cut", 70, 1.0); kprop("cut", F_END, 1.0)
+    kprop("explode", 1, 0.0); kprop("explode", 492, 0.0); kprop("explode", 576, 1.0); kprop("explode", F_END, 1.0)
 
 # ======================================================================
 # studio: floor, cyclorama, lights, world, cameras
@@ -1540,22 +1547,23 @@ def camera(name, loc_mm, tgt_mm, lens=50, moves=None):
     CAMS[name] = co
     return co
 
-camera("cam_hero", (-900, -1900, 1350), (450, 190, 520), 42,
-       moves=[(1, (-1000, -1950, 1400), (450, 190, 520)), (150, (-500, -2050, 1150), (450, 190, 540))])
-camera("cam_infeed", (60, -620, 860), (210, 190, 650), 35,
-       moves=[(150, (20, -700, 900), (205, 190, 660)), (246, (110, -600, 800), (225, 190, 620))])
-camera("cam_process", (430, -760, 820), (460, 190, 540), 38,
-       moves=[(246, (330, -780, 840), (440, 190, 540)), (346, (560, -740, 800), (480, 190, 540))])
-camera("cam_outfeed", (900, -700, 780), (700, 190, 760), 30,
-       moves=[(346, (960, -760, 760), (700, 190, 720)), (481, (820, -700, 820), (710, 190, 800))])
-camera("cam_explode", (-1700, -2900, 2000), (450, 0, 520), 30,
-       moves=[(481, (-650, -2100, 1250), (450, 190, 520)), (580, (-650, -3300, 1750), (450, -250, 640)),
-              (F_END, (1250, -3300, 1750), (450, -250, 640))])
-for f, cam in ((1, "cam_hero"), (150, "cam_infeed"), (246, "cam_process"),
-               (346, "cam_outfeed"), (481, "cam_explode")):
-    m = SC.timeline_markers.new(cam, frame=f)
-    m.camera = CAMS[cam]
-SC.camera = CAMS["cam_hero"]
+if not FILM:
+    camera("cam_hero", (-900, -1900, 1350), (450, 190, 520), 42,
+           moves=[(1, (-1000, -1950, 1400), (450, 190, 520)), (150, (-500, -2050, 1150), (450, 190, 540))])
+    camera("cam_infeed", (60, -620, 860), (210, 190, 650), 35,
+           moves=[(150, (20, -700, 900), (205, 190, 660)), (246, (110, -600, 800), (225, 190, 620))])
+    camera("cam_process", (430, -760, 820), (460, 190, 540), 38,
+           moves=[(246, (330, -780, 840), (440, 190, 540)), (346, (560, -740, 800), (480, 190, 540))])
+    camera("cam_outfeed", (900, -700, 780), (700, 190, 760), 30,
+           moves=[(346, (960, -760, 760), (700, 190, 720)), (481, (820, -700, 820), (710, 190, 800))])
+    camera("cam_explode", (-1700, -2900, 2000), (450, 0, 520), 30,
+           moves=[(481, (-650, -2100, 1250), (450, 190, 520)), (580, (-650, -3300, 1750), (450, -250, 640)),
+                  (F_END, (1250, -3300, 1750), (450, -250, 640))])
+    for f, cam in ((1, "cam_hero"), (150, "cam_infeed"), (246, "cam_process"),
+                   (346, "cam_outfeed"), (481, "cam_explode")):
+        m = SC.timeline_markers.new(cam, frame=f)
+        m.camera = CAMS[cam]
+    SC.camera = CAMS["cam_hero"]
 
 # ======================================================================
 # render settings
@@ -1585,6 +1593,9 @@ except Exception:
     pass
 
 SC.frame_set(1)
+if FILM:
+    FILM_HOOK(globals())          # builds the film timeline + edit and saves reenvo_film.blend
+    raise SystemExit(0)
 out = os.path.join(HERE, "reenvo_machine.blend")
 bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
 print("SAVED", out, "objects:", len(bpy.data.objects))

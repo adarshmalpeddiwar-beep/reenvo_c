@@ -8,6 +8,10 @@ A parametric, animated Blender model of the reusable-cup washer. You drop a used
 | `reenvo_machine.py` | Script that builds the whole scene from parameters (all dimensions in mm at the top) |
 | `render.py` | Headless render helper (stills or animation, Cycles) |
 | `project_labels.py`, `annotate.py` | Project the exploded-view anchors to the screen and draw the callouts and captions |
+| `reenvo_film.py` | Builds `reenvo_film.blend`: the multi-shot film (14 shots + an in-Blender edit with titles, captions and callouts) |
+| `render_film.py` | Renders the film's shots to PNG and encodes the edit to MP4 with Blender's FFmpeg |
+| `reenvo_film.mp4` | 71 s Apple-style product film, 1280×720 |
+| `film_assets/dot.png` | Callout dot used by the edit |
 | `check_collisions.py` | Interference check: BVH triangle overlap of every moving body against every solid, frame by frame |
 | `reenvo_animation.mp4` | 27.5 s film: closed product, cut-away, infeed, process tunnel, outfeed, exploded view |
 | `renders/*.png` | 1600×900 stills: hero, cut-away, infeed, process tunnel, outfeed, exploded view with callouts |
@@ -20,6 +24,23 @@ A parametric, animated Blender model of the reusable-cup washer. You drop a used
 * **Cut-away**: `CTRL_explode["cut"]` slides the front skins down into the floor (frames 30–70).
 * Moving parts are children of pivot empties (`in_flip_pivot`, `out_flip_pivot`, `beam_carriage`, `finger_shaft_F/B`, `lift1..4`, `ejector`, `in_gate_pin_*`, `*_flap`). The beat is baked per frame for 4 beats (frames 1–480); edit the timing functions in the script and rebuild if needed.
 * To rebuild with other dimensions: `python reenvo_machine.py` with Blender's Python, or `pip install bpy` (Python 3.13) and run the script with that interpreter.
+
+## The film (`reenvo_film.blend`)
+
+A product film in the style of a launch video: slow camera moves, shallow depth of field, slow-motion mechanism, short captions and fades through white. Everything is made in Blender.
+
+* **Scene `reenvo`** holds the 3-D shots, back-to-back on one timeline (frames 1–1452). Each shot has its own camera with depth of field and its own mechanism time base, so the flip wheels run at about one-third speed. The cut-away and the explode are keyed per shot. Timeline markers switch the cameras.
+* **Scene `film`** is a Video Sequence Editor edit (1704 frames, 24 fps) made of:
+  * scene strips for the shots;
+  * text strips for the title cards and captions;
+  * exploded-view callouts: a dot, a leader line and a boxed label, keyframed every frame to follow the parts as the camera orbits;
+  * a white background with fades.
+  Open the blend, switch to the `film` scene and press play. In the Sequencer, the preview draws the shots with the viewport (solid) shading.
+* Shots: hero, tower, cup drop, cut-away reveal, infeed flip, walking beam, wash, UV-C, dryer, outfeed and stacking, taking a cup, exploded orbit with callouts, exploded detail, re-assembly to the hero.
+* To change a shot, edit `SHOTS` in `reenvo_film.py`: camera keys in mm, lens, f-stop, mechanism start time and speed, explode and cut-away ramps, caption. Then run `python reenvo_film.py`.
+* To render:
+  * `python render_film.py shots frames/ 8` renders the 3-D frames (Cycles, 8 samples plus the denoiser, about 6–11 s a frame on 4 CPU cores). Finished frames are skipped, so it resumes.
+  * `python render_film.py edit frames/ reenvo_film.mp4` swaps those frames into the edit and encodes it with Blender's FFmpeg.
 
 ## Machine cycle (one beat; animation 5 s, real machine 12–20 s)
 
