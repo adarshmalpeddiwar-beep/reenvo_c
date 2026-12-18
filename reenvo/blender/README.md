@@ -15,6 +15,7 @@ A parametric, animated Blender model of the reusable-cup washer. You drop a used
 | `check_collisions.py` | Interference check: BVH triangle overlap of every moving body against every solid, frame by frame |
 | `reenvo_animation.mp4` | 27.5 s film: closed product, cut-away, infeed, process tunnel, outfeed, exploded view |
 | `renders/*.png` | 1600×900 stills: hero, cut-away, infeed, process tunnel, outfeed, exploded view with callouts |
+| `renders/film/*.png` | 1280×720 stills from the film: reveal, wash station, exploded view with callouts, end card |
 
 ## Using the .blend
 
